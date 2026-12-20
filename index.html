@@ -1,0 +1,1698 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ургийн бичиг</title>
+<meta name="claude:search" content="Монгол ургийн бичиг хөтлөх ухаалаг вэб хэрэгсэл: гэр бүлийн гишүүдийг нэмж засаж, үр удам болон өвөг дээдсийн модыг харж, хамаатны цолыг тооцоолж, долоон үеийн шалгалт хийнэ. Албан ёсны ургийн бичгийг монгол бичгийн чимэглэлтэй хуудаслан PDF болгож хэвлэнэ. Family tree, genealogy, удмын мод.">
+<script>
+/* ===================== FIREBASE ТОХИРГОО =====================
+   Firebase-ээс хуулсан firebaseConfig-ийн утгуудыг доорх "" хоорондоо буулгана.
+   Хоосон үлдээвэл сайт мэдээллээ зөвхөн энэ хөтөчид хадгална. */
+window.FIREBASE_CONFIG = {
+  apiKey: "AIzaSyDysfdBDHgYF_EjT2PgZIwtR8se9CGC8Ho",
+  authDomain: "urag-d09b0.firebaseapp.com",
+  projectId: "urag-d09b0",
+  storageBucket: "urag-d09b0.firebasestorage.app",
+  messagingSenderId: "195800842942",
+  appId: "1:195800842942:web:adaf29e68aa1e84fbad4ef",
+  measurementId: "G-LTQH62639T"
+};
+/* ============================================================== */
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Noto+Sans+Mongolian&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f1ec,#14100f);--panel:light-dark(#fff,#1f1918);--ink:light-dark(#1d1614,#f1ebe7);--mute:light-dark(#6b5f5a,#b5a9a3);--line:light-dark(#ddd4cc,#3a302d);--red:#b5202b;--red2:light-dark(#8f1720,#e0545d);--teal:light-dark(#0f5b67,#5fb7c3);--tealbg:light-dark(#e3f0f1,#132a2d);--pink:light-dark(#fbe9ea,#2c1517);--gold:#e3a13a;--warn:light-dark(#fff4dc,#2e2410)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"PT Serif",Georgia,serif;line-height:1.1;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+.mg{font-family:"Noto Sans Mongolian",serif}
+@media print{body{background:#fff}header,.banner,.bar,#toast,#busy,#stage,section.view:not(#v-book){display:none!important}#v-book{display:block!important}main{padding:0}.wrap{max-width:none;padding:0}.paperwrap{background:none;padding:0}#sheet{width:100%;border:0;padding:24px 36px}.ent,.paper h2{break-inside:avoid}.paper h2{break-after:avoid}@page{size:A4;margin:12mm}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--red);color:#fff}
+.hee{height:14px;background:#8f1720 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14'%3E%3Cpath d='M0 12h6V4h10v6h-4V7H9v5h10V2H6' fill='none' stroke='%23f3c9a0' stroke-width='1.6'/%3E%3C/svg%3E") repeat-x center}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding:16px 0 12px}
+.brand{display:flex;align-items:center;gap:14px;flex:1 1 320px}
+.brand svg{flex:none}
+.brand h1{font-size:clamp(30px,4.6vw,44px)}
+.clan{display:flex;align-items:baseline;gap:8px;margin-top:6px;font-size:15px;color:#ffe3e0}
+.clan input{background:transparent;border:0;border-bottom:1px dashed #ffb9b4;color:#fff;font-size:17px;font-weight:600;padding:2px;width:13em}
+.clan input::placeholder{color:#ffc9c4}
+.status{font-size:13px;background:rgba(0,0,0,.22);padding:6px 12px;border-radius:20px}
+.hbtn{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:10px;min-height:40px;padding:0 14px;font-weight:600}
+.hbtn:disabled{opacity:.4}
+nav.tabs{display:flex;gap:4px;overflow-x:auto}
+nav.tabs a{flex:none;color:#ffe3e0;text-decoration:none;padding:12px 16px;font-weight:600;border-radius:10px 10px 0 0}
+nav.tabs a[aria-current=page]{background:var(--bg);color:var(--ink)}
+</style>
+<header>
+  <div class="hee"></div>
+  <div class="wrap">
+    <div class="top">
+      <div class="brand">
+        <svg width="52" height="52" viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="25" fill="none" stroke="#f3c9a0" stroke-width="2"/><path d="M27 46V22M27 30l-9-8M27 26l9-9M27 36l8-6M18 22l-5-6M18 22l-7 1M36 17l1-7M36 17l7-1M35 30l7 0" stroke="#fff" stroke-width="2.4" stroke-linecap="round" fill="none"/><circle cx="13" cy="16" r="2.6" fill="#f3c9a0"/><circle cx="11" cy="23" r="2.6" fill="#f3c9a0"/><circle cx="37" cy="10" r="2.6" fill="#f3c9a0"/><circle cx="43" cy="16" r="2.6" fill="#f3c9a0"/><circle cx="42" cy="30" r="2.6" fill="#f3c9a0"/><path d="M17 46h20" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>
+        <div>
+          <h1>Ургийн бичиг</h1>
+          <label class="clan">Овог: <input id="clanIn" placeholder="ургийн овгоо бичнэ үү" maxlength="60"></label>
+        </div>
+      </div>
+      <button class="hbtn" id="undoBtn" title="Буцаах (Ctrl+Z)" disabled>↶ Буцаах</button>
+      <span class="status" id="status">Ачаалж байна…</span>
+      <span class="status" id="who" hidden><span id="whoT"></span> · <button id="logout" style="background:none;border:0;color:#fff;text-decoration:underline;padding:0">Гарах</button></span>
+    </div>
+    <nav class="tabs" aria-label="Хэсгүүд">
+      <a href="#tree">Удмын мод</a>
+      <a href="#list">Гишүүд</a>
+      <a href="#book">Ургийн бичиг</a>
+      <a href="#tools">Хэрэгсэл · Хадгалах</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+.banner{background:var(--tealbg);border-bottom:1px solid var(--line)}
+.banner .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding-block:12px;font-size:15px}
+.banner p{margin:0;flex:1 1 300px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel);font-weight:600;font-size:15px;text-decoration:none}
+.btn:hover{border-color:var(--ink)}
+.btn.pri{background:var(--red);border-color:var(--red);color:#fff}
+.btn.pri:hover{background:#9a1a24}
+.btn.tl{background:var(--teal);border-color:var(--teal);color:light-dark(#fff,#0b1d20)}
+.btn.sm{min-height:36px;padding:0 12px;font-size:14px}
+.btn.danger{color:var(--red2);border-color:var(--red2)}
+.btn:disabled{opacity:.5;cursor:default}
+</style>
+<div class="banner" id="banner" hidden>
+  <div class="wrap"><p id="bannerText"></p><span id="bannerBtns" style="display:flex;gap:8px;flex-wrap:wrap"></span></div>
+</div>
+
+<style>
+main{padding:20px 0 60px}
+section.view{display:none}section.view.on{display:block}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-bottom:14px}
+.bar h2{font-size:clamp(24px,3vw,30px);margin-right:auto}
+.bar select,.bar input[type=search],.bar input[list]{min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:0 12px;font-size:16px;max-width:100%}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel)}
+.seg button{border:0;background:transparent;min-height:42px;padding:0 14px;font-weight:600;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.seg.sty{overflow-x:auto;max-width:100%}.seg.sty button{flex:none}
+.grp{display:inline-flex;gap:4px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:16px}
+.stats div{background:var(--panel);padding:10px 16px}
+.stats b{display:block;font:700 26px/1.15 "PT Serif",serif}
+.stats span{font-size:13px;color:var(--mute)}
+.stats div:first-child b{color:var(--red2)}
+.stats .w b{color:#c77d0e}
+</style>
+<main class="wrap">
+
+<section class="view" id="v-tree">
+  <div class="stats" id="stats"></div>
+  <div class="bar">
+    <h2>Удмын мод</h2>
+    <div class="seg sty" role="group" aria-label="Модны загвар"><button id="mDown" data-sty="down" aria-pressed="true">Үр удам ↓</button><button id="mUp" data-sty="up" aria-pressed="false">Өвөг дээдэс ↑</button><button data-sty="fan" aria-pressed="false">Сэнс</button><button data-sty="hour" aria-pressed="false">Элсэн цаг</button><button data-sty="horiz" aria-pressed="false">Хэвтээ</button><button data-sty="list" aria-pressed="false">Жагсаалт</button></div>
+    <button class="btn tl" id="wallBtn" title="Сонгосон загвараар хананд өлгөх хэвлэл">🖼 Хананд өлгөх</button>
+    <select id="focusSel" aria-label="Модны төв хүн"></select>
+    <input id="find" list="names" placeholder="🔍 Хүн хайх" aria-label="Модноос хүн хайх" style="width:12em">
+    <datalist id="names"></datalist>
+    <span class="grp"><button class="btn sm" id="zOut" aria-label="Жижигрүүлэх">−</button><button class="btn sm" id="zFit">Багтаах</button><button class="btn sm" id="zIn" aria-label="Томруулах">+</button></span>
+    <button class="btn pri needw" id="addTop">+ Хүн нэмэх</button>
+  </div>
+  <style>
+  .canvas{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:auto;height:min(70vh,760px);min-height:420px;position:relative;touch-action:none;cursor:grab;
+    background-image:radial-gradient(var(--line) 1px,transparent 1px);background-size:22px 22px;user-select:none}
+  .canvas.grab{cursor:grabbing}
+  #treeInner{display:inline-block;padding:28px 40px 48px;min-width:100%}
+  .tree ul{display:flex;justify-content:center;padding:22px 0 0;margin:0;position:relative}
+  .tree li{list-style:none;position:relative;padding:22px 8px 0;display:flex;flex-direction:column;align-items:center}
+  .tree li::before,.tree li::after{content:"";position:absolute;top:0;right:50%;width:50%;height:22px;border-top:2px solid var(--mute)}
+  .tree li::after{right:auto;left:50%;border-left:2px solid var(--mute)}
+  .tree li:only-child::before,.tree li:only-child::after{display:none}
+  .tree li:only-child{padding-top:0}
+  .tree li:first-child::before,.tree li:last-child::after{border:0}
+  .tree li:last-child::before{border-right:2px solid var(--mute);border-radius:0 8px 0 0}
+  .tree li:first-child::after{border-radius:8px 0 0 0}
+  .tree ul ul::before{content:"";position:absolute;top:0;left:50%;height:22px;border-left:2px solid var(--mute)}
+  .tree>ul{padding-top:0}.tree>ul>li{padding-top:0}.tree>ul>li::before,.tree>ul>li::after{display:none}
+  .tree.up>ul{transform:scaleY(-1)}.tree.up .card,.tree.up .tg{transform:scaleY(-1)}
+  .couple{display:flex;align-items:stretch;position:relative}
+  .couple .link{align-self:center;width:14px;border-top:2px dashed var(--red2)}
+  .card{width:150px;background:var(--panel);border:1.5px solid var(--line);border-radius:12px;padding:8px 8px 9px;text-align:center;cursor:pointer;position:relative;transition:box-shadow .12s,border-color .12s}
+  .card:hover{box-shadow:0 6px 18px rgba(0,0,0,.14);border-color:var(--mute)}
+  .card.m{border-top:5px solid var(--teal)}
+  .card.f{border-top:5px solid var(--red)}
+  .card.in{border-style:dashed}
+  .card.me{box-shadow:0 0 0 3px var(--gold)}
+  .card.hit{animation:hit 1.2s ease 2}
+  @keyframes hit{50%{box-shadow:0 0 0 8px var(--gold)}}
+  .av{width:46px;height:46px;border-radius:50%;margin:0 auto 4px;display:grid;place-items:center;font:700 18px "PT Serif",serif;color:#fff;background:var(--teal);overflow:hidden}
+  .card.f .av{background:var(--red)}
+  .av img{width:100%;height:100%;object-fit:cover}
+  .card .n{font-weight:700;font-size:14px;line-height:1.2}
+  .card .y{font-size:12.5px;color:var(--mute)}
+  .card .k{font-size:12px;font-weight:600;color:var(--teal);margin-top:2px}
+  .card .g{position:absolute;top:4px;left:6px;font-size:11px;color:var(--mute)}
+  .card .dead{position:absolute;top:4px;right:7px;font-size:12px;color:var(--mute)}
+  .card .pl{margin-top:5px;border:1px solid var(--red2);background:var(--pink);color:var(--red2);border-radius:12px;font-size:12px;font-weight:600;padding:2px 10px;min-height:26px}
+  .card .pl:hover{background:var(--red2);color:#fff}
+  .card .bi{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:var(--gold);color:#1d1614;font-size:11px;font-weight:700;padding:1px 8px;border-radius:9px}
+  .tg{margin-top:6px;min-width:34px;height:26px;border-radius:13px;border:1.5px solid var(--mute);background:var(--panel);font-size:13px;font-weight:700;color:var(--mute);padding:0 8px}
+  .tg:hover{border-color:var(--ink);color:var(--ink)}
+  .gchart{position:relative}
+  .gchart svg.gl{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+  .gl path{stroke:var(--mute);stroke-width:1.6}
+  .gn{position:absolute;height:66px;background:var(--panel);border:1.5px solid var(--line);border-top:5px solid var(--teal);border-radius:10px;padding:3px 8px;text-align:center;cursor:pointer;display:flex;flex-direction:column;justify-content:center;line-height:1.2;overflow:hidden}
+  .gn.f{border-top-color:var(--red)}.gn:hover{border-color:var(--mute)}
+  .gn b{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gn span{font-size:12px;color:var(--mute)}
+  .gn i{font-style:normal;font-size:11.5px;color:var(--red2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gn i.kk{color:var(--teal);font-weight:600}
+  .gn.ctr{box-shadow:0 0 0 3px var(--gold)}.gn.me{box-shadow:0 0 0 3px var(--gold)}
+  .tg2{position:absolute;width:26px;height:24px;border-radius:12px;border:1.5px solid var(--mute);background:var(--panel);font-size:12px;font-weight:700;color:var(--mute);padding:0}
+  .fan{position:relative}
+  .fan svg{position:absolute;left:0;top:0}
+  .fan path[data-id]{cursor:pointer}.fan path[data-id]:hover{opacity:.85}
+  .fl{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;line-height:1.15;color:#2a1d18;overflow:hidden;cursor:pointer;font-family:"PT Serif",Georgia,serif}
+  .fl b{font-weight:700;max-width:100%}.fl.r b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .fl span{font-size:.82em;color:#6b5a50;white-space:nowrap}
+  .fl.c b{font-size:17px}.fan .side{position:absolute;font:600 13px "Golos Text",sans-serif;color:var(--mute);transform:translateX(-50%)}
+  .ilist{width:min(900px,100%);min-width:520px;font-size:15px}
+  .ir{display:flex;align-items:baseline;gap:6px;padding:5px 8px 5px calc(8px + var(--d)*26px);border-bottom:1px solid var(--line);position:relative;background:linear-gradient(90deg,transparent calc(var(--d)*26px),transparent 0)}
+  .ir::before{content:"";position:absolute;left:calc(var(--d)*26px - 12px);top:0;bottom:0;border-left:1.5px dotted var(--line)}
+  .ir .ic{font:700 12px "Golos Text";color:var(--red2);min-width:3.4em}
+  .ir .in{cursor:pointer;flex:1}.ir .in:hover b{text-decoration:underline}
+  .ir.f .in b{color:var(--red2)}.ir .in b{color:var(--teal)}
+  .ir em{font-style:normal;color:var(--mute);font-size:13px}.ir small{color:var(--mute);font-size:13px}
+  .tg3{border:0;background:transparent;width:22px;height:22px;font-size:13px;color:var(--mute);padding:0}.tg3s{width:22px;display:inline-block}
+  .empty{padding:50px 20px;text-align:center;color:var(--mute)}
+  .empty h3{color:var(--ink);font-size:26px;margin-bottom:8px}
+  .empty .btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+  .legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin-top:10px}
+  .legend i{display:inline-block;width:18px;height:5px;border-radius:3px;margin-right:6px;vertical-align:middle}
+  </style>
+  <div class="canvas" id="canvas"><div id="treeInner" class="tree"></div></div>
+  <div class="legend"><span><i style="background:var(--teal)"></i>Эрэгтэй</span><span><i style="background:var(--red)"></i>Эмэгтэй</span><span><i style="border-top:2px dashed var(--red2);height:0"></i>Гэрлэлт</span><span>Тасархай хүрээ — бэр, хүргэн</span><span>✝ нас барсан</span><span>Чирж гүйлгэнэ · Ctrl+дугуй, 2 хуруугаар томруулна · −/+ товчоор мөчир эвхэнэ</span></div>
+</section>
+
+<section class="view" id="v-list">
+  <style>
+  table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:13px;color:var(--mute);font-weight:600;background:var(--bg)}
+  tbody tr{cursor:pointer}tbody tr:hover{background:var(--pink)}
+  td .sub{display:block;font-size:13px;color:var(--mute)}
+  td .kin{display:block;font-size:13px;color:var(--teal);font-weight:600}
+  .tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:10px;background:var(--tealbg);color:var(--teal)}
+  .tag.f{background:var(--pink);color:var(--red2)}
+  @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+  </style>
+  <div class="bar">
+    <h2>Гишүүд</h2>
+    <input type="search" id="q" placeholder="Нэр, нутаг, мэргэжлээр хайх…" aria-label="Хайх">
+    <select id="sortSel" aria-label="Эрэмбэлэх"><option value="gen">Үеэр</option><option value="name">Нэрээр</option><option value="birth">Төрсөн оноор</option><option value="upd">Сүүлд засварласан</option></select>
+    <button class="btn pri needw" id="addTop2">+ Хүн нэмэх</button>
+  </div>
+  <table class="stack"><thead><tr><th>Нэр</th><th>Үе</th><th>Он</th><th>Эцэг, эх</th><th>Гэр бүл</th><th>Нутаг, мэргэжил</th></tr></thead><tbody id="rows"></tbody></table>
+</section>
+
+<section class="view" id="v-book">
+  <div class="bar">
+    <h2>Ургийн бичиг</h2>
+    <select id="ancSel" aria-label="Дээш үе удмын төв хүн" title="«Дээш үе удам» хэсгийн төв хүн"></select>
+    <select id="bookStyle" aria-label="Бичгийн хэлбэр"><option value="gen">Үе үеэр</option><option value="branch">Салаа мөчрөөр</option></select>
+    <label style="display:flex;align-items:center;gap:6px;font-size:14px"><input type="checkbox" id="hideLiv" style="width:20px;height:20px"> Амьд хүний мэдээллийг нуух</label>
+    <button class="btn" id="copyTxt">Текст хуулах</button>
+    <button class="btn" id="printBtn" hidden>Хэвлэх</button>
+    <button class="btn pri" id="pdfBook">PDF татах · Хэвлэх</button>
+  </div>
+  <style>
+  .paperwrap{background:var(--line);border-radius:16px;padding:clamp(8px,3vw,32px);overflow-x:auto}
+  .paper{background:#fffdfa;color:#1d1614;font-family:"PT Serif",Georgia,serif;font-size:16px;line-height:1.55;position:relative}
+  #sheet{width:min(100%,820px);margin:0 auto;padding:56px clamp(20px,6vw,72px) 64px;border:1px solid #d9cfc3}
+  .paper.framed::before{content:"";position:absolute;inset:12px;border:1.5px solid #b5202b;pointer-events:none}
+  .paper.framed::after{content:"";position:absolute;inset:17px;border:.6px solid #b5202b;pointer-events:none}
+  .mgv{display:inline-block;position:relative;vertical-align:top}
+  .mgv>span{position:absolute;left:0;top:0;white-space:nowrap;transform-origin:0 0;font-family:"Noto Sans Mongolian",serif}
+  .bk-head{text-align:center;padding:0 40px 18px;position:relative}
+  .bk-head .side{position:absolute;top:4px;font-size:22px;color:#8f1720}
+  .bk-head .side.l{left:0}.bk-head .side.r{right:0}
+  .bk-head .orn{height:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14'%3E%3Cpath d='M0 12h6V4h10v6h-4V7H9v5h10V2H6' fill='none' stroke='%23b5202b' stroke-width='1.6'/%3E%3C/svg%3E") repeat-x center;width:62%;margin:10px auto}
+  .bk-head small{display:block;color:#6b5f5a;font-size:14px}
+  .bk-head h1{font-size:clamp(28px,4vw,40px);color:#8f1720;margin:6px 0}
+  .bk-head p{margin:4px 0;color:#4a3f3a;font-size:14.5px}
+  .paper h2{font-size:22px;color:#8f1720;text-align:center;margin:0;padding:24px 0 10px}
+  .paper h2 span{display:block;font-size:13px;color:#6b5f5a;font-weight:400;font-style:italic;margin-top:4px}
+  .ent{padding:10px 0;border-bottom:1px dotted #cbbfb3;display:grid;grid-template-columns:5.4em 1fr;gap:0 12px}
+  .ent .no{font-weight:700;color:#8f1720;font-size:14px;padding-top:2px}
+  .ent .no .mgv{display:block;margin-top:6px;font-size:15px;color:#4a3f3a;font-weight:400}
+  .ent .nm{font-weight:700;font-size:17px}
+  .ent .nm em{font-weight:400;font-style:normal;color:#6b5f5a;font-size:14.5px}
+  .ent .ln{font-size:14.5px;color:#332a26;margin:1px 0}
+  .ent .ln b{color:#5a4f4a}
+  .mot{padding:12px 6% 12px;text-align:center;border-bottom:1px dotted #cbbfb3}
+  .mot p{margin:0;font-size:18px;font-style:italic;color:#3a2a26;white-space:pre-line}
+  .mot div{margin-top:4px;font-size:14px;color:#8f1720;font-weight:700}
+  .ent .cert{font-size:12.5px;color:#0f5b67}
+  .paper h2.sub{font-size:18px;padding-top:16px}
+  .ent .src{font-size:12.5px;color:#6b5f5a;margin-top:3px}
+  .ent .liv{font-size:13.5px;color:#6b5f5a;font-style:italic}
+  .ent.ind{margin-left:calc(var(--d)*1.3em)}
+  .bk-end{padding-top:30px}
+  .sig{display:grid;grid-template-columns:1fr 1fr;gap:30px;font-size:14px;margin-top:10px}
+  .sig div{border-top:1px solid #1d1614;padding-top:4px;text-align:center}
+  .bk-foot{margin-top:24px;text-align:center;font-size:13px;color:#6b5f5a}
+  #stage{position:fixed;left:-12000px;top:0}
+  .poster{position:relative;background:#fbf7ef;color:#2a1d18;font-family:"PT Serif",Georgia,serif;overflow:hidden}
+  .poster .fr1{position:absolute;inset:22px;border:3px solid #8f1720}
+  .poster .fr2{position:absolute;inset:31px;border:1px solid #b8892d}
+  .poster .band{position:absolute;left:52px;right:52px;height:16px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14'%3E%3Cpath d='M0 12h6V4h10v6h-4V7H9v5h10V2H6' fill='none' stroke='%23b5202b' stroke-width='1.6'/%3E%3C/svg%3E") repeat-x center}
+  .poster .band.t{top:42px}.poster .band.b{bottom:42px}
+  .poster .cor{position:absolute;width:46px;height:46px}
+  .poster .phead{position:absolute;left:150px;right:150px;top:70px;text-align:center}
+  .poster .phead small{display:block;font:600 14px "Golos Text",sans-serif;letter-spacing:.32em;color:#9a7a3e}
+  .poster .phead h1{font-size:50px;line-height:1.05;color:#8f1720;margin:6px 0 0}
+  .poster .phead .sub{font-size:18px;color:#5a4a3f;margin-top:8px}
+  .poster .orn2{height:14px;width:340px;margin:10px auto 0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14'%3E%3Cpath d='M0 12h6V4h10v6h-4V7H9v5h10V2H6' fill='none' stroke='%23b8892d' stroke-width='1.6'/%3E%3C/svg%3E") repeat-x center}
+  .poster .pside{position:absolute;top:78px;font-size:28px;color:#8f1720}
+  .poster .pbody{position:absolute;left:66px;right:66px;display:flex;align-items:center;justify-content:center}
+  .poster .pfoot{position:absolute;left:84px;right:84px;bottom:70px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;font-size:14px;color:#5a4a3f}
+  .poster .pfoot .mot2{flex:1;text-align:center;font-style:italic;font-size:17px;color:#3a2a26}
+  .poster .pfoot .mot2 b{display:block;font-style:normal;font-size:13px;color:#8f1720;margin-top:2px}
+  .poster .lg{display:flex;gap:14px;align-items:center;white-space:nowrap}.poster .lg i{display:inline-block;width:16px;height:5px;margin-right:5px;vertical-align:middle}
+  .poster .card,.poster .gn{background:#fffdf8;border-color:#dccdb2;color:#2a1d18;box-shadow:none!important}
+  .poster .card.m,.poster .gn.m{border-top-color:#0f5b67}.poster .card.f,.poster .gn.f{border-top-color:#b5202b}
+  .poster .card .y,.poster .gn span,.poster .card .g,.poster .card .dead{color:#6b5a50}
+  .poster .card .av{background:#0f5b67}.poster .card.f .av{background:#b5202b}
+  .poster .gn i{color:#8f1720}
+  .poster .tree li::before,.poster .tree li::after,.poster .tree ul ul::before{border-color:#9c8668}
+  .poster .couple .link{border-color:#b5202b}
+  .poster .gl path{stroke:#9c8668}
+  .poster .tg,.poster .tg2,.poster .tg3,.poster .tg3s,.poster .pl,.poster .card .k,.poster .card .bi,.poster .gn i.kk{display:none}
+  .poster .ilist{width:auto;min-width:0;font-size:15px}.poster .ilist.cols{column-gap:36px;column-rule:1px solid #e4d8c4}
+  .poster .ir{border-color:#e4d8c4;break-inside:avoid}.poster .ir::before{border-color:#cdbb9c}.poster .ir .in b{color:#0f5b67}.poster .ir.f .in b{color:#b5202b}.poster .ir em,.poster .ir small{color:#6b5a50}
+  .poster .fan .side{color:#6b5a50}
+  .poster .fl,.poster .fl.r b{overflow:visible;text-overflow:clip}
+  .poster .gn.ctr{box-shadow:0 0 0 3px #b8892d!important}
+  .pg{width:794px;height:1123px;padding:62px 70px 0;overflow:hidden}
+  .pg .run{position:absolute;top:30px;left:0;right:0;text-align:center;font-size:11.5px;color:#8a7d76}
+  .pg .pno{position:absolute;bottom:30px;left:0;right:0;text-align:center;font-size:12px;color:#8a7d76}
+  .pgc{width:654px}
+  .blk{display:flow-root}
+  </style>
+  <div class="paperwrap"><div id="sheet" class="paper framed"></div></div>
+</section>
+
+<section class="view" id="v-tools">
+  <style>
+  .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px}
+  .box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+  .box h3{font-size:21px;margin-bottom:6px}
+  .box p{margin:0 0 12px;color:var(--mute);font-size:15px}
+  .box .btns{display:flex;flex-wrap:wrap;gap:8px}
+  .box.red{background:var(--red);color:#fff;border-color:var(--red)}
+  .box.red p{color:#ffe3e0}
+  .box.red .btn{color:var(--ink)}
+  .wall{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+  .wrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.wrow select{width:auto;flex:1 1 7em}
+  .tools2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px;margin-top:16px}
+  .box select,.box input[type=text]{min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0 12px;font-size:16px;width:100%}
+  .acrow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;margin-bottom:6px}
+  .acrow select{width:auto}
+  @media(max-width:520px){.acrow{grid-template-columns:1fr 1fr}.acrow input{grid-column:1/-1}}
+  .pair{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center}
+  .res{margin-top:12px;padding:14px;border-radius:12px;background:var(--bg);font-size:15px}
+  .res .big{font:700 22px/1.2 "PT Serif",serif;margin-bottom:4px}
+  .ok{color:light-dark(#1d7a3e,#6cd393);font-weight:600}
+  .bad{color:#c77d0e;font-weight:700}
+  .li{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+  .li:last-child{border:0}
+  .li span{flex:1 1 220px}
+  .li small{color:var(--mute);display:block}
+  .help details{border-bottom:1px solid var(--line)}.help summary{min-height:44px;display:flex;align-items:center;font-weight:600;cursor:pointer}.help p{margin:0 0 12px;color:var(--ink);font-size:15px}
+  .iss.e b{color:var(--red2)}.iss.w b{color:#a3620a}.iss.i b{color:var(--teal)}
+  .tips ol{margin:0;padding-left:1.3em;color:var(--ink);font-size:15px}.tips li{margin:6px 0}
+  </style>
+  <div class="bar"><h2>Хэрэгсэл · Хадгалах</h2></div>
+  <div class="grid3">
+    <div class="box red">
+      <h3>Автоматаар хадгалагдана</h3>
+      <p id="saveInfo">Таны оруулсан мэдээлэл бүр шууд хадгалагдана.</p>
+      <div class="btns"><button class="btn" id="undoBtn2">↶ Сүүлийн өөрчлөлтийг буцаах</button></div>
+    </div>
+    <div class="box">
+      <h3>PDF болгох, хэвлэх</h3>
+      <p>Товч дээр дарахад эхлээд <b>урьдчилан харах</b> цонх нээгдэнэ. Хуудас бүрийг шалгаад «Татах» эсвэл «Хэвлэх»-ийг дарна.</p>
+      <div class="btns"><button class="btn pri" id="pdfBook2">Ургийн бичиг</button><button class="btn" id="pdfPoster">Том модыг хуваан хэвлэх</button><button id="pdfTreeOld" hidden></button><button class="btn" id="pngTree">Мод PNG</button></div>
+      <div class="wall"><b>🖼 Хананд өлгөх хэвлэл</b>
+        <div class="wrow"><select id="wallSty" aria-label="Загвар"><option value="down">Үр удам</option><option value="up">Өвөг дээдэс</option><option value="fan">Сэнс</option><option value="hour">Элсэн цаг</option><option value="horiz">Хэвтээ</option><option value="list">Жагсаалт</option></select>
+        <select id="wallPaper" aria-label="Цаасны хэмжээ"><option>A4</option><option selected>A3</option><option>A2</option><option>A1</option></select>
+        <button class="btn tl" id="pdfTree">Бэлдэх</button></div></div>
+    </div>
+    <div class="box">
+      <h3>Ах дүүстээ илгээх, нөөцлөх</h3>
+      <p>Нөөц файлыг (.json) илгээвэл хамаатан тань «Файл ачаалах»-аар нээнэ. <b>GEDCOM</b> бол дэлхийн бүх ургийн бичгийн программ уншдаг стандарт формат: урт хугацааны архивт, бусад программ руу шилжүүлэхэд хэрэглэнэ. Давхардсан хүн автоматаар алгасагдана.</p>
+      <div class="btns"><button class="btn tl" id="expJson">Нөөц файл татах</button><button class="btn tl" id="expGed">GEDCOM (.ged)</button><label class="btn"><input type="file" id="impFile" accept=".json,.ged,application/json" hidden>Файл ачаалах</label><button class="btn" id="expCsv">Excel (CSV)</button><button class="btn" id="copyTxt2">Текст хуулах</button></div>
+    </div>
+  </div>
+
+  <div class="tools2">
+    <div class="box" id="logicBox" style="grid-column:1/-1">
+      <h3>Логик шалгалт</h3>
+      <p>Он, хүйс, гэр бүлийн холбоосын зөрчлийг автоматаар шалгана. <b style="color:var(--red2)">✖ Алдаа</b> — бараг боломжгүй зүйл, заавал засна. <b style="color:#c77d0e">⚠ Анхааруулга</b> — ховор тохиолдол, шалгаад зөв бол орхиж болно. <b style="color:var(--teal)">ℹ Мэдээлэл</b> — дутуу мэдээлэл, нөхөж бөглөхийг зөвлөнө.</p>
+      <div id="logic"></div>
+    </div>
+    <div class="box" id="accessBox" hidden>
+      <h3>Эрх олгох</h3>
+      <p>Ах дүүсийнхээ Google (Gmail) хаягийг нэмнэ. Тэд сайтад «Google-ээр нэвтрэх»-ээр орно. Зөвхөн та эрх өгч, хасна.</p>
+      <div class="acrow"><input type="text" id="acEmail" inputmode="email" placeholder="ner@gmail.com" aria-label="Gmail хаяг"><select id="acRole" aria-label="Эрх"><option value="editor">Засварлах</option><option value="viewer">Зөвхөн үзэх</option></select><button class="btn tl" id="acAdd">Нэмэх</button></div>
+      <div id="acList"></div>
+    </div>
+    <div class="box">
+      <h3>Хамаатан тооцоолох</h3>
+      <p>Хоёр хүн хэн хэндээ хэн болох, нийтлэг өвөг, хэдэн үеийн төрөл болохыг тооцно.</p>
+      <div class="pair"><select id="kA" aria-label="Эхний хүн"></select><span>↔</span><select id="kB" aria-label="Хоёр дахь хүн"></select></div>
+      <div class="res" id="kRes">Хоёр хүнээ сонгоно уу.</div>
+    </div>
+    <div class="box">
+      <h3>Гэрлэлтийн шалгалт</h3>
+      <p>Долоон үеийн уламжлал болон «Угийн бичиг хөтлөх журам»-ын 5.2-ыг шалгана: арван үеийн төрөл, эцэг эхийн овгийн давхцал, нэг сум, хил залгаа сумын уугуул. <b>ℹ</b> нь мэдээлэл, овог нь цусан төрлийн баталгаа биш.</p>
+      <div id="seven"></div>
+    </div>
+    <div class="box">
+      <h3>Давхардсан бүртгэл</h3>
+      <p>Нэр, он, эцэг нь ижил хүмүүсийг илрүүлнэ. Нэгтгэхэд холбоосууд хадгалагдана.</p>
+      <div id="dups"></div>
+    </div>
+    <div class="box">
+      <h3>Хогийн сав</h3>
+      <p>Устгасан хүмүүс энд хадгалагдана. Сэргээхэд гэр бүлийн холбоос нь буцаж залгагдана.</p>
+      <div id="trash"></div>
+    </div>
+    <div class="box">
+      <h3>Тохиргоо</h3>
+      <p>«Би»-г сонговол модны карт бүр дээр тухайн хүн танд хэн болох нь гарна. Энэ сонголт зөвхөн таны төхөөрөмжид хадгалагдана.</p>
+      <label style="display:block;font-size:13px;color:var(--mute)">Би хэн бэ?<select id="meSel"></select></label>
+      <label style="display:block;font-size:13px;color:var(--mute);margin-top:10px">Овог монгол бичгээр (ургийн бичгийн чимэглэлд)<input type="text" id="clanMong" class="mg" maxlength="60" placeholder="ᠰᠢᠷᠠᠨᠤᠳ" style="font-size:18px"></label>
+    </div>
+    <div class="box tips" style="grid-column:1/-1">
+      <h3>Тайлбар, заавар</h3>
+      <div class="help">
+        <details open><summary>Хаанаас эхлэх вэ?</summary><p>«Түргэн эхлэл»-ээр өөрийгөө, эцэг эх, өвөө эмээгээ нэг дор оруулна. Дараа нь модны карт дээр дарж «+ Хүүхэд», «+ Эхнэр», «+ Эцэг», «+ Эх» товчоор бусдыг нэмнэ. Хүн бүрийг өөрийнх нь картаас нэмбэл холбоос автоматаар зөв үүснэ.</p></details>
+        <details><summary>Модны тэмдэглэгээ юу гэсэн үг вэ?</summary><p><b>Хөх тууз</b> — эрэгтэй, <b>улаан тууз</b> — эмэгтэй. <b>Тасархай хүрээ</b> — бэр, хүргэн (гаднаас ирсэн). <b>Улаан тасархай зураас</b> — гэрлэлт. <b>Зүүн дээд буланд байгаа тоо</b> — үеийн дугаар. Эх өвөг 1-р үе, бэр, хүргэн нөхөр, эхнэрийнхээ үеийг авна. <b>✝</b> — нас барсан. <b>Шар хүрээ, «Би»</b> — та өөрөө. <b>Ногоон бичиг</b> (жишээ нь «авга ах») — тухайн хүн танд хэн болох.</p></details>
+        <details><summary>«Үр удам ↓» ба «Өвөг дээдэс ↑»</summary><p><b>Үр удам</b> нь сонгосон өвгөөс доошх бүх хүүхэд, ач, гучийг харуулна. Бэрийн эцэг эх энд харагдахгүй, учир нь тэд өөр овгийн удам. Тэднийг харахын тулд бэрийн карт дээрх <b>«↑ эцэг эх»</b> товчийг дарна. <b>Өвөг дээдэс</b> нь сонгосон хүнээс дээш эцэг, эх хоёр талын өвгийг харуулна.</p></details>
+        <details><summary>Үеийн дугаар хэрхэн тоологддог вэ?</summary><p>Ургийн бичгийн эх өвөг (модны дээд хэсэгт сонгосон хүн) 1-р үе байна. Хүүхэд бүр эцэг эхээсээ нэг үе доор, бэр, хүргэн гэрлэгчийнхээ үед байна. Бэрийн эцэг эх нь бэрээсээ нэг үе дээр тоологдоно.</p></details>
+        <details><summary>Эцгийн нэр, овог</summary><p>Эцгийг сонгоход эцгийн нэр ялгалтаараа («Батын», «Цэрэнгийн», «Доржийн») автоматаар бөглөгдөж, ургийн овог эцгээс уламжлагдана. Эхийн нэрээр овоглодог бол гараар засна.</p></details>
+        <details><summary>Он, жилийн нэр</summary><p>Оныг «1952» гэж бичнэ. Ойролцоо бол «~1890», мэдэхгүй бол хоосон орхино. Он оруулахад жилийн нэр («гал морин жил») автоматаар гарна. Зөвхөн жилийн нэрийг мэдэж байвал «Жилээр» товчоор сонгоно. Жил цагаан сараар солигддог тул 1–2-р сард төрсөн хүний жил өмнөх жил байж болно.</p></details>
+        <details><summary>Долоон үеийн шалгалт, хамаатны цол</summary><p>Монгол уламжлалаар нэг өвгөөс долоон үе дотор гэрлэхийг цээрлэдэг. Эхнэр нөхрийг холбоход эцэг, эх хоёр талын нийтлэг өвгийг хайж, ойр төрөл бол анхааруулна. «Хамаатан тооцоолох» нь хоёр хүн хэн хэндээ хэн болохыг (авга, нагац, үеэл, ач, зээ гэх мэт) тооцно.</p></details>
+        <details><summary>«Угийн бичиг хөтлөх журам»-д хэрхэн нийцдэг вэ?</summary><p>Засгийн газрын 2007 оны 257-р тогтоолоор баталсан журмын дагуу: <b>2.1, 2.10</b> — овог, эцгийн нэр, нэр гурвыг бүртгэнэ, овоггүй хүнийг мэдээлнэ. <b>2.2–2.4</b> — эцгийн овог автоматаар өвлөгдөнө, шаардлагатай бол эхийн овгоор солино. <b>2.8</b> — бэр өөрийн овгоо хадгална. <b>2.9</b> — өргөмөл, хойт эцэгтэй хүүхдэд төрүүлсэн эцэг эхийн овгийг сануулна. <b>3.2</b> — ургийн бичигт доош үеийг ахмадаас нь эхлэн, «Дээш үе удам» хэсэгт нөхөр, эхнэрийн хоёр талыг дээш салбарлуулна. <b>4.2</b> — удмын модны зураглалыг PDF-ээр гаргана. <b>5.2</b> — гэрлэлтийн шалгалт: арван үеийн төрөл (б), эцэг эхийн овгийн давхцал (а), нэг сум, хил залгаа сумын уугуул (б, в). Хил залгаа сумыг сайт мэдэхгүй тул өөрөө шалгана уу. Овог нь 2000-аад онд олон хүн шинээр сонгосон тул цусан төрлийн баталгаа биш, иймээс овгийн давхцлыг «мэдээлэл» гэж харуулна.</p></details>
+        <details><summary>Мэдээллийн баталгаа, өөр нэр, тухайн үеийн нутаг</summary><p><b>Баталгаа</b> — «Баримтаар нотлогдсон», «Ахмадын яриагаар», «Таамаг» гэж ялгана. Ингэснээр хойч үеийнхэн таамгийг баримт гэж андуурахгүй. <b>Өөр нэр</b> — хүүхэд нэр, лам нэр, сольсон нэр (архивт хайхад хэрэгтэй). <b>Тухайн үеийн нутаг</b> — 1931 оноос өмнөх хошуу, аймгийн нэр. Архивт тухайн үеийн нэрээр нь хайдаг. <b>Амьдралын үйл явдал</b> — гэрлэлт, нүүдэл, боловсрол, цэргийн алба, хэлмэгдсэн, цагаатгагдсан он гэх мэт.</p></details>
+        <details><summary>GEDCOM гэж юу вэ?</summary><p>Дэлхийн бүх ургийн бичгийн программ (Gramps, MyHeritage, FamilySearch, Ancestry г.м.) уншдаг стандарт формат. Энэ сайт хэзээ нэгэн цагт байхгүй болсон ч GEDCOM файлаар ургийн бичгээ өөр программд бүтнээр нь шилжүүлнэ. Зураг GEDCOM-д ордоггүй тул бүрэн нөөцөд .json файл хадгална. Бусад программаас гаргасан .ged файлыг «Файл ачаалах»-аар оруулж болно.</p></details>
+        <details><summary>Логик шалгалт юуг шалгадаг вэ?</summary><p>Хүүхэд эцэг эхээсээ өмнө эсвэл 14-өөс бага насны зөрүүтэй төрсөн, үйл явдал төрөхөөс өмнө эсвэл нас барснаас хойш бүртгэгдсэн, овог бүртгэгдээгүй, эцэг эх нь нас барснаас хойш төрсөн, нас барсан он төрсөн оноос өмнө, эцэг нь эмэгтэй эсвэл эх нь эрэгтэй, гэрлэлт нэг талд бүртгэгдсэн, хүүхдийн эцэг эх хоорондоо гэрлэлтээр холбогдоогүй, хэн нэгэн өөрөө өөрийнхөө өвөг болсон, устгасан хүний холбоос үлдсэн зэргийг илрүүлнэ. Холбоосын алдааны ихэнхийг ногоон товчоор нэг дарж засна.</p></details>
+        <details><summary>Устгах, буцаах, хадгалах</summary><p>Мэдээлэл автоматаар хадгалагдана. Буруу засвар хийвэл дээд талын «↶ Буцаах» товч эсвэл Ctrl+Z-ийг ашиглана. Устгасан хүн хогийн саванд орж, «Сэргээх»-ээр холбоосуудтайгаа буцаж ирнэ. Сар бүр «Нөөц файл татах»-аар нөөцлөөрэй.</p></details>
+        <details><summary>Хэвлэх, илгээх</summary><p>«Ургийн бичиг» хэсэгт үе үеэр эсвэл салаа мөчрөөр нь сонгоод «PDF татах»-ыг дарна. Амьд хүмүүсийн мэдээллийг бусдад үзүүлэхгүй бол «Амьд хүний мэдээллийг нуух»-ыг чагтална. Том модыг «Мод · том хэвлэл»-ээр олон хуудсанд хувааж хэвлээд нааж болно.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<style>
+dialog{border:0;border-radius:18px;padding:0;width:min(680px,calc(100vw - 16px));max-height:calc(100vh - 24px);background:var(--panel);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(20,10,8,.55)}
+.dh{display:flex;align-items:center;gap:12px;padding:14px 16px 14px 20px;background:var(--red);color:#fff;position:sticky;top:0;z-index:2}
+.dh h3{font-size:23px;flex:1}
+.dh .kin{font-size:14px;color:#ffe3e0;display:block;font-family:"Golos Text",sans-serif;margin-top:2px}
+label.btn.dis{opacity:.5;pointer-events:none}
+.dh button{background:transparent;border:0;color:#fff;font-size:28px;width:44px;height:44px}
+.db{padding:16px 20px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px}
+.db label{display:flex;flex-direction:column;font-size:13px;color:var(--mute);gap:4px}
+.db .full{grid-column:1/-1}
+.db input,.db select,.db textarea{min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:8px 12px;font-size:16px;color:var(--ink);width:100%}
+.db textarea{min-height:80px;resize:vertical}
+.db .hint{font-size:12.5px;color:var(--teal);min-height:1em}
+.db .sec{grid-column:1/-1;font:700 15px "PT Serif",serif;color:var(--red2);border-bottom:1px solid var(--line);padding-bottom:4px;margin-top:4px}
+.inrow{display:flex;gap:6px}.inrow input{flex:1}
+.inrow .btn{flex:none}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:4px;background:var(--pink);color:var(--ink);border-radius:20px;padding:4px 4px 4px 12px;font-size:14px}
+.chip button{border:0;background:transparent;width:28px;height:28px;border-radius:50%;font-size:16px}
+.warn{grid-column:1/-1;background:var(--warn);border:1px solid #e3a13a;border-radius:12px;padding:10px 14px;font-size:14.5px}
+.warn b{color:#a3620a}
+.warn button{margin:6px 6px 0 0}
+.photo{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.photo .av{margin:0;width:72px;height:72px;font-size:26px;border:0;flex:none;cursor:zoom-in}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap}
+.th{position:relative;width:56px;height:56px;border-radius:10px;overflow:hidden;border:2px solid var(--line);padding:0;background:var(--bg);cursor:zoom-in}
+.th.main{border-color:var(--gold)}
+.th img{width:100%;height:100%;object-fit:cover;display:block}
+.th .st{position:absolute;left:2px;top:2px;background:var(--gold);color:#1d1614;font-size:10px;font-weight:700;border-radius:6px;padding:0 4px}
+#pv{width:min(1000px,calc(100vw - 16px));height:calc(100vh - 24px);background:#120d0c;color:#fff}
+#pv .pvw{display:grid;grid-template-rows:auto 1fr auto;height:100%}
+#pv .lbh{display:flex;align-items:center;gap:10px;padding:10px 12px 10px 18px}
+#pv .lbh b{flex:1;font:700 19px "PT Serif",serif}
+#pv .lbh button{background:transparent;border:0;color:#fff;font-size:28px;width:44px;height:44px}
+#pv .pvb{overflow:auto;background:#3a302d;padding:18px;display:flex;flex-direction:column;align-items:center;gap:18px;min-height:0}
+#pv .pvb figure{margin:0;width:100%;max-width:820px;text-align:center}
+#pv .pvb img{width:100%;height:auto;display:block;background:#fff;box-shadow:0 6px 24px rgba(0,0,0,.45)}
+#pv .pvb figcaption{font-size:13px;color:#d9cfc8;margin-top:6px}
+#pv .lbf{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 14px}
+#pv .lbf .sp{flex:1;color:#cbbfb8;font-size:14px;min-width:12em}
+#pv .lbf .btn{background:#2a2220;border-color:#4a3f3a;color:#fff}
+#pv .lbf .btn.pri{background:var(--red);border-color:var(--red)}
+#pvPrint{display:none}
+@media print{body.pvp>*:not(#pvPrint){display:none!important}body.pvp #pvPrint{display:block!important}#pvPrint img{display:block;width:100%;height:auto;break-after:page;page-break-after:always}#pvPrint img:last-child{break-after:auto;page-break-after:auto}}
+#lb{width:min(980px,calc(100vw - 16px));background:#120d0c;color:#fff}
+#lb .lbw{display:grid;grid-template-rows:auto 1fr auto;max-height:calc(100vh - 24px)}
+#lb .lbh{display:flex;align-items:center;gap:10px;padding:10px 12px 10px 18px}
+#lb .lbh b{flex:1;font:700 19px "PT Serif",serif}
+#lb .lbh button{background:transparent;border:0;color:#fff;font-size:28px;width:44px;height:44px}
+#lb .lbi{position:relative;display:grid;place-items:center;min-height:0;background:#000}
+#lb .lbi img{max-width:100%;max-height:calc(100vh - 170px);object-fit:contain;display:block}
+#lb .nav{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:24px}
+#lb .nav:hover{background:rgba(255,255,255,.32)}
+#lb .prev{left:10px}#lb .next{right:10px}
+#lb .lbf{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 14px}
+#lb .lbf .sp{flex:1;color:#cbbfb8;font-size:14px}
+#lb .lbf .btn{background:#2a2220;border-color:#4a3f3a;color:#fff}
+#lb .lbf .btn.pri{background:var(--red);border-color:var(--red)}
+details.more{grid-column:1/-1;border:1px solid var(--line);border-radius:12px;padding:0 14px}
+details.more summary{min-height:44px;display:flex;align-items:center;font-weight:600;cursor:pointer}
+details.more[open]{padding-bottom:14px}
+details.more .in{display:grid;gap:12px}
+.srcl{display:flex;flex-direction:column;gap:6px}
+.srci{display:flex;gap:8px;align-items:center;background:var(--bg);border-radius:10px;padding:6px 6px 6px 12px;font-size:14px}
+.srci span{flex:1}.srci b{color:var(--teal);font-weight:600}
+.srci button{border:0;background:transparent;width:32px;height:32px;font-size:16px}
+.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:4px}
+.evadd{display:grid;grid-template-columns:5em minmax(0,9em) 1fr auto;gap:6px}
+@media(max-width:520px){.evadd{grid-template-columns:5em 1fr}.evadd input#evT{grid-column:1/-1}}
+.warn .info{color:var(--teal);font-weight:600}
+.srcadd{display:grid;grid-template-columns:minmax(0,10em) 1fr auto;gap:6px}
+.yf{grid-column:1/-1;background:var(--tealbg);border-radius:12px;padding:12px;display:grid;gap:8px}
+.yf .row{display:flex;flex-wrap:wrap;gap:6px}
+.yf select,.yf input{flex:1 1 8em}
+.yf .yrs{display:flex;flex-wrap:wrap;gap:6px}
+.quick{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}
+.df{display:flex;flex-wrap:wrap;gap:8px;padding:12px 20px 16px;border-top:1px solid var(--line);position:sticky;bottom:0;background:var(--panel);align-items:center}
+.df .sp{flex:1}
+.df small{color:var(--mute);width:100%;font-size:12.5px}
+@media(max-width:520px){.db{grid-template-columns:1fr}.srcadd{grid-template-columns:1fr auto}.srcadd select{grid-column:1/-1}}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(140px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-size:15px;max-width:calc(100vw - 32px);transition:transform .25s;z-index:50;display:flex;gap:12px;align-items:center}
+#toast.on{transform:translateX(-50%) translateY(0)}
+#toast button{background:transparent;border:1px solid currentColor;color:inherit;border-radius:8px;padding:4px 10px;min-height:34px}
+#busy{position:fixed;inset:0;background:rgba(20,10,8,.55);display:none;place-items:center;z-index:60;color:#fff;font-size:18px;text-align:center;padding:20px}
+#busy.on{display:grid}
+</style>
+<dialog id="dlg">
+  <form id="pform" novalidate>
+    <div class="dh"><h3 id="dTitle">Хүн нэмэх<span class="kin" id="dKin"></span></h3><button type="button" id="dClose" aria-label="Хаах">×</button></div>
+    <div class="db">
+      <div class="warn" id="dupWarn" hidden></div>
+      <div class="warn" id="logWarn" hidden></div>
+      <div class="full photo"><button type="button" class="av" id="fAv" aria-label="Зургийг томоор харах">?</button>
+        <div class="thumbs" id="fThumbs"></div>
+        <label class="btn sm" id="fPhotoAdd"><input type="file" id="fPhoto" accept="image/*" multiple hidden><span id="fPhotoN">+ Зураг</span></label></div>
+      <label>Нэр *<input id="fGiven" maxlength="60" autocomplete="off"></label>
+      <label>Эцгийн нэр<input id="fPat" maxlength="60" autocomplete="off" placeholder="эцгийг сонговол автоматаар"></label>
+      <label>Ургийн овог<input id="fClan" maxlength="60" autocomplete="off"></label>
+      <label>Хүйс<select id="fSex"><option value="m">Эрэгтэй</option><option value="f">Эмэгтэй</option></select></label>
+      <label>Төрсөн он<span class="inrow"><input id="fBirth" maxlength="20" placeholder="1952 эсвэл ~1890"><button type="button" class="btn sm" data-yf="fBirth">Жилээр</button></span><span class="hint" id="hBirth"></span></label>
+      <label>Нас барсан он<span class="inrow"><input id="fDeath" maxlength="20" placeholder="амьд бол хоосон"><button type="button" class="btn sm" data-yf="fDeath">Жилээр</button></span><span class="hint" id="hDeath"></span></label>
+      <div class="yf" id="yf" hidden>
+        <div style="font-size:14px">Махбод, амьтнаа сонгоод ойролцоох оноо бичнэ үү. Тохирох он доор гарна <span style="color:var(--mute)">(жил цагаан сараар солигдоно)</span>.</div>
+        <div class="row"><select id="yfE" aria-label="Махбод"></select><select id="yfA" aria-label="Амьтан"></select><input id="yfN" type="number" inputmode="numeric" placeholder="ойролцоо он, ж: 1900" aria-label="Ойролцоо он"></div>
+        <div class="yrs" id="yfR"></div>
+      </div>
+      <label>Төрсөн нутаг (одоогийн нэрээр)<input id="fPlace" maxlength="80" placeholder="аймаг, сум"></label>
+      <label>Тухайн үеийн нутаг<input id="fOld" maxlength="100" placeholder="ж: Сэцэн хан аймгийн Ахай гүний хошуу"></label>
+      <div class="full"><label>Уугуул нутаг — аймаг, сум, баг <span style="color:var(--mute)">(журмын 5.2: гэрлэлтийн шалгалтад ашиглана)</span></label>
+        <div class="tri"><input id="fNatA" maxlength="40" placeholder="аймаг" aria-label="Уугуул аймаг"><input id="fNatS" maxlength="40" placeholder="сум" aria-label="Уугуул сум"><input id="fNatB" maxlength="40" placeholder="баг" aria-label="Уугуул баг"></div></div>
+      <label>Мэргэжил, алба<input id="fJob" maxlength="80"></label>
+      <label>Мэдээллийн баталгаа<select id="fCert"><option value="">Тодорхойгүй</option><option value="doc">Баримтаар нотлогдсон</option><option value="oral">Ахмадын яриагаар</option><option value="guess">Таамаг</option></select></label>
+      <label class="full">Өөр нэр <span style="color:var(--mute)">(хүүхэд нэр, лам нэр, хуучин нэр — таслалаар)</span><input id="fAlt" maxlength="120" placeholder="ж: Жамбалдорж (лам нэр), Бага Дорж"></label>
+      <div class="sec">Гэр бүл</div>
+      <label>Эцэг<select id="fFather"></select></label>
+      <label>Эх<select id="fMother"></select></label>
+      <label>Эцэг эхтэй холбоо<select id="fRel"><option value="">Төрсөн</option><option value="adopt">Өргөмөл</option><option value="step">Хойт / дагавар</option></select><span class="hint" id="relHint" style="color:#a3620a"></span></label>
+      <div><label>Эхнэр / нөхөр</label><div class="chips" id="fSpouses"></div></div>
+      <label class="full"><select id="fSpAdd" aria-label="Эхнэр нөхөр холбох"></select></label>
+      <div class="warn" id="kinWarn" hidden></div>
+      <details class="more" id="more"><summary>Нэмэлт: захиас, үйл явдал, намтар, эх сурвалж, монгол бичиг</summary><div class="in">
+        <label>Захиас, сургаал, дуртай зүйр үг<textarea id="fMotto" maxlength="1500" placeholder="Үр хойчдоо захисан үг, байнга хэлдэг байсан зүйр цэцэн үг. Жишээ нь: «Эрдэм номын дэргэд эрдэнэ нь шороо»"></textarea><span class="hint" style="color:var(--mute)">Ургийн бичигт тусгай хэсэгт хэвлэгдэнэ.</span></label>
+        <div><label>Амьдралын үйл явдал <span style="color:var(--mute)">(гэрлэлт, нүүдэл, боловсрол, алба, хэлмэгдэл…)</span></label><div class="srcl" id="evList"></div>
+          <div class="evadd" style="margin-top:6px"><input id="evY" inputmode="numeric" maxlength="10" placeholder="он" aria-label="Он"><select id="evK" aria-label="Үйл явдлын төрөл"><option>Гэрлэсэн</option><option>Нүүж суурьшсан</option><option>Боловсрол</option><option>Цэргийн алба</option><option>Ажил, алба</option><option>Шагнал</option><option>Хэлмэгдсэн</option><option>Цагаатгагдсан</option><option>Бусад</option></select><input id="evT" maxlength="200" placeholder="тайлбар, газар" aria-label="Тайлбар"><button type="button" class="btn sm" id="evAdd">Нэмэх</button></div></div>
+        <label>Намтар, тэмдэглэл<textarea id="fNote" maxlength="3000" placeholder="Намтар, шагнал, дурсамж…"></textarea></label>
+        <label>Нэр монгол бичгээр<input id="fMong" class="mg" maxlength="60" style="font-size:18px" placeholder="ᠳᠣᠷᠵᠢ"></label>
+        <div><label>Эх сурвалж</label><div class="srcl" id="srcList"></div>
+          <div class="srcadd" style="margin-top:6px"><select id="srcK" aria-label="Эх сурвалжийн төрөл"><option>Ахмадын яриа</option><option>Архивын баримт</option><option>Бичиг баримт</option><option>Гэрэл зураг</option><option>Хуучин ургийн бичиг</option><option>Бусад</option></select><input id="srcT" maxlength="200" placeholder="ж: Батсүх гуай ярьсан, 1995" aria-label="Эх сурвалж"><button type="button" class="btn sm" id="srcAdd">Нэмэх</button></div></div>
+      </div></details>
+      <div class="quick" id="quick"></div>
+    </div>
+    <div class="df">
+      <button type="button" class="btn danger" id="dDel">Устгах</button>
+      <button type="button" class="btn" id="dMe">Энэ бол би</button>
+      <span class="sp"></span>
+      <button type="button" class="btn" id="dCancel">Болих</button>
+      <button type="submit" class="btn pri" id="dSave">Хадгалах</button>
+      <small id="dUpd"></small>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="lb" aria-label="Зураг">
+  <div class="lbw">
+    <div class="lbh"><b id="lbName"></b><span id="lbCount" style="color:#cbbfb8"></span><button type="button" id="lbClose" aria-label="Хаах">×</button></div>
+    <div class="lbi"><img id="lbImg" alt=""><button type="button" class="nav prev" aria-label="Өмнөх зураг">‹</button><button type="button" class="nav next" aria-label="Дараагийн зураг">›</button></div>
+    <div class="lbf"><span class="sp">Сумаар эсвэл хуруугаар шударч сольно</span><button type="button" class="btn" id="lbDel">Устгах</button><button type="button" class="btn pri" id="lbMain">Үндсэн зураг болгох</button></div>
+  </div>
+</dialog>
+<dialog id="pv" aria-label="Урьдчилан харах">
+  <div class="pvw">
+    <div class="lbh"><b id="pvT">Урьдчилан харах</b><span id="pvInfo" style="color:#cbbfb8;font-size:14px"></span><button type="button" id="pvClose" aria-label="Хаах">×</button></div>
+    <div class="pvb" id="pvBody"></div>
+    <div class="lbf"><span class="sp" id="pvNote"></span><button type="button" class="btn" id="pvPrintBtn">🖨 Хэвлэх</button><button type="button" class="btn pri" id="pvDl">⬇ Татах</button></div>
+  </div>
+</dialog>
+<div id="pvPrint" aria-hidden="true"></div>
+<dialog id="wiz">
+  <form id="wform" novalidate>
+    <div class="dh"><h3>Түргэн эхлэл</h3><button type="button" data-close aria-label="Хаах">×</button></div>
+    <div class="db">
+      <p class="full" style="margin:0;color:var(--mute);font-size:15px">Мэдэх хэсгээ л бөглөнө үү. Дараа нь модноос хүн бүрийг нэмж, засна.</p>
+      <label class="full">Ургийн овог<input id="wClan" maxlength="60"></label>
+      <div class="sec">Та</div>
+      <label>Таны нэр *<input id="wMe" maxlength="60"></label>
+      <label>Хүйс<select id="wSex"><option value="m">Эрэгтэй</option><option value="f">Эмэгтэй</option></select></label>
+      <label>Төрсөн он<input id="wMeB" maxlength="20"></label><span></span>
+      <div class="sec">Эцэг эх</div>
+      <label>Эцгийн нэр<input id="wF" maxlength="60"></label><label>Эцгийн төрсөн он<input id="wFB" maxlength="20"></label>
+      <label>Эхийн нэр<input id="wM" maxlength="60"></label><label>Эхийн төрсөн он<input id="wMB" maxlength="20"></label>
+      <div class="sec">Эцгийн тал</div>
+      <label>Өвөө (эцгийн эцэг)<input id="wGF" maxlength="60"></label><label>Эмээ (эцгийн эх)<input id="wGM" maxlength="60"></label>
+    </div>
+    <div class="df"><span class="sp"></span><button type="button" class="btn" data-close>Болих</button><button type="submit" class="btn pri">Ургаа үүсгэх</button></div>
+  </form>
+</dialog>
+
+<style>
+#gate{position:fixed;inset:0;z-index:70;background:var(--red);display:grid;place-items:center;padding:20px}
+#gate .gc{background:var(--panel);color:var(--ink);border-radius:20px;padding:32px 28px;max-width:440px;width:100%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+#gate h2{font-size:32px;margin:8px 0}
+#gate p{color:var(--mute);margin:8px 0 18px}
+#gate .em{display:block;font-weight:700;color:var(--ink);word-break:break-all}
+body.ro .needw{display:none!important}
+</style>
+<div id="gate" hidden><div class="gc">
+  <div class="hee" style="border-radius:6px"></div>
+  <h2>Ургийн бичиг</h2>
+  <p id="gateT">Ургийн бичгээ үзэх, засахын тулд Google бүртгэлээрээ нэвтэрнэ үү.</p>
+  <button class="btn pri" id="gateBtn" style="width:100%">Google-ээр нэвтрэх</button>
+</div></div>
+<div id="toast" role="status" aria-live="polite"><span id="toastT"></span></div>
+<div id="busy"><span id="busyT">PDF бэлдэж байна…</span></div>
+<div id="stage" aria-hidden="true"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const LK='urag.v1',NOW=new Date().getFullYear(),inClaude=!!(window.claude&&window.claude.use);
+const FIELDS=['id','given','pat','clan','mong','sex','birth','death','place','job','father','mother','rel','spouses','note','src','photo','photos','motto','alt','oldPlace','natA','natS','natB','cert','ev','ts','upd','updBy'];
+let P={},T={},meta={clan:'',root:'',clanMong:''},sample=false,db=null,mode='wait',undo=[],zoom=1,hadData=false;
+let me=ls.get('urag.me',''),collapsed=new Set(ls.get('urag.col',[])),ignored=new Set(ls.get('urag.ign',[]));
+let readOnly=false,FB=null,emptySeen=false;
+let view={mode:['down','up','fan','hour','horiz','list'].includes(ls.get('urag.sty','down'))?ls.get('urag.sty','down'):'down',focus:''},draft=null,editing=false,autoPat='',OV=null,yfTarget='';
+
+/* ---------- Mongolian helpers ---------- */
+const AN=['хулгана','үхэр','бар','туулай','луу','могой','морин','хонин','бичин','тахиа','нохой','гахай'];
+const EL=['модон','гал','шороон','төмөр','усан'];
+const zIdx=y=>[((y-4)%12+12)%12,Math.floor(((y-4)%10+10)%10/2)];
+function zodiac(y){if(!y||y===9999)return'';const [a,e]=zIdx(y);return EL[e]+' '+AN[a]+' жил'}
+function genitive(n){
+  n=(n||'').trim();if(!n)return'';const l=n.toLowerCase();
+  let back=true;for(let i=l.length-1;i>=0;i--){if(/[аоуыяёю]/.test(l[i])){back=true;break}if(/[эөүе]/.test(l[i])){back=false;break}}
+  if(/й$/.test(l))return n+'н';
+  if(/(аа|ээ|оо|өө|уу|үү|иа)$/.test(l)||/[уү]$/.test(l))return n+'гийн';
+  if(/и$/.test(l))return n+'йн';
+  if(/[аэоө]$/.test(l))return n.slice(0,-1)+(back?'ын':'ийн');
+  if(/н$/.test(l))return n+(back?'ы':'гийн');
+  if(/[жчшгьк]$/.test(l))return n+'ийн';
+  return n+(back?'ын':'ийн');
+}
+const MTITLE='ᠤᠷᠤᠭ ᠤᠨ ᠪᠢᠴᠢᠭ';
+
+/* ---------- sample ---------- */
+function sampleData(){
+  const L=[
+  ['a1','Дамдин','','m','~1868','1931','Хэнтий, Батширээт','Малчин, уяач','','',['a2']],
+  ['a2','Ханд','','f','~1872','1940','Хэнтий','','','',['a1']],
+  ['b1','Цэрэн','Дамдины','m','1895','1962','Хэнтий, Батширээт','Хоршооны дарга','a1','a2',['b2']],
+  ['b2','Должин','','f','1899','1975','Хэнтий, Биндэр','','','',['b1']],
+  ['b3','Сэрээтэр','Дамдины','f','1901','1980','Хэнтий','Эмч','a1','a2',[]],
+  ['c1','Батсүх','Цэрэнгийн','m','1928','1999','Хэнтий, Батширээт','Малын эмч','b1','b2',['c2']],
+  ['c2','Оюун','','f','1932','2010','Дорнод, Чойбалсан','Багш','','',['c1']],
+  ['c3','Пүрэв','Цэрэнгийн','m','1934','2005','Хэнтий','Жолооч','b1','b2',['c4']],
+  ['c4','Гэрэл','','f','1938','','Сэлэнгэ','Оёдолчин','','',['c3']],
+  ['d1','Ганбаатар','Батсүхийн','m','1956','','Улаанбаатар','Инженер','c1','c2',['d2']],
+  ['d2','Нарантуяа','','f','1959','','Архангай','Эмч','','',['d1']],
+  ['d3','Сарангэрэл','Батсүхийн','f','1961','','Улаанбаатар','Хуульч','c1','c2',[]],
+  ['d4','Энхболд','Пүрэвийн','m','1963','','Хэнтий','Малчин','c3','c4',[]],
+  ['e1','Тэмүүлэн','Ганбаатарын','m','1985','','Улаанбаатар','Програмист','d1','d2',[]],
+  ['e2','Ану','Ганбаатарын','f','1990','','Улаанбаатар','Эдийн засагч','d1','d2',[]]];
+  const o={};L.forEach(([id,given,pat,sex,birth,death,place,job,father,mother,spouses],i)=>{
+    o[id]={id,given,pat,clan:['a2','b2','c2','c4','d2'].includes(id)?'':'Шарнууд',mong:'',sex,birth,death,place,job,father,mother,rel:'',spouses,note:'',src:[],photo:'',ts:i,upd:0}});
+  o.b2.clan='Хиад';o.b2.note='Биндэр сумын Хиад овгийн Жамбалын охин.';
+  o.a1.note='Наадамд хурдан морь уяж түрүүлж байсан гэдэг.';o.a1.src=[{k:'Ахмадын яриа',t:'Батсүх гуай ярьсан, 1995'}];
+  o.b1.src=[{k:'Архивын баримт',t:'Хэнтий аймгийн архив, хоршооны бүртгэл'}];
+  return o;
+}
+
+/* ---------- index, generations ---------- */
+let CH={},GEN={},MAXG=1;
+function yr(s){const m=String(s||'').match(/\d{3,4}/);return m?+m[0]:9999}
+function byBirth(a,b){return yr(a.birth)-yr(b.birth)||(a.ts||0)-(b.ts||0)}
+const kids=id=>CH[id]||[];
+function index(){
+  CH={};for(const p of Object.values(P))for(const x of new Set([p.father,p.mother]))if(x&&P[x])(CH[x]=CH[x]||[]).push(p);
+  for(const k in CH)CH[k].sort(byBirth);
+  GEN={};const busy=new Set();
+  const g=id=>{if(GEN[id])return GEN[id];const p=P[id];if(!p||busy.has(id))return 1;busy.add(id);
+    let v=1;const ps=[p.father,p.mother].filter(x=>P[x]);
+    if(ps.length)v=1+Math.max(...ps.map(g));
+    else{const sp=(p.spouses||[]).find(x=>P[x]&&(P[P[x].father]||P[P[x].mother]));if(sp)v=g(sp)}
+    busy.delete(id);return GEN[id]=v};
+  Object.keys(P).forEach(g);
+  const root=defaultRoot();
+  if(P[root]){const MG={};const q=[[root,1]];
+    while(q.length){const [id,d]=q.shift();if(MG[id])continue;MG[id]=d;
+      for(const s of P[id].spouses||[])if(P[s]&&!MG[s])MG[s]=d;
+      for(const k of kids(id))if(!MG[k.id])q.push([k.id,d+1])}
+    for(let pass=0,ch=true;ch&&pass<40;pass++){ch=false;
+      for(const p of Object.values(P)){if(MG[p.id])continue;let v=0;
+        for(const k of kids(p.id))if(MG[k.id]){v=MG[k.id]-1;break}
+        if(!v)for(const x of [p.father,p.mother])if(MG[x]){v=MG[x]+1;break}
+        if(!v)for(const x of p.spouses||[])if(MG[x]){v=MG[x];break}
+        if(v){MG[p.id]=v;ch=true}}}
+    const base=Math.min(...Object.values(MG));
+    for(const id in GEN)GEN[id]=MG[id]!=null?MG[id]-base+1:GEN[id];}
+  MAXG=Math.max(1,...Object.values(GEN));
+}
+const full=p=>p?[p.pat,p.given].filter(Boolean).join(' '):'';
+const short=p=>p?(p.pat?p.pat[0]+'. ':'')+p.given:'';
+const years=p=>{const b=p.birth||'',d=p.death||'';return b||d?(b||'?')+(d?' – '+d:''):''};
+const living=p=>!p.death&&(yr(p.birth)<9999?yr(p.birth)>NOW-100:GEN[p.id]>=MAXG-1);
+function isIn(p){return !(P[p.father]||P[p.mother])&&(p.spouses||[]).some(s=>P[s]&&(P[P[s].father]||P[P[s].mother]))}
+function countDesc(id,seen=new Set()){if(seen.has(id))return 0;seen.add(id);return kids(id).reduce((s,k)=>s+1+countDesc(k.id,seen),0)}
+function defaultRoot(){
+  if(meta.root&&P[meta.root])return meta.root;
+  let best=null,bc=-1;
+  for(const t of Object.values(P)){if(P[t.father]||P[t.mother]||isIn(t))continue;const c=countDesc(t.id);if(c>bc||(c===bc&&t.sex==='m'&&best.sex!=='m')){bc=c;best=t}}
+  return best?best.id:(Object.keys(P)[0]||'');
+}
+function topOf(id){let x=id;const seen=new Set([id]);
+  for(;;){const o=P[x];if(!o)return id;let p=P[o.father]?o.father:P[o.mother]?o.mother:null;
+    if(!p){const s=(o.spouses||[]).find(s=>P[s]&&(P[P[s].father]||P[P[s].mother]));if(s&&!seen.has(s)){seen.add(s);x=s;continue}return x}
+    if(seen.has(p))return x;seen.add(p);x=p}}
+
+/* ---------- kinship ---------- */
+const G=id=>OV&&OV.id===id?OV:P[id];
+function anc(id){const m=new Map([[id,{d:0,first:null}]]),q=[id];
+  while(q.length){const x=q.shift(),o=G(x);if(!o)continue;const cur=m.get(x);if(cur.d>30)continue;
+    for(const p of [o.father,o.mother])if(p&&G(p)&&!m.has(p)){m.set(p,{d:cur.d+1,first:x===id?p:cur.first});q.push(p)}}
+  return m}
+function blood(a,b,A=anc(a)){const B=anc(b);let best=null;
+  for(const [k,v] of A){const w=B.get(k);if(w){const s=v.d+w.d;if(!best||s<best.s)best={c:k,da:v.d,db:w.d,s,fa:v.first,fb:w.first}}}return best}
+const older=(x,y)=>yr(x.birth)<yr(y.birth);
+const cap=s=>s[0].toUpperCase()+s.slice(1);
+function ancWord(n,f){const W=['','','','элэнц','хуланц','өлөнц'];return n===1?(f?'Эх':'Эцэг'):n===2?(f?'Эмээ':'Өвөө'):n<=5?cap(W[n])+(f?' эмээ':' өвөө'):n+'-р үеийн өвөг'}
+function term(a,b,A){
+  const X=G(a),Y=G(b);if(!X||!Y)return null;if(a===b)return{t:'Өөрөө',k:0};
+  const f=Y.sex==='f';
+  if((X.spouses||[]).includes(b))return{t:f?'Эхнэр':'Нөхөр',k:0,sp:1};
+  const r=blood(a,b,A);
+  if(r){const {da,db:dd}=r;let t;
+    if(da===0)t=dd===1?(f?'Охин':'Хүү'):dd===2?((G(r.fb)?.sex==='f'?'Зээ ':'Ач ')+(f?'охин':'хүү')):dd===3?'Гуч':dd===4?'Жич':dd+'-р үеийн үр';
+    else if(dd===0)t=ancWord(da,f);
+    else if(dd===1&&da>=3){let X=null;for(const [k,v] of (A||anc(a)))if(v.d===da-1&&G(k)&&(G(k).father===r.c||G(k).mother===r.c)){X=G(k);break}
+      t=X?genitive(ancWord(da-1,X.sex==='f'))+' '+(older(Y,X)?(f?'эгч':'ах'):'дүү'):da+' үеийн төрөл'}
+    else if(da===1&&dd===1)t=yr(X.birth)===9999||yr(Y.birth)===9999?(f?'Эгч дүү':'Ах дүү'):older(Y,X)?(f?'Эгч':'Ах'):(f?'Охин дүү':'Дүү');
+    else if(da===2&&dd===1)t=(G(r.fa)?.sex==='f'?'Нагац':'Авга')+(f?' эгч':' ах');
+    else if(da===1&&dd===2)t=(G(r.fb)?.sex==='f'?'Зээ ':'Ач ')+(f?'охин':'хүү');
+    else if(da===2&&dd===2)t='Үеэл '+(yr(X.birth)===9999||yr(Y.birth)===9999?(f?'эгч дүү':'ах дүү'):older(Y,X)?(f?'эгч':'ах'):'дүү');
+    else t=Math.max(da,dd)+' үеийн төрөл';
+    return{t,k:Math.max(da,dd),r,blood:1}}
+  for(const s of X.spouses||[])if(G(s)&&blood(s,b)){const t2=term(s,b);return{t:(G(s).sex==='f'?'Эхнэрийн':'Нөхрийн')+' тал · '+t2.t.toLowerCase(),k:99}}
+  for(const s of Y.spouses||[])if(G(s)&&s!==a&&blood(a,s)){const t2=term(a,s);return{t:genitive(t2.t)+' '+(f?'эхнэр':'нөхөр'),k:99}}
+  return{t:'Цусан төрөл биш',k:99};
+}
+function clansOf(x){const S=new Set();for(const o of [x,G(x.father),G(x.mother)])if(o&&norm(o.clan))S.add(norm(o.clan));return S}
+function ancDepth(id){let m=0;for(const v of anc(id).values())m=Math.max(m,v.d);return m}
+function marriageInfo(a,b){const A=G(a),B=G(b),out=[];if(!A||!B)return out;
+  const r=blood(a,b);
+  if(r){const k=Math.max(r.da,r.db),c=full(G(r.c));
+    if(r.da===0||r.db===0)out.push({lvl:'err',t:'Шууд удам (нийтлэг өвөг: '+c+')'});
+    else if(k<=7)out.push({lvl:'warn',t:k+' үеийн төрөл, нийтлэг өвөг '+c+'. Долоон үеийн уламжлал, журмын 5.2б-д хамаарна.'});
+    else if(k<=10)out.push({lvl:'info',t:k+' үеийн төрөл, нийтлэг өвөг '+c+'. Журмын 5.2б-д заасан арван үеийн хүрээнд байна.'})}
+  const ca=clansOf(A),cb=clansOf(B),same=[...ca].filter(x=>cb.has(x));
+  if(same.length){const nm=same.map(n=>{for(const o of Object.values(P))if(norm(o.clan)===n)return o.clan;return n});out.push({lvl:'info',t:'Эцэг, эхийн талын овог давхацна: '+nm.join(', ')+' (журмын 5.2а). Овог нь цусан төрлийн баталгаа биш тул ургийн бичгээр нягтална уу.'})}
+  const na=norm(A.natA),nb=norm(B.natA),sa=norm(A.natS),sb=norm(B.natS);
+  if(na&&na===nb&&sa&&sa===sb){const dA=ancDepth(a),dB=ancDepth(b);if(Math.min(dA,dB)<10)out.push({lvl:'info',t:'Хоёулаа '+(A.natS||'')+' сумын уугуул, арван үеийн угаа бүрэн тогтоогоогүй (мэдэгдэх '+Math.min(dA,dB)+' үе). Журмын 5.2б-д заасны дагуу ургаа нягтлах шаардлагатай.'})}
+  else if(na&&na===nb&&sa&&sb&&sa!==sb)out.push({lvl:'info',t:(A.natS||'')+', '+(B.natS||'')+' сумын уугуул. Хил залгаа сум эсэхийг шалгана уу (журмын 5.2в).'});
+  return out}
+function coupleChecks(){const out=[],seen=new Set();
+  for(const p of Object.values(P))for(const s of p.spouses||[]){if(!P[s])continue;const key=[p.id,s].sort().join('|');if(seen.has(key))continue;seen.add(key);
+    const it=marriageInfo(p.id,s);if(it.length)out.push({a:p.id,b:s,it})}
+  return out}
+function couplesRelated(){const out=[],seen=new Set();
+  for(const p of Object.values(P))for(const s of p.spouses||[]){if(!P[s])continue;const key=[p.id,s].sort().join('|');if(seen.has(key))continue;seen.add(key);
+    const r=blood(p.id,s);if(r&&Math.max(r.da,r.db)<=7)out.push({a:p.id,b:s,r})}
+  return out}
+
+/* ---------- duplicates ---------- */
+let IMP={};
+const norm=s=>(s||'').toLowerCase().replace(/[^а-яөүёa-z]/g,'');
+function similar(a,b){
+  if(a.id===b.id||!norm(a.given)||norm(a.given)!==norm(b.given)||a.sex!==b.sex)return false;
+  const ya=yr(a.birth),yb=yr(b.birth);if(ya<9999&&yb<9999&&Math.abs(ya-yb)>2)return false;
+  const fn=id=>norm((P[id]||IMP[id]||{}).given);
+  if(a.father&&b.father&&a.father!==b.father&&fn(a.father)!==fn(b.father))return false;
+  if(norm(a.pat)&&norm(b.pat)&&norm(a.pat)!==norm(b.pat))return false;
+  return true}
+/* ---------- logic check ---------- */
+function checkLogic(only){
+  const I=[],add=(lvl,id,msg,why,fix)=>I.push({lvl,id,msg,why,fix});
+  const list=only?[P[only]].filter(Boolean):Object.values(P);
+  for(const p of list){
+    const n=full(p)||'(нэргүй)',b=yr(p.birth),d=yr(p.death),F=P[p.father],M=P[p.mother];
+    if(!p.given)add('err',p.id,n+' — нэр хоосон','Нэргүй хүн ургийн бичигт дугаарлагдаж чадахгүй.',null);
+    if(p.father&&!F)add('warn',p.id,n+' — эцэг нь устгагдсан хүнийг заасан','Эцгийг нь устгасан эсвэл нэгтгэсэн тул холбоос хоосон хоцорсон.',{t:'Холбоосыг цэвэрлэх',k:'clrF'});
+    if(p.mother&&!M)add('warn',p.id,n+' — эх нь устгагдсан хүнийг заасан','Эхийг нь устгасан эсвэл нэгтгэсэн тул холбоос хоосон хоцорсон.',{t:'Холбоосыг цэвэрлэх',k:'clrM'});
+    if(F&&F.sex==='f')add('err',p.id,n+' — эцэг нь эмэгтэй гэж бүртгэгдсэн ('+full(F)+')','Эцгийн хүйсийг алдаатай оруулсан, эсвэл эцэг, эхийг сольж сонгосон байх магадлалтай.',null);
+    if(M&&M.sex!=='f')add('err',p.id,n+' — эх нь эрэгтэй гэж бүртгэгдсэн ('+full(M)+')','Эхийн хүйсийг алдаатай оруулсан, эсвэл эцэг, эхийг сольж сонгосон байх магадлалтай.',null);
+    if(b<9999&&b>NOW)add('err',p.id,n+' — төрсөн он ('+b+') ирээдүйд байна','Оныг буруу бичсэн байна.',null);
+    if(b<9999&&d<9999&&d<b)add('err',p.id,n+' — нас барсан он ('+d+') төрсөн оноос ('+b+') өмнө байна','Хоёр оныг сольж бичсэн байж магадгүй.',null);
+    if(b<9999&&d<9999&&d-b>110)add('warn',p.id,n+' — '+(d-b)+' нас хүрсэн гэж бүртгэгдсэн','110-аас дээш нас ховор тул оныг шалгаарай.',null);
+    if(b<9999&&!p.death&&NOW-b>105)add('warn',p.id,n+' — амьд гэж бүртгэгдсэн ч '+(NOW-b)+' настай болж байна','Нас барсан оныг оруулаагүй байж магадгүй. Тодорхойгүй бол «?» гэж бичнэ үү.',null);
+    for(const [Pa,isF] of [[F,1],[M,0]]){if(!Pa)continue;const pb=yr(Pa.birth),pd=yr(Pa.death),w=isF?'эцэг':'эх';
+      if(b<9999&&pb<9999){const g=b-pb;
+        if(g<=0)add('err',p.id,n+' — '+w+'ээсээ ('+full(Pa)+') өмнө эсвэл нэг жил төрсөн','Хүүхэд эцэг эхээсээ хойш төрөх ёстой. Оныг эсвэл эцэг эхийн холбоосыг шалгаарай.',null);
+        else if(g<14)add('err',p.id,n+' — '+w+' нь ('+full(Pa)+') дөнгөж '+g+' настай байхдаа төрүүлсэн болж байна','Ийм бага насны зөрүү бараг боломжгүй. Он эсвэл үеийг андуурсан байх магадлалтай.',null);
+        else if(!isF&&g>55)add('warn',p.id,n+' — эх нь '+g+' настай байхдаа төрүүлсэн болж байна','55-аас хойш хүүхэд төрүүлэх нь маш ховор. Өргөмөл эсвэл ач хүүхэд байж магадгүй.',null);
+        else if(isF&&g>80)add('warn',p.id,n+' — эцэг нь '+g+' настай байхдаа төрсөн болж байна','Он эсвэл үеийг шалгаарай.',null)}
+      if(b<9999&&pd<9999&&!p.rel&&(isF?b>pd+1:b>pd))add('err',p.id,n+' — '+w+' нь ('+full(Pa)+', '+pd+' онд нас барсан) нас барснаас хойш төрсөн','Төрсөн хүүхэд бол он буруу. Өргөмөл бол «Эцэг эхтэй холбоо»-г «Өргөмөл» болгоно уу.',null)}
+    if(F&&M&&F.sex!=='f'&&M.sex==='f'&&!(F.spouses||[]).includes(M.id))add('warn',p.id,n+' — эцэг ('+full(F)+'), эх ('+full(M)+') хоёр гэрлэлтээр холбогдоогүй','Хүүхдийн эцэг, эх хоёрыг эхнэр нөхөр гэж холбовол мод зөв харагдана.',{t:'Гэрлэлтээр холбох',k:'linkFM'});
+    for(const s of p.spouses||[]){const S=P[s];
+      if(!S){add('warn',p.id,n+' — эхнэр/нөхөр нь устгагдсан хүнийг заасан','Устгасан хүний холбоос үлдсэн.',{t:'Цэвэрлэх',k:'clrS',a:s});continue}
+      if(!(S.spouses||[]).includes(p.id))add('warn',p.id,n+' ↔ '+full(S)+' — гэрлэлт зөвхөн нэг талд бүртгэгдсэн','Хоёр талд нь адил бүртгэгдээгүй бол мод, ургийн бичигт зөрөөтэй харагдана.',{t:'Хоёр талд холбох',k:'twoS',a:s});
+      if(s===p.father||s===p.mother||S.father===p.id||S.mother===p.id)add('err',p.id,n+' ↔ '+full(S)+' — эцэг эх/хүүхэд хоёрыг гэрлэгч гэж холбосон','Гэрлэлтийн холбоосыг андуурч сонгосон байна.',{t:'Гэрлэлтийг салгах',k:'unS',a:s});
+      const sb=yr(S.birth);if(p.id<s&&b<9999&&sb<9999&&Math.abs(b-sb)>=25)add('warn',p.id,n+' ↔ '+full(S)+' — насны зөрүү '+Math.abs(b-sb)+' жил','Гэрлэгчдийн насны зөрүү их байна. Оныг эсвэл хүнийг андуурсан эсэхийг шалгаарай.',null)}
+    const seen=new Set(),st=[p.father,p.mother];let cyc=false;
+    while(st.length){const x=st.pop();if(!x||!P[x])continue;if(x===p.id){cyc=true;break}if(seen.has(x))continue;seen.add(x);st.push(P[x].father,P[x].mother)}
+    if(!norm(p.clan))add('info',p.id,n+' — овог бүртгэгдээгүй','Журмын 2.1-д иргэн бүр овогтой байна гэж заасан. Мэдэхгүй бол 2.5-д заасны дагуу архив, ахмадаас лавлана.',null);
+    for(const e of p.ev||[]){const y=yr(e.y);if(y===9999)continue;
+      if(b<9999&&y<b)add('warn',p.id,n+' — «'+e.k+'» ('+y+') төрөхөөс өмнө бүртгэгдсэн','Үйл явдлын оныг шалгана уу.',null);
+      if(d<9999&&y>d&&!/Цагаат|Бусад|Шагнал/.test(e.k))add('warn',p.id,n+' — «'+e.k+'» ('+y+') нас барснаас хойш бүртгэгдсэн','Үйл явдлын оныг шалгана уу.',null)}
+    if(cyc)add('err',p.id,n+' — өөрөө өөрийнхөө өвөг болсон (тойрог холбоос)','Хэн нэгнийг өөрийнх нь үр удмын эцэг эх болгож сонгосон байна. Эцэг эхийн холбоосыг шалгана уу.',null);
+  }
+  const o={err:0,warn:1,info:2};return I.sort((a,b)=>o[a.lvl]-o[b.lvl]);
+}
+async function autoFix(id,k,a){
+  const p=structuredClone(P[id]);if(!p)return;const puts=[p];
+  if(k==='clrF')p.father='';if(k==='clrM')p.mother='';
+  if(k==='clrS')p.spouses=p.spouses.filter(x=>x!==a);
+  if(k==='twoS'&&P[a]){const o=structuredClone(P[a]);o.spouses=[...new Set([...(o.spouses||[]),id])];puts.push(o)}
+  if(k==='unS'&&P[a]){p.spouses=p.spouses.filter(x=>x!==a);const o=structuredClone(P[a]);o.spouses=(o.spouses||[]).filter(x=>x!==id);puts.push(o)}
+  if(k==='linkFM'){const F=structuredClone(P[p.father]),M=structuredClone(P[p.mother]);puts.length=0;F.spouses=[...new Set([...(F.spouses||[]),M.id])];M.spouses=[...new Set([...(M.spouses||[]),F.id])];puts.push(F,M)}
+  if(await commit({puts}))toast('Заслаа',['Буцаах',doUndo]);
+}
+function issueHTML(x,btn=true){return `<div class="li iss ${x.lvl==='err'?'e':x.lvl==='warn'?'w':'i'}"><span><b>${x.lvl==='err'?'✖':x.lvl==='warn'?'⚠':'ℹ'} ${esc(x.msg)}</b><small>${esc(x.why)}</small></span>${btn?`<button class="btn sm" data-open="${esc(x.id)}">Нээх</button>`:''}${x.fix?`<button class="btn sm tl" data-fix="${esc(x.id)}|${x.fix.k}|${esc(x.fix.a||'')}">${esc(x.fix.t)}</button>`:''}</div>`}
+function dupPairs(){const by={},out=[];
+  for(const p of Object.values(P))(by[norm(p.given)]=by[norm(p.given)]||[]).push(p);
+  for(const k in by){const a=by[k];for(let i=0;i<a.length;i++)for(let j=i+1;j<a.length;j++){const key=[a[i].id,a[j].id].sort().join('|');if(!ignored.has(key)&&similar(a[i],a[j]))out.push([a[i],a[j],key])}}
+  return out}
+
+/* ---------- storage ---------- */
+function status(t){$('#status').textContent=t}
+function saveLocal(){try{localStorage.setItem(LK,JSON.stringify({P,meta,T}))}catch(e){toast('Төхөөрөмжийн санах ой дүүрсэн байж магадгүй — нөөц файл татаарай')}}
+function readLocal(){try{const j=JSON.parse(localStorage.getItem(LK)||'null');if(j&&j.P)return j}catch(e){}return null}
+function clean(p){const o={};FIELDS.forEach(k=>o[k]=p[k]??(k==='spouses'||k==='src'||k==='photos'||k==='ev'?[]:k==='ts'||k==='upd'?0:''));o.spouses=[...new Set(o.spouses)].filter(x=>x!==o.id);return o}
+const same=(a,b)=>JSON.stringify(a??'')===JSON.stringify(b??'');
+async function writeMeta(){if(sample||readOnly)return;if(mode==='cloud'){try{await db.doc('meta/info').set({clan:meta.clan||'',root:meta.root||'',clanMong:meta.clanMong||''})}catch(e){}}else saveLocal()}
+
+/* ch: {puts:[], dels:[], tAdd:{id:obj}, tDel:[id]} */
+async function commit(ch,rec=true){
+  if(sample){toast('Энэ бол жишээ. Дээрх товчоор өөрийн ургийг эхлүүлнэ үү.');return false}
+  if(readOnly){toast('Танд зөвхөн үзэх эрх байна');return false}
+  ch={puts:[],dels:[],tAdd:{},tDel:[],...ch};
+  const now=Date.now(),by=FB&&FB.email||'';ch.puts=ch.puts.map(p=>({...clean(p),upd:rec?now:(p.upd||now),updBy:rec?by:(p.updBy||'')}));
+  const prev={};ch.puts.forEach(p=>prev[p.id]=P[p.id]?structuredClone(P[p.id]):null);
+  if(rec){undo.push({puts:ch.puts.map(p=>prev[p.id]||{__new:p.id}),dels:ch.dels.map(id=>structuredClone(P[id])).filter(Boolean),tAdd:Object.keys(ch.tAdd),tDel:ch.tDel.map(id=>T[id]&&{id,...structuredClone(T[id])}).filter(Boolean)});if(undo.length>50)undo.shift()}
+  ch.puts.forEach(p=>P[p.id]=p);ch.dels.forEach(id=>delete P[id]);
+  Object.entries(ch.tAdd).forEach(([id,t])=>T[id]=t);ch.tDel.forEach(id=>delete T[id]);
+  hadData=hadData||Object.keys(P).length>0;
+  render();
+  if(mode!=='cloud'){saveLocal();status('💾 Хадгалагдсан');return true}
+  status('Хадгалж байна…');
+  try{
+    for(const p of ch.puts){const o=prev[p.id],ref=db.doc('people/'+p.id);
+      if(o){const diff={};FIELDS.forEach(k=>{if(!same(o[k],p[k]))diff[k]=p[k]});if(Object.keys(diff).length){try{await ref.update(diff)}catch(e){await ref.set(p)}}}
+      else await ref.set(p)}
+    for(const id of ch.dels)await db.doc('people/'+id).delete();
+    for(const [id,t] of Object.entries(ch.tAdd))await db.doc('trash/'+id).set(t);
+    for(const id of ch.tDel)await db.doc('trash/'+id).delete();
+    status('☁ Хадгалагдсан');return true;
+  }catch(e){status('⚠ Хадгалж чадсангүй');toast('Хадгалахад алдаа гарлаа. Интернэтээ шалгаад дахин оролдоно уу.');saveLocal();return false}
+}
+async function doUndo(){
+  const u=undo.pop();if(!u){toast('Буцаах өөрчлөлт алга');return}
+  const ch={puts:[],dels:[],tAdd:{},tDel:[...u.tAdd]};
+  u.puts.forEach(o=>o.__new?ch.dels.push(o.__new):ch.puts.push(o));
+  u.dels.forEach(o=>ch.puts.push(o));
+  u.tDel.forEach(o=>{const {id,...r}=o;ch.tAdd[id]=r});
+  await commit(ch,false);toast('Буцаалаа');
+}
+
+/* ---------- boot ---------- */
+function startSample(){sample=true;P=sampleData();T={};$('#clanIn').placeholder='Шарнууд (жишээ)';
+  showBanner('Та жишээ ургийн бичиг үзэж байна. Өөрийнхөөрөө эхлэх үү?',
+   [['Түргэн эхлэл','pri',()=>{endSample();openWiz()}],['Хоосноос эхлэх','',()=>{endSample();openEdit(null)}],['Жишээг засаж ашиглах','',async()=>{sample=false;hideBanner();if(!meta.clan){meta.clan='Шарнууд';$('#clanIn').value=meta.clan}writeMeta();await commit({puts:Object.values(P)},false);undo=[];toast('Жишээ таных боллоо — засаж эхэлнэ үү')}]]);render()}
+function endSample(){sample=false;P={};hideBanner();$('#clanIn').placeholder='ургийн овгоо бичнэ үү';render()}
+function loadLocalInto(){const l=readLocal();if(l&&Object.keys(l.P).length){P=l.P;T=l.T||{};meta={...meta,...l.meta};$('#clanIn').value=meta.clan||'';$('#clanMong').value=meta.clanMong||'';hadData=true;return true}return false}
+function goLocal(why){
+  if(mode==='local'||mode==='cloud')return;mode='local';
+  if(!loadLocalInto()&&!Object.keys(P).length)startSample();else render();
+  status(inClaude?'💾 Энэ төхөөрөмжид':'💾 Энэ компьютерт');
+  $('#saveInfo').textContent=(inClaude?'Мэдээлэл энэ хөтөч дээр хадгалагдаж байна.':'Мэдээлэл энэ компьютерийн хөтөчид автоматаар хадгалагдана. Файлаа үргэлж нэг газраас, нэг хөтчөөр нээгээрэй.')+' Алдахгүйн тулд «Нөөц файл татах»-аар тогтмол нөөцлөөрэй.'+(why?' '+why:'');
+}
+async function boot(){
+  const cfg=window.FIREBASE_CONFIG;if(cfg&&cfg.apiKey&&cfg.projectId)return bootFirebase(cfg);
+  const fb=setTimeout(()=>{if(mode==='wait')goLocal()},9000);
+  let d=null;try{d=window.claude&&window.claude.use?await window.claude.use('db'):null}catch(e){d=null}
+  clearTimeout(fb);
+  if(!d){goLocal();return}
+  db=d;attachDb('Мэдээлэл үүлэнд хадгалагдаж, хуваалцсан ах дүүс тань ч шууд харна. Нэмэлтээр нөөц файл татаж болно.');
+}
+function gate(on,text,btn){$('#gate').hidden=!on;if(text)$('#gateT').innerHTML=text;if(btn)$('#gateBtn').textContent=btn}
+async function bootFirebase(cfg){
+  status('Холбогдож байна…');
+  const base='https://www.gstatic.com/firebasejs/10.12.2/';
+  try{await load(base+'firebase-app-compat.js');await Promise.all([load(base+'firebase-auth-compat.js'),load(base+'firebase-firestore-compat.js')])}
+  catch(e){goLocal('(Firebase-д холбогдож чадсангүй — интернэтээ шалгана уу.)');return}
+  let auth,fs;
+  try{firebase.initializeApp(cfg);auth=firebase.auth();fs=firebase.firestore()}catch(e){goLocal('(Firebase тохиргоо буруу байна.)');return}
+  const signIn=async()=>{const pr=new firebase.auth.GoogleAuthProvider();pr.setCustomParameters({prompt:'select_account'});
+    try{await auth.signInWithPopup(pr)}catch(e){if(e&&/popup/.test(e.code||''))await auth.signInWithRedirect(pr).catch(()=>{});else if(e&&e.code==='auth/unauthorized-domain')toast('Энэ хаяг Firebase-ийн Authorized domains-д нэмэгдээгүй байна');else if(e&&e.code!=='auth/popup-closed-by-user')toast('Нэвтэрч чадсангүй: '+(e.code||''))}};
+  $('#gateBtn').onclick=async()=>{if(auth.currentUser)await auth.signOut();signIn()};
+  $('#logout').onclick=async()=>{await auth.signOut();location.reload()};
+  auth.onAuthStateChanged(async u=>{
+    if(!u){gate(true,'Ургийн бичгээ үзэх, засахын тулд Google бүртгэлээрээ нэвтэрнэ үү.','Google-ээр нэвтрэх');status('Нэвтрээгүй');return}
+    const email=(u.email||'').toLowerCase();let role='';
+    try{await fs.collection('access').limit(1).get();role='owner'}catch(e){}
+    if(!role){try{const s=await fs.doc('access/'+email).get();if(s.exists)role=(s.data()||{}).role||''}catch(e){}}
+    if(!role){gate(true,'<span class="em">'+esc(email)+'</span>Энэ бүртгэлд ургийн бичиг үзэх эрх алга. Энэ хаягаа ургийн бичгийн эзэмшигчид илгээж эрх хүсээрэй.','Өөр бүртгэлээр нэвтрэх');status('Эрхгүй');return}
+    gate(false);FB={auth,fs,email,role};readOnly=role==='viewer';document.body.classList.toggle('ro',readOnly);
+    $('#whoT').textContent=email+(role==='owner'?' (эзэмшигч)':role==='viewer'?' (үзэгч)':'');$('#who').hidden=false;
+    if(role==='owner')attachAccess();
+    db=fs;attachDb(readOnly?'Танд зөвхөн үзэх эрх байна. Засварлах эрхийг ургийн бичгийн эзэмшигчээс хүснэ үү.':'Мэдээлэл таны Firebase мэдээллийн санд хадгалагдаж, эрхтэй ах дүүс тань шууд харна. Нэмэлтээр сар бүр нөөц файл татаарай.');
+  });
+}
+function attachAccess(){
+  $('#accessBox').hidden=false;const fs=FB.fs;
+  fs.collection('access').onSnapshot(s=>{
+    const rows=s.docs.map(d=>({e:d.id,r:(d.data()||{}).role})).sort((a,b)=>a.e.localeCompare(b.e));
+    $('#acList').innerHTML=`<div class="li"><span><b>${esc(FB.email)}</b><small>Эзэмшигч — бүх эрхтэй</small></span></div>`+rows.map(x=>`<div class="li"><span><b>${esc(x.e)}</b><small>${x.r==='viewer'?'Зөвхөн үзэх':'Засварлах'}</small></span><button class="btn sm danger" data-acdel="${esc(x.e)}">Эрх хасах</button></div>`).join('');
+  },()=>{});
+  $('#acAdd').onclick=async()=>{const e=$('#acEmail').value.trim().toLowerCase();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)){toast('Зөв имэйл хаяг бичнэ үү');return}
+    try{await fs.doc('access/'+e).set({role:$('#acRole').value,added:Date.now()});$('#acEmail').value='';toast('Эрх олголоо: '+e+' — сайтын хаягаа түүнд илгээнэ үү')}catch(x){toast('Эрх олгож чадсангүй')}};
+  $('#acList').addEventListener('click',async ev=>{const b=ev.target.closest('[data-acdel]');if(!b)return;
+    if(!b.dataset.arm){b.dataset.arm='1';b.textContent='Дахин дар';return}
+    try{await fs.doc('access/'+b.dataset.acdel).delete();toast('Эрх хаслаа')}catch(x){toast('Хасаж чадсангүй')}});
+}
+function attachDb(info){
+  const t=setTimeout(()=>{if(mode==='wait')goLocal()},12000);const fb=t;
+  try{
+    db.doc('meta/info').onSnapshot(s=>{if(s.exists){meta={...meta,...s.data()};if(document.activeElement!==$('#clanIn'))$('#clanIn').value=meta.clan||'';if(document.activeElement!==$('#clanMong'))$('#clanMong').value=meta.clanMong||'';render()}},()=>{});
+    db.collection('trash').onSnapshot(s=>{T={};s.docs.forEach(x=>T[x.id]=x.data());renderTools()},()=>{});
+    db.collection('people').onSnapshot(snap=>{
+      if(snap.metadata&&snap.metadata.fromCache&&!snap.docs.length)return;
+      clearTimeout(t);clearTimeout(fb);mode='cloud';
+      status(readOnly?'👁 Зөвхөн үзэх':'☁ Хадгалагдсан');
+      $('#saveInfo').textContent=info;
+      if(!snap.docs.length){
+        if(sample)return;
+        if(hadData){P={};render();return}
+        if(emptySeen)return;emptySeen=true;
+        const l=readLocal();
+        if(readOnly){P={};render();return}
+        if(l&&Object.keys(l.P).length){loadLocalInto();render();
+          showBanner('Энэ төхөөрөмж дээр '+Object.keys(l.P).length+' хүний мэдээлэл байна. Үүлэнд хадгалж бүх төхөөрөмжөөс нээх үү?',[['Үүлэнд хадгалах','pri',async()=>{hideBanner();await commit({puts:Object.values(P)},false);writeMeta();toast('Үүлэнд хадгаллаа')}]])}
+        else startSample();
+        return}
+      const np={};snap.docs.forEach(x=>{const v=x.data(),id=v.id||x.id;np[id]={...v,id,spouses:[...(v.spouses||[])],src:[...(v.src||[])]}});
+      if(sample){sample=false;hideBanner()}
+      P=np;hadData=true;render();
+    },e=>{clearTimeout(t);mode='wait';goLocal('(Үүлэн сан ажиллахгүй байна.)')});
+  }catch(e){goLocal()}
+}
+
+/* ---------- banner, toast ---------- */
+function showBanner(text,btns){$('#bannerText').textContent=text;const b=$('#bannerBtns');b.innerHTML='';
+  btns.forEach(([t,c,f])=>{const x=document.createElement('button');x.className='btn sm '+c;x.textContent=t;x.onclick=f;b.append(x)});$('#banner').hidden=false}
+function hideBanner(){$('#banner').hidden=true}
+let tt;function toast(t,act){const el=$('#toast');$('#toastT').textContent=t;el.querySelector('button')?.remove();
+  if(act){const b=document.createElement('button');b.textContent=act[0];b.onclick=()=>{act[1]();el.classList.remove('on')};el.append(b)}
+  el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),act?6500:3400)}
+
+/* ---------- render ---------- */
+function render(){index();renderStats();renderPick();renderTree();renderList();renderBook();renderTools();$('#undoBtn').disabled=!undo.length}
+function renderStats(){
+  const a=Object.values(P),m=a.filter(p=>p.sex==='m').length,old=a.slice().sort(byBirth)[0];
+  const warn=coupleChecks().reduce((n,c)=>n+c.it.filter(x=>x.lvl!=='info').length,0)+dupPairs().length+checkLogic().filter(x=>x.lvl!=='info').length;
+  const S=[[a.length,'хүн'],[new Set(a.map(p=>GEN[p.id])).size,'үе'],[m+' / '+(a.length-m),'эрэгтэй / эмэгтэй'],[a.filter(p=>!p.death).length,'амьд'],[old&&yr(old.birth)<9999?yr(old.birth):'—','хамгийн эртний он']];
+  $('#stats').innerHTML=S.map(([b,s])=>`<div><b>${esc(b)}</b><span>${s}</span></div>`).join('')+(warn?`<div class="w"><b>${warn}</b><span><a href="#tools" style="color:inherit">анхааруулга шалгах →</a></span></div>`:'');
+}
+function opts(filter,val,blank){
+  const a=Object.values(P).filter(filter).sort((x,y)=>GEN[x.id]-GEN[y.id]||byBirth(x,y));
+  return (blank!=null?`<option value="">${blank}</option>`:'')+a.map(p=>`<option value="${esc(p.id)}"${p.id===val?' selected':''}>${esc(full(p))}${years(p)?' ('+esc(years(p))+')':''}</option>`).join('');
+}
+function curFocus(){return focusFor(view.mode)}
+function renderPick(){
+  const f=curFocus();
+  $('#focusSel').innerHTML=Object.values(P).length?opts(()=>true,f):'<option>—</option>';
+  $('#names').innerHTML=Object.values(P).map(p=>`<option value="${esc(full(p)+(years(p)?' ('+years(p)+')':''))}">`).join('');
+  $$('.seg.sty [data-sty]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sty===view.mode));$('#wallSty').value=view.mode;
+}
+let MEA=null;
+function kinOf(id){if(PRINT||!MEA||id===me)return'';const t=term(me,id,MEA);return t&&t.k!==99||t&&t.t!=='Цусан төрөл биш'?t.t:''}
+const okImg=u=>typeof u==='string'&&/^data:image\/(jpeg|png|webp);base64,/.test(u);
+function avatar(p){return okImg(p.photo)?`<img alt="" src="${esc(p.photo)}">`:esc((p.given||'?')[0])}
+function cardHTML(p,cls='',spouse=false){
+  const k=kinOf(p.id);
+  return `<div class="card ${p.sex==='f'?'f':'m'}${cls}${p.id===me?' me':''}" data-id="${esc(p.id)}" tabindex="0" role="button" aria-label="${esc(full(p))}">
+   ${p.id===me?'<span class="bi">Би</span>':''}<span class="g">${GEN[p.id]}</span>${p.death?'<span class="dead">✝</span>':''}
+   <div class="av">${avatar(p)}</div><div class="n">${esc(short(p))}</div><div class="y">${esc(years(p))}${p.cert==='guess'?' · таамаг':''}</div>${p.rel?`<div class="y">${p.rel==='adopt'?'өргөмөл':'хойт'}</div>`:''}${k?`<div class="k">${esc(k)}</div>`:''}${spouse&&(P[p.father]||P[p.mother])?`<button class="pl" data-upto="${esc(p.id)}" title="${esc(p.given)}-ийн эцэг эх, өвөг дээдсийг харах">↑ эцэг эх</button>`:''}</div>`;
+}
+function renderTree(){
+  const box=$('#treeInner');box.classList.toggle('up',view.mode==='up');
+  MEA=me&&P[me]?anc(me):null;
+  const f=curFocus();
+  if(!P[f]){box.innerHTML=`<div class="empty"><h3>Ургийн бичгээ эхлүүлье</h3><p>Өөрөөсөө эхлээд эцэг эх, өвөг дээдэс рүүгээ нэмэх нь хамгийн хялбар.</p><div class="btns"><button class="btn pri" data-act="wiz">Түргэн эхлэл</button><button class="btn" data-act="new">+ Нэг хүн нэмэх</button></div></div>`;return}
+  box.innerHTML=view.mode==='down'?`<ul>${treeDown(f)}</ul>`:view.mode==='up'?`<ul>${treeUp(f)}</ul>`:chartHTML(view.mode,f);
+}
+const STYLES={down:'Үр удам',up:'Өвөг дээдэс',fan:'Сэнс',hour:'Элсэн цаг',horiz:'Хэвтээ мод',list:'Жагсаалт'},ROOTISH=['down','horiz','list'];
+let PRINT=false;
+function treeDown(f){const seen=new Set();
+  const down=id=>{
+    if(seen.has(id))return'';seen.add(id);
+    const p=P[id],sps=(p.spouses||[]).filter(s=>P[s]&&!seen.has(s));sps.forEach(s=>seen.add(s));
+    const ch=kids(id).filter(k=>!seen.has(k.id)),col=collapsed.has(id);
+    return `<li><div class="couple">${cardHTML(p)}${sps.map(s=>`<span class="link"></span>${cardHTML(P[s],' in',true)}`).join('')}</div>${ch.length?`<button class="tg" data-col="${esc(id)}" aria-label="${col?'Мөчир дэлгэх':'Мөчир эвхэх'}">${col?'+'+countDesc(id):'−'}</button>`:''}${ch.length&&!col?`<ul>${ch.map(k=>down(k.id)).join('')}</ul>`:''}</li>`;
+  };return down(f)}
+function treeUp(f){const seen=new Set();
+  const up=(id,d)=>{
+    if(seen.has(id))return'';seen.add(id);const p=P[id];
+    const ps=[p.father,p.mother].filter(x=>P[x]&&!seen.has(x)),col=collapsed.has('u'+id);
+    return `<li>${cardHTML(p)}${ps.length?`<button class="tg" data-col="u${esc(id)}" aria-label="${col?'Дэлгэх':'Эвхэх'}">${col?'+':'−'}</button>`:''}${ps.length&&!col&&d<14?`<ul>${ps.map(x=>up(x,d+1)).join('')}</ul>`:''}</li>`;
+  };return up(f,0)}
+function gnode(p,x,y,w,extra=''){const sp=(p.spouses||[]).map(s=>P[s]).filter(Boolean)[0],k=kinOf(p.id);
+  return `<div class="gn ${p.sex==='f'?'f':'m'}${p.id===me&&!PRINT?' me':''}${extra}" data-id="${esc(p.id)}" style="left:${x}px;top:${y}px;width:${w}px"><b>${esc(short(p))}${p.death?' ✝':''}</b><span>${esc(years(p))||'&nbsp;'}</span>${sp?`<i>∞ ${esc(short(sp))}</i>`:k?`<i class="kk">${esc(k)}</i>`:''}</div>`}
+const gsvg=(W,H,d)=>`<svg class="gl" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true"><path d="${d}" fill="none"/></svg>`;
+function chartHoriz(root){const NW=184,NH=66,GX=58,GY=12;let row=0,maxd=0;const N=[],E=[],seen=new Set();
+  const walk=(id,d)=>{seen.add(id);(P[id].spouses||[]).forEach(s=>seen.add(s));maxd=Math.max(maxd,d);
+    const all=kids(id).filter(k=>!seen.has(k.id)),col=collapsed.has(id)&&all.length>0,ch=col?[]:all;
+    let y;if(!ch.length){y=row*(NH+GY);row++}else{const ys=ch.map(k=>walk(k.id,d+1));y=(ys[0]+ys[ys.length-1])/2;ch.forEach(k=>E.push([id,k.id]))}
+    N.push({id,d,y,n:all.length,col});return y};
+  walk(root,0);const pos={};N.forEach(n=>pos[n.id]=n);
+  const W=(maxd+1)*(NW+GX)-GX+34,H=Math.max(NH,row*(NH+GY)-GY);let d='';
+  for(const [a,b] of E){const A=pos[a],B=pos[b],x1=A.d*(NW+GX)+NW,y1=A.y+NH/2,x2=B.d*(NW+GX),y2=B.y+NH/2,mx=x1+GX/2;d+=`M${x1} ${y1}H${mx}V${y2}H${x2}`}
+  return `<div class="gchart" style="width:${W}px;height:${H}px">${gsvg(W,H,d)}${N.map(n=>gnode(P[n.id],n.d*(NW+GX),n.y,NW)+(n.n&&!PRINT?`<button class="tg2" data-col="${esc(n.id)}" style="left:${n.d*(NW+GX)+NW+4}px;top:${n.y+NH/2-12}px" aria-label="${n.col?'Дэлгэх':'Эвхэх'}">${n.col?'+':'−'}</button>`:'')).join('')}</div>`}
+function chartHour(c){const NW=136,NH=66,GV=36,SW=NW+14,AG=4;
+  const N=[],D=[];let d='',leafA=0,mg=0;
+  const walkA=(id,g,seen)=>{mg=Math.max(mg,g);const o=P[id],ps=g<AG?[o.father,o.mother].filter(x=>P[x]&&!seen.has(x)):[];ps.forEach(x=>seen.add(x));
+    if(!ps.length){const x=leafA*SW+SW/2;leafA++;N.push({id,g,x});return x}
+    const xs=ps.map(x=>walkA(x,g+1,seen)),x=(xs[0]+xs[xs.length-1])/2;N.push({id,g,x,ps});return x};
+  const cxA=walkA(c,0,new Set([c]));const G=mg,rowY=g=>(G-g)*(NH+GV),apos={};N.forEach(o=>apos[o.id]=o);
+  for(const o of N){if(!o.ps)continue;const y1=rowY(o.g),ym=y1-GV/2,xs=o.ps.map(x=>apos[x].x);
+    d+=`M${o.x} ${y1}V${ym}M${Math.min(o.x,...xs)} ${ym}H${Math.max(o.x,...xs)}`;xs.forEach(x=>d+=`M${x} ${ym}V${y1-GV}`)}
+  const DW=NW+14,seen=new Set([c]);let leaf=0,md=0;
+  const walk=(id,dep)=>{md=Math.max(md,dep);const ch=dep<3&&!collapsed.has(id)?kids(id).filter(k=>!seen.has(k.id)):[];ch.forEach(k=>seen.add(k.id));
+    if(!ch.length){const x=leaf*DW+DW/2;leaf++;D.push({id,x,dep});return x}
+    const xs=ch.map(k=>walk(k.id,dep+1)),x=(xs[0]+xs[xs.length-1])/2;D.push({id,x,dep,ch:ch.map(k=>k.id)});return x};
+  const cxD=walk(c,0),off=cxA-cxD;D.forEach(o=>o.x+=off);
+  const minx=Math.min(...D.map(o=>o.x),...N.map(o=>o.x))-NW/2,sh=-minx;
+  const pos={};D.forEach(o=>pos[o.id]=o);const top0=rowY(0);
+  for(const o of D){if(!o.ch)continue;const y1=top0+o.dep*(NH+GV)+NH,ym=y1+GV/2,xs=o.ch.map(k=>pos[k].x);
+    d+=`M${o.x} ${y1}V${ym}M${Math.min(o.x,...xs)} ${ym}H${Math.max(o.x,...xs)}`;xs.forEach(x=>d+=`M${x} ${ym}V${y1+GV}`)}
+  const W=Math.max(...D.map(o=>o.x),...N.map(o=>o.x))+NW/2+sh+4,H=top0+(md+1)*(NH+GV)-GV+4;
+  return `<div class="gchart" style="width:${W}px;height:${H}px"><svg class="gl" width="${W}" height="${H}" aria-hidden="true"><path transform="translate(${sh} 0)" d="${d}" fill="none"/></svg>${N.filter(o=>o.id!==c).map(o=>gnode(P[o.id],o.x-NW/2+sh,rowY(o.g),NW)).join('')}${D.map(o=>gnode(P[o.id],o.x-NW/2+sh,top0+o.dep*(NH+GV),NW,o.id===c?' ctr':'')).join('')}</div>`}
+const FANC=[['#efc4bb','#f3d2ca','#f6ded8','#f9e8e3','#fbf0ec','#fcf5f2'],['#bfdde1','#cfe5e8','#dcecee','#e7f2f3','#eff6f7','#f5fafa']];
+function chartFan(c){const A=ahnen(c),dep=A.length?Math.max(...A.map(a=>a[2])):0,G=Math.min(6,Math.max(3,dep));
+  const RW=[0,104,98,92,84,76,68],FS=[0,15,13.5,12,11,10,9.5],rr=[96];for(let g=1;g<=G;g++)rr[g]=rr[g-1]+RW[g];
+  const R=rr[G]+8,CX=R,CY=R,map={};A.forEach(([n,id])=>map[n]=id);
+  const pt=(r,t)=>[CX+r*Math.cos(t*Math.PI/180),CY-r*Math.sin(t*Math.PI/180)];
+  let paths=`<path d="M${CX-rr[0]} ${CY}A${rr[0]} ${rr[0]} 0 0 1 ${CX+rr[0]} ${CY}Z" fill="#f2dfb4" stroke="#b8892d" stroke-width="1.5" data-id="${esc(c)}"/>`,labels='';
+  for(let g=1;g<=G;g++){const cnt=2**g,step=180/cnt;
+    for(let i=0;i<cnt;i++){const n=cnt+i,ta=180-i*step,tb=180-(i+1)*step,ri=rr[g-1],ro=rr[g],id=map[n],side=i<cnt/2?0:1;
+      const [x1,y1]=pt(ro,ta),[x2,y2]=pt(ro,tb),[x3,y3]=pt(ri,tb),[x4,y4]=pt(ri,ta);
+      paths+=`<path${id?` data-id="${esc(id)}"`:''} d="M${x1.toFixed(1)} ${y1.toFixed(1)}A${ro} ${ro} 0 0 1 ${x2.toFixed(1)} ${y2.toFixed(1)}L${x3.toFixed(1)} ${y3.toFixed(1)}A${ri} ${ri} 0 0 0 ${x4.toFixed(1)} ${y4.toFixed(1)}Z" fill="${id?FANC[side][g-1]:'#fbf8f2'}" stroke="${id?'#fffdf8':'#d9cbb4'}" stroke-width="${id?2:1}"${id?'':' stroke-dasharray="4 3"'}/>`;
+      if(!id)continue;const q=P[id],tm=(ta+tb)/2,rm=(ri+ro)/2,[lx,ly]=pt(rm,tm),arc=rm*step*Math.PI/180;
+      let w,h,rot,cls='';if(g<=3){w=arc-10;h=RW[g]-12;rot=90-tm}else{w=RW[g]-10;h=Math.max(12,arc-3);rot=tm<=90?-tm:180-tm;cls=' r'}
+      const two=h>=FS[g]*2.5;
+      labels+=`<div class="fl${cls}" data-id="${esc(id)}" style="left:${lx.toFixed(1)}px;top:${ly.toFixed(1)}px;width:${w.toFixed(1)}px;height:${h.toFixed(1)}px;font-size:${FS[g]}px;transform:translate(-50%,-50%) rotate(${rot.toFixed(2)}deg)"><b>${esc(g<=2?full(q):q.given)}</b>${two&&years(q)?`<span>${esc(years(q))}</span>`:''}</div>`}}
+  const C=P[c];labels+=`<div class="fl c" data-id="${esc(c)}" style="left:${CX}px;top:${CY-rr[0]*.42}px;width:${rr[0]*1.7}px;height:${rr[0]*.8}px;transform:translate(-50%,-50%)"><b>${esc(full(C))}</b><span>${esc(years(C))}</span></div>`;
+  return `<div class="fan" style="width:${2*R}px;height:${R+34}px"><svg width="${2*R}" height="${R+2}" aria-hidden="true">${paths}</svg>${labels}<div class="side" style="left:${CX-R/2}px;top:${CY+8}px">Эцгийн тал</div><div class="side" style="left:${CX+R/2}px;top:${CY+8}px">Эхийн тал</div></div>`}
+function chartList(root){const out=[],seen=new Set();
+  const walk=(id,d,code)=>{if(seen.has(id))return;seen.add(id);const p=P[id],sps=(p.spouses||[]).map(s=>P[s]).filter(s=>s&&!seen.has(s.id));sps.forEach(s=>seen.add(s.id));
+    const ch=kids(id).filter(k=>!seen.has(k.id)),col=collapsed.has(id)&&!PRINT;
+    out.push(`<div class="ir${p.sex==='f'?' f':''}" style="--d:${d}"><span class="ic">${code}</span>${ch.length&&!PRINT?`<button class="tg3" data-col="${esc(id)}" aria-label="${col?'Дэлгэх':'Эвхэх'}">${col?'▸':'▾'}</button>`:'<span class="tg3s"></span>'}<span class="in" data-id="${esc(id)}"><b>${esc(full(p))}</b>${p.death?' ✝':''} <em>${esc(years(p))}</em>${sps.length?` <small>∞ ${sps.map(s=>esc(full(s))).join(', ')}</small>`:''}</span></div>`);
+    if(!col)ch.forEach((k,i)=>walk(k.id,d+1,code+'.'+(i+1)))};
+  walk(root,0,'1');
+  const cols=PRINT?(out.length>90?3:out.length>36?2:1):1;
+  return `<div class="ilist${cols>1?' cols':''}" style="${PRINT?`width:${cols*560}px;column-count:${cols}`:''}">${out.join('')}</div>`}
+function focusFor(style){if(view.focus&&P[view.focus]&&ROOTISH.includes(style)===ROOTISH.includes(view.mode))return view.focus;return ROOTISH.includes(style)?defaultRoot():(me&&P[me]?me:ancCenter()||defaultRoot())}
+function chartHTML(style,f){f=f||focusFor(style);if(!P[f])return'';
+  if(style==='down')return `<div class="tree"><ul>${treeDown(f)}</ul></div>`;
+  if(style==='up')return `<div class="tree up"><ul>${treeUp(f)}</ul></div>`;
+  return style==='fan'?chartFan(f):style==='hour'?chartHour(f):style==='horiz'?chartHoriz(f):chartList(f)}
+function setZoom(z){const c=$('#canvas'),i=$('#treeInner');z=Math.max(.3,Math.min(2,z));
+  const cx=(c.scrollLeft+c.clientWidth/2)/zoom,cy=(c.scrollTop+c.clientHeight/2)/zoom;zoom=z;i.style.zoom=z;
+  c.scrollLeft=cx*z-c.clientWidth/2;c.scrollTop=cy*z-c.clientHeight/2}
+function fit(){const c=$('#canvas'),i=$('#treeInner');i.style.zoom=1;zoom=1;const w=i.scrollWidth;
+  zoom=Math.max(.35,Math.min(1,(c.clientWidth-8)/w));i.style.zoom=zoom;
+  c.scrollLeft=Math.max(0,(i.scrollWidth*zoom-c.clientWidth)/2);c.scrollTop=view.mode==='up'?c.scrollHeight:0}
+function focusCard(id){
+  let el=$(`#treeInner .card[data-id="${CSS.escape(id)}"]`);
+  if(!el){view.mode='down';const top=topOf(id);view.focus=top;
+    let x=id;const s=new Set();while(P[x]&&!s.has(x)){s.add(x);const o=P[x];[o.father,o.mother,...(o.spouses||[])].forEach(y=>collapsed.delete(y));x=P[o.father]?o.father:o.mother}
+    ls.set('urag.col',[...collapsed]);render();fit();el=$(`#treeInner .card[data-id="${CSS.escape(id)}"]`)}
+  if(!el)return;el.scrollIntoView({block:'center',inline:'center',behavior:'smooth'});el.classList.remove('hit');void el.offsetWidth;el.classList.add('hit');
+}
+
+function renderList(){
+  const q=$('#q').value.trim().toLowerCase(),s=$('#sortSel').value;
+  let a=Object.values(P).filter(p=>!q||[full(p),p.place,p.job,p.clan,p.note,p.birth].join(' ').toLowerCase().includes(q));
+  a.sort(s==='name'?(x,y)=>(x.given||'').localeCompare(y.given||'','mn'):s==='birth'?byBirth:s==='upd'?(x,y)=>(y.upd||0)-(x.upd||0):(x,y)=>GEN[x.id]-GEN[y.id]||byBirth(x,y));
+  $('#rows').innerHTML=a.map(p=>{const k=kinOf(p.id);return `<tr data-id="${esc(p.id)}" tabindex="0">
+   <td data-l="Нэр"><b>${esc(full(p))}</b> <span class="tag ${p.sex==='f'?'f':''}">${p.sex==='f'?'эм':'эр'}</span>${p.id===me?' <span class="tag" style="background:var(--gold);color:#1d1614">би</span>':''}${k?`<span class="kin">${esc(k)}</span>`:''}${p.clan?`<span class="sub">${esc(p.clan)} овог</span>`:''}</td>
+   <td data-l="Үе">${GEN[p.id]}-р үе</td><td data-l="Он">${esc(years(p))}${yr(p.birth)<9999?`<span class="sub">${esc(zodiac(yr(p.birth)))}</span>`:''}</td>
+   <td data-l="Эцэг, эх">${esc([P[p.father],P[p.mother]].filter(Boolean).map(short).join(', '))}${p.rel?`<span class="sub">${p.rel==='adopt'?'өргөмөл':'хойт'}</span>`:''}</td>
+   <td data-l="Гэр бүл">${esc((p.spouses||[]).map(x=>P[x]).filter(Boolean).map(short).join(', '))}${kids(p.id).length?`<span class="sub">${kids(p.id).length} хүүхэд</span>`:''}</td>
+   <td data-l="Нутаг">${esc(p.place)}${p.job?`<span class="sub">${esc(p.job)}</span>`:''}</td></tr>`}).join('')||`<tr><td colspan="6">${Object.keys(P).length?'Олдсонгүй':'Одоогоор бүртгэл алга'}</td></tr>`;
+}
+
+/* ---------- book ---------- */
+const ROM=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI'];
+const ordM=n=>['','Нэгдүгээр','Хоёрдугаар','Гуравдугаар','Дөрөвдүгээр','Тавдугаар','Зургаадугаар','Долдугаар','Наймдугаар','Есдүгээр','Аравдугаар'][n]||n+'-р';
+const bookRoot=()=>meta.root&&P[meta.root]?meta.root:defaultRoot();
+function codes(){const root=bookRoot(),C={},order=[];if(!P[root])return{C,order,root};
+  const walk=(id,c,d)=>{if(C[id])return;C[id]=c;order.push([id,d]);kids(id).forEach((k,i)=>walk(k.id,c+'.'+(i+1),d+1))};
+  walk(root,'1',0);return{C,order,root}}
+function mgv(t,cls=''){return t?`<span class="mgv ${cls}"><span>${esc(t)}</span></span>`:''}
+function entry(p,c,d,ind,hide){
+  const sp=(p.spouses||[]).map(x=>P[x]).filter(Boolean),ch=kids(p.id),L=[];const liv=hide&&living(p);
+  if(liv)L.push('<span class="liv">Амьд · хувийн мэдээллийг нууцалсан</span>');
+  else{
+    const z=yr(p.birth)<9999?zodiac(yr(p.birth)):'';
+    const pl=[p.place,p.oldPlace?'тухайн үеийн '+p.oldPlace:''].filter(Boolean).join(', ');
+    const b=[];if(p.birth)b.push(p.birth+' онд'+(z?' ('+z+')':'')+(pl?' '+pl+' нутагт':'')+' төрсөн');else if(pl)b.push(pl+' нутгийн');
+    if(p.death)b.push(p.death+' онд таалал төгссөн');
+    if(b.length)L.push(esc(b.join(', '))+'.');
+    if(p.job)L.push('<b>Алба:</b> '+esc(p.job));
+    if(p.alt)L.push('<b>Өөр нэр:</b> '+esc(p.alt));
+    const nat=[p.natA,p.natS,p.natB].filter(Boolean).join(', ');if(nat)L.push('<b>Уугуул:</b> '+esc(nat));
+    for(const e of [...(p.ev||[])].sort((a,b)=>yr(a.y)-yr(b.y)))L.push('<b>'+esc(e.y||'?')+':</b> '+esc(e.k)+(e.t?' — '+esc(e.t):''));
+  }
+  if(sp.length)L.push('<b>'+(p.sex==='f'?'Нөхөр':'Эхнэр')+':</b> '+sp.map(s=>esc(full(s))+(s.clan&&s.clan!==p.clan?' ('+esc(s.clan)+' овог)':'')+(P[s.father]&&!(CH[p.id]||[]).includes(s)?' — '+esc(genitive(P[s.father].given))+' '+(s.sex==='f'?'охин':'хүү'):'')+(!(hide&&living(s))&&years(s)?' '+esc(years(s)):'')).join('; '));
+  if(ch.length)L.push('<b>Үр хүүхэд:</b> '+ch.map(k=>esc(k.given)+(k.rel==='adopt'?' (өргөмөл)':'')).join(', '));
+  if(!liv&&p.note)L.push('<i>'+esc(p.note)+'</i>');
+  if(p.motto)L.push('<b>Захиас:</b> «'+esc(p.motto)+'»');
+  const src=!liv&&(p.src||[]).length?`<div class="src">Эх сурвалж: ${(p.src||[]).map(s=>esc(s.k)+(s.t?' — '+esc(s.t):'')).join('; ')}</div>`:'';
+  return `<div class="ent${ind?' ind':''}" style="--d:${d}"><div class="no">${esc(c)}${mgv(p.mong)}</div><div><div class="nm">${esc(full(p))}${p.rel?' <em>('+(p.rel==='adopt'?'өргөмөл':'хойт')+')</em>':''} <em>${esc(liv?'':years(p))}</em>${p.cert&&!liv?' <em class="cert">['+CERT[p.cert]+']</em>':''}</div>${L.map(l=>`<div class="ln">${l}</div>`).join('')}${src}</div></div>`;
+}
+const CERT={doc:'баримттай',oral:'ахмадын яриа',guess:'таамаг'};
+const dateStr=()=>{const t=new Date();return t.getFullYear()+' оны '+(t.getMonth()+1)+'-р сарын '+t.getDate()};
+function bookBlocks(){
+  const {C,order,root}=codes(),st=$('#bookStyle').value,hide=$('#hideLiv').checked;
+  const clan=meta.clan||(sample?'Шарнууд':''),B=[];
+  B.push({k:'head',h:`<div class="bk-head">${mgv(MTITLE,'side l')}${mgv(meta.clanMong,'side r')}<small>МОНГОЛ УРГИЙН БИЧИГ</small><div class="orn"></div><h1>${clan?esc(clan)+' овгийн':'Манай'}<br>ургийн бичиг</h1><div class="orn"></div>
+    ${P[root]?`<p>Эх өвөг: <b>${esc(full(P[root]))}</b>${years(P[root])?' ('+esc(years(P[root]))+')':''}</p>`:''}
+    <p>Нийт ${Object.keys(P).length} хүн · ${new Set(Object.values(P).map(p=>GEN[p.id])).size} үе · Хөтөлсөн: ${esc(dateStr())}</p></div>`});
+  if(!order.length){B.push({k:'end',h:'<p style="text-align:center">Одоогоор бүртгэл алга.</p>'});return B}
+  if(st==='gen'){const by={};order.forEach(([id,d])=>(by[d]=by[d]||[]).push(id));
+    Object.keys(by).forEach(d=>{d=+d;B.push({k:'h2',h:`<h2>${ROM[d]||d+1}. ${ordM(d+1)} үе<span>${by[d].length} хүн</span></h2>`});by[d].forEach(id=>B.push({k:'ent',h:entry(P[id],C[id],d,false,hide)}))})}
+  else{B.push({k:'h2',h:`<h2>Салаа мөчрөөр<span>дугаар нь өвгөөс уламжлах замыг заана</span></h2>`});order.forEach(([id,d])=>B.push({k:'ent',h:entry(P[id],C[id],Math.min(d,6),true,hide)}))}
+  const inSet=new Set(order.map(o=>o[0]));order.forEach(([id])=>(P[id].spouses||[]).forEach(s=>inSet.add(s)));
+  const rest=Object.values(P).filter(p=>!inSet.has(p.id)).sort((a,b)=>GEN[a.id]-GEN[b.id]||byBirth(a,b));
+  if(rest.length){B.push({k:'h2',h:`<h2>Бусад төрөл садан<span>эх өвгөөс шууд салаагүй</span></h2>`});rest.forEach((p,i)=>B.push({k:'ent',h:entry(p,'Б'+(i+1),0,false,hide)}))}
+  const ac=ancCenter();
+  if(ac){const sides=[[ac,(P[ac].sex==='f'?'Эхнэрийн':'Нөхрийн')+' тал']];const sp=(P[ac].spouses||[]).find(x=>P[x]&&(P[P[x].father]||P[P[x].mother]));if(sp)sides.push([sp,(P[sp].sex==='f'?'Эхнэрийн':'Нөхрийн')+' тал']);
+    const got=sides.map(([id,t])=>[id,t,ahnen(id)]).filter(x=>x[2].length);
+    if(got.length){B.push({k:'h2',h:`<h2>Дээш үе удам<span>журмын 3.2в: нөхөр, эхнэрийн талаар дээш салбарлуулан</span></h2>`});
+      for(const [id,t,list] of got){B.push({k:'h2',h:`<h2 class="sub">${esc(t)} — ${esc(full(P[id]))}</h2>`});
+        for(const [n,x,d] of list){const q=P[x],liv=hide&&living(q);
+          B.push({k:'ent',h:`<div class="ent"><div class="no">${n}</div><div><div class="nm">${esc(full(q))} <em>${esc(liv?'':years(q))}</em></div><div class="ln"><b>${esc(pathLabel(n))}</b>${d>=2?' · '+esc(ancWord(d,q.sex==='f').toLowerCase()):''}${q.clan?' · '+esc(q.clan)+' овог':''}${!liv&&(q.place||q.oldPlace)?' · '+esc(q.place||q.oldPlace):''}</div></div></div>`})}}}}
+  const mt=Object.values(P).filter(p=>p.motto).sort((a,b)=>GEN[a.id]-GEN[b.id]||byBirth(a,b));
+  if(mt.length){B.push({k:'h2',h:`<h2>Өвөг дээдсийн захиас, сургаал<span>үр хойчдоо үлдээсэн үг</span></h2>`});
+    mt.forEach(p=>B.push({k:'ent',h:`<div class="mot"><p>«${esc(p.motto)}»</p><div>— ${esc(full(p))}${years(p)&&!(hide&&living(p))?', '+esc(years(p)):''}</div></div>`}))}
+  B.push({k:'end',h:`<div class="bk-end"><div class="sig"><div>Хөтөлсөн</div><div>Хянасан</div></div><div class="bk-foot">Үеэс үед уламжлагдах ургийн бичиг · ${esc(dateStr())}</div></div>`});
+  return B;
+}
+function ancCenter(){const v=$('#ancSel')&&$('#ancSel').value;if(v&&P[v])return v;if(me&&P[me])return me;
+  const c=Object.values(P).filter(p=>P[p.father]||P[p.mother]).sort((a,b)=>GEN[b.id]-GEN[a.id]||byBirth(a,b));return c[0]?c[0].id:''}
+function ahnen(id){const out=[],q=[[id,1,0]],seen=new Set([id]);
+  while(q.length){const [x,n,d]=q.shift();if(d>=10)continue;const o=P[x];if(!o)continue;
+    for(const [pp,m] of [[o.father,2*n],[o.mother,2*n+1]])if(pp&&P[pp]&&!seen.has(pp)){seen.add(pp);out.push([m,pp,d+1]);q.push([pp,m,d+1])}}
+  return out.sort((a,b)=>a[0]-b[0])}
+function pathLabel(n){const bits=n.toString(2).slice(1).split('');return cap(bits.map((b,i)=>i<bits.length-1?(b==='0'?'эцгийн':'эхийн'):(b==='0'?'эцэг':'эх')).join(' '))}
+function fixMg(root){root.querySelectorAll('.mgv').forEach(w=>{const s=w.firstElementChild;const W=s.offsetWidth,H=s.offsetHeight;w.style.width=H+'px';w.style.height=W+'px';s.style.transform=`translateX(${H}px) rotate(90deg)`})}
+function renderAncSel(){const s=$('#ancSel'),v=s.value;s.innerHTML='<option value="">Дээш үе: автомат</option>'+opts(p=>P[p.father]||P[p.mother],v).replace(/<option value="([^"]+)"/g,'<option value="$1"');if(v)s.value=v}
+function renderBook(){renderAncSel();const s=$('#sheet');s.innerHTML=bookBlocks().map(b=>b.h).join('');fixMg(s)}
+
+/* ---------- tools ---------- */
+function renderTools(){
+  const keep=id=>$(id).value;
+  const a=keep('#kA')||me||'',b=keep('#kB');
+  $('#kA').innerHTML=opts(()=>true,a,'— сонгох —');$('#kB').innerHTML=opts(()=>true,b,'— сонгох —');calcKin();
+  $('#meSel').innerHTML=opts(()=>true,me,'— сонгоогүй —');
+  const cc=coupleChecks();
+  $('#seven').innerHTML=!Object.keys(P).length?'':cc.length?cc.map(({a,b,it})=>`<div class="li"><span><b>${esc(full(P[a]))} — ${esc(full(P[b]))}</b>${it.map(x=>`<small class="${x.lvl==='info'?'':'bad'}">${x.lvl==='err'?'✖':x.lvl==='warn'?'⚠':'ℹ'} ${esc(x.t)}</small>`).join('')}</span></div>`).join(''):'<div class="ok">✓ Бүх гэрлэлт уламжлал, журмын шаардлагад нийцэж байна</div>';
+  const lg=checkLogic(),ne=lg.filter(x=>x.lvl==='err').length;
+  const ni=lg.filter(x=>x.lvl==='info').length;
+  $('#logic').innerHTML=!Object.keys(P).length?'':lg.length?`<div style="margin-bottom:6px;font-weight:600">${ne} алдаа · ${lg.length-ne-ni} анхааруулга · ${ni} мэдээлэл</div>`+lg.slice(0,60).map(x=>issueHTML(x)).join('')+(lg.length>60?`<div style="color:var(--mute)">…бас ${lg.length-60}</div>`:''):'<div class="ok">✓ Логик алдаа илрээгүй</div>';
+  const dp=dupPairs();
+  $('#dups').innerHTML=dp.length?dp.map(([x,y,key])=>`<div class="li"><span><b>${esc(full(x))}</b> ба <b>${esc(full(y))}</b><small>${esc(years(x)||'он ?')} · ${esc(years(y)||'он ?')}</small></span><button class="btn sm tl" data-merge="${esc(x.id)}|${esc(y.id)}">Нэгтгэх</button><button class="btn sm" data-ign="${esc(key)}">Өөр хүмүүс</button></div>`).join(''):'<div class="ok">✓ Давхардал илрээгүй</div>';
+  const tr=Object.entries(T).sort((x,y)=>(y[1].at||0)-(x[1].at||0));
+  $('#trash').innerHTML=tr.length?tr.map(([id,t])=>`<div class="li"><span><b>${esc(full(t.p))}</b><small>${esc(years(t.p||{}))} · устгасан ${esc(new Date(t.at||0).toLocaleDateString('mn-MN'))}</small></span><button class="btn sm tl" data-restore="${esc(id)}">Сэргээх</button><button class="btn sm danger" data-purge="${esc(id)}">Бүр мөсөн</button></div>`).join(''):'<div style="color:var(--mute)">Хоосон</div>';
+}
+function calcKin(){
+  const a=$('#kA').value,b=$('#kB').value,o=$('#kRes');
+  if(!P[a]||!P[b]){o.textContent='Хоёр хүнээ сонгоно уу.';return}
+  if(a===b){o.textContent='Нэг хүн сонгосон байна.';return}
+  const t1=term(a,b),t2=term(b,a),r=blood(a,b);
+  let h=`<div class="big">${esc(genitive(P[a].given))} хувьд ${esc(P[b].given)} — ${esc(t1.t.toLowerCase())}</div><div>${esc(genitive(P[b].given))} хувьд ${esc(P[a].given)} — <b>${esc(t2.t.toLowerCase())}</b></div>`;
+  if(r){const k=Math.max(r.da,r.db);h+=`<div style="margin-top:6px">Нийтлэг өвөг: <b>${esc(full(P[r.c]))}</b> — ${esc(P[a].given)}: ${r.da} үе, ${esc(P[b].given)}: ${r.db} үе дээш.</div><div style="margin-top:4px">${r.da===0||r.db===0?'<span class="bad">Шууд удам</span>':k<=7?`<span class="bad">⚠ ${k} үеийн төрөл — долоон үе дотор, уламжлалаар гэрлэхийг цээрлэдэг</span>`:`<span class="ok">✓ ${k} үеийн төрөл — долоон үеэс хол</span>`}</div>`}
+  else h+=`<div class="ok" style="margin-top:6px">✓ Цусан төрөл биш</div>`;
+  o.innerHTML=h;
+}
+async function mergeP(keepId,dropId){
+  const K=structuredClone(P[keepId]),D=P[dropId];if(!K||!D)return;
+  FIELDS.forEach(k=>{if(k==='spouses'||k==='src'||k==='id')return;if(!K[k]&&D[k])K[k]=D[k]});
+  K.spouses=[...new Set([...(K.spouses||[]),...(D.spouses||[])])].filter(x=>x!==keepId&&x!==dropId);
+  K.src=[...(K.src||[]),...(D.src||[]).filter(s=>!(K.src||[]).some(x=>x.k===s.k&&x.t===s.t))];
+  if(D.note&&K.note&&!K.note.includes(D.note))K.note+='\n'+D.note;
+  const puts=[K];
+  Object.values(P).forEach(o=>{if(o.id===keepId||o.id===dropId)return;let c=null;const g=()=>c=c||structuredClone(o);
+    if(o.father===dropId)g().father=keepId;if(o.mother===dropId)g().mother=keepId;
+    if((o.spouses||[]).includes(dropId)){g().spouses=[...new Set(o.spouses.map(x=>x===dropId?keepId:x))]}if(c)puts.push(c)});
+  if(me===dropId){me=keepId;ls.set('urag.me',me)}
+  await commit({puts,dels:[dropId],tAdd:{[dropId]:{p:clean(D),links:[],at:Date.now(),merged:keepId}}});
+  toast('Нэгтгэлээ: '+full(K),['Буцаах',doUndo]);
+}
+function delPerson(id){
+  const puts=[],links=[];
+  Object.values(P).forEach(o=>{if(o.id===id)return;let c=null;const g=()=>c=c||structuredClone(o);
+    if(o.father===id){g().father='';links.push({id:o.id,f:'father'})}if(o.mother===id){g().mother='';links.push({id:o.id,f:'mother'})}
+    if((o.spouses||[]).includes(id)){g().spouses=o.spouses.filter(x=>x!==id);links.push({id:o.id,f:'sp'})}if(c)puts.push(c)});
+  if(meta.root===id){meta.root='';writeMeta()}
+  return commit({puts,dels:[id],tAdd:{[id]:{p:clean(P[id]),links,at:Date.now()}}});
+}
+async function restore(id){
+  const t=T[id];if(!t)return;const p=clean(t.p),puts=[p];
+  (t.links||[]).forEach(l=>{const o=P[l.id];if(!o)return;const c=puts.find(x=>x.id===l.id)||structuredClone(o);if(l.f==='sp')c.spouses=[...new Set([...(c.spouses||[]),id])];else c[l.f]=id;if(!puts.includes(c))puts.push(c)});
+  await commit({puts,tDel:[id]});toast('Сэргээлээ: '+full(p),['Модонд харах',()=>{location.hash='tree';setTimeout(()=>focusCard(id),120)}]);
+}
+
+/* ---------- editor ---------- */
+function openEdit(id,preset={}){
+  const p=id&&P[id]?structuredClone(P[id]):{id:uid(),given:'',pat:'',clan:meta.clan||'',mong:'',sex:'m',birth:'',death:'',place:'',job:'',father:'',mother:'',rel:'',spouses:[],note:'',src:[],photo:'',ts:Date.now(),...preset};
+  editing=!!(id&&P[id]);draft=p;autoPat=editing?'':p.pat;p.src=[...(p.src||[])];p.spouses=[...(p.spouses||[])];
+  $('#dTitle').firstChild.textContent=editing?full(p)||'Засах':'Шинэ хүн нэмэх';
+  const map={fGiven:'given',fPat:'pat',fClan:'clan',fSex:'sex',fBirth:'birth',fDeath:'death',fPlace:'place',fJob:'job',fNote:'note',fMong:'mong',fRel:'rel',fMotto:'motto',fOld:'oldPlace',fNatA:'natA',fNatS:'natS',fNatB:'natB',fCert:'cert',fAlt:'alt'};
+  for(const k in map)$('#'+k).value=p[map[k]]||(k==='fSex'?'m':'');
+  const desc=new Set();const mark=x=>kids(x).forEach(k=>{if(!desc.has(k.id)){desc.add(k.id);mark(k.id)}});if(editing)mark(p.id);
+  $('#fFather').innerHTML=opts(x=>x.sex!=='f'&&x.id!==p.id&&!desc.has(x.id),p.father,'— тодорхойгүй —');
+  $('#fMother').innerHTML=opts(x=>x.sex==='f'&&x.id!==p.id&&!desc.has(x.id),p.mother,'— тодорхойгүй —');
+  p.photos=(p.photos||[]).filter(okImg);if(!p.photos.length&&okImg(p.photo))p.photos=[p.photo];
+  p.ev=(p.ev||[]).map(x=>({...x}));
+  $('#more').open=!!(p.note||p.mong||p.motto||(p.src||[]).length||p.ev.length);
+  $('#yf').hidden=true;
+  drawSpouses();drawPhoto();drawSrc();drawEv();relHint();hints();dupCheck();
+  $('#dDel').hidden=!editing;$('#dDel').textContent='Устгах';$('#dDel').dataset.arm='';
+  $('#dMe').hidden=!editing||p.id===me;
+  const kt=editing&&me&&P[me]&&me!==p.id?term(me,p.id):null;
+  $('#dKin').textContent=p.id===me?'Энэ бол та':kt&&kt.t!=='Цусан төрөл биш'?'Танд: '+kt.t.toLowerCase():'';
+  const li=editing?checkLogic(p.id):[];$('#logWarn').hidden=!li.length;$('#logWarn').innerHTML=li.map(x=>issueHTML(x,false)).join('');
+  $('#dUpd').textContent=p.upd?'Сүүлд засварласан: '+new Date(p.upd).toLocaleString('mn-MN')+(p.updBy?' · '+p.updBy:''):'';
+  $('#quick').innerHTML=editing?`<button type="button" class="btn sm tl" data-q="child">+ Хүүхэд</button><button type="button" class="btn sm tl" data-q="spouse">+ ${p.sex==='f'?'Нөхөр':'Эхнэр'}</button>${!P[p.father]?'<button type="button" class="btn sm" data-q="father">+ Эцэг</button>':''}${!P[p.mother]?'<button type="button" class="btn sm" data-q="mother">+ Эх</button>':''}<button type="button" class="btn sm" data-q="tree">Модонд харах</button>`:'';
+  $('#dSave').disabled=sample||readOnly;$('#dSave').textContent=sample?'Жишээ — засах боломжгүй':readOnly?'Зөвхөн үзэх эрхтэй':'Хадгалах';$('#dDel').hidden=$('#dDel').hidden||readOnly;
+  const d=$('#dlg');if(!d.open)d.showModal();if(!editing)setTimeout(()=>$('#fGiven').focus(),30);
+}
+function readForm(){Object.assign(draft,{oldPlace:$('#fOld').value.trim(),natA:$('#fNatA').value.trim(),natS:$('#fNatS').value.trim(),natB:$('#fNatB').value.trim(),cert:$('#fCert').value,alt:$('#fAlt').value.trim(),motto:$('#fMotto').value.trim(),given:$('#fGiven').value.trim(),pat:$('#fPat').value.trim(),clan:$('#fClan').value.trim(),mong:$('#fMong').value.trim(),sex:$('#fSex').value,birth:$('#fBirth').value.trim(),death:$('#fDeath').value.trim(),place:$('#fPlace').value.trim(),job:$('#fJob').value.trim(),father:$('#fFather').value,mother:$('#fMother').value,rel:$('#fRel').value,note:$('#fNote').value.trim()});return draft}
+function drawSpouses(){
+  const p=draft;
+  $('#fSpouses').innerHTML=p.spouses.filter(s=>P[s]).map(s=>`<span class="chip">${esc(full(P[s]))}<button type="button" data-rm="${esc(s)}" aria-label="Холбоос арилгах">×</button></span>`).join('')||'<span style="color:var(--mute);font-size:14px">Холбоогүй</span>';
+  $('#fSpAdd').innerHTML=opts(x=>x.id!==p.id&&!p.spouses.includes(x.id)&&x.id!==p.father&&x.id!==p.mother,'','+ Бүртгэлтэй хүнтэй гэрлэлт холбох…');
+  kinCheck();
+}
+function kinCheck(){
+  readForm();OV=draft;const w=[];
+  for(const s of draft.spouses){if(!P[s])continue;for(const x of marriageInfo(draft.id,s))w.push(`<span class="${x.lvl==='info'?'info':''}">${x.lvl==='err'?'✖':x.lvl==='warn'?'⚠':'ℹ'} ${esc(full(P[s]))}: ${esc(x.t)}</span>`)}
+  OV=null;const k=$('#kinWarn');k.hidden=!w.length;k.innerHTML=w.join('<br>');
+}
+function hints(){for(const [i,h] of [['fBirth','hBirth'],['fDeath','hDeath']]){const y=yr($('#'+i).value);$('#'+h).textContent=y<9999?zodiac(y):''}}
+function dupCheck(){
+  const w=$('#dupWarn');if(editing||sample){w.hidden=true;return}readForm();
+  const c=Object.values(P).filter(o=>similar(draft,o)).slice(0,3);
+  w.hidden=!c.length;w.innerHTML=c.length?'<b>Энэ хүн аль хэдийн бүртгэлтэй байж магадгүй:</b><br>'+c.map(o=>`<button type="button" class="btn sm" data-open="${esc(o.id)}">${esc(full(o))} ${esc(years(o))} — нээх</button>`).join(''):'';
+}
+function drawPhoto(){const a=$('#fAv'),ph=draft.photos;
+  a.innerHTML=okImg(draft.photo)?`<img alt="" src="${esc(draft.photo)}">`:esc(($('#fGiven').value||'?')[0]);a.style.background=$('#fSex').value==='f'?'var(--red)':'var(--teal)';
+  $('#fThumbs').innerHTML=ph.map((u,i)=>`<button type="button" class="th${i?'':' main'}" data-ph="${i}" aria-label="${i+1}-р зураг томоор харах"><img alt="" src="${esc(u)}">${i?'':'<span class="st">үндсэн</span>'}</button>`).join('');
+  $('#fPhotoN').textContent=ph.length>=5?'5/5 зураг':'+ Зураг ('+ph.length+'/5)';$('#fPhotoAdd').classList.toggle('dis',ph.length>=5)}
+const MAXPH=5;
+function loadImg(src){return new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src})}
+async function shrink(file,max=720,q=.78){const u=URL.createObjectURL(file);try{const img=await loadImg(u);const k=Math.min(1,max/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);return c.toDataURL('image/jpeg',q)}finally{URL.revokeObjectURL(u)}}
+async function thumbOf(src){if(!okImg(src))return'';const img=await loadImg(src),s=180,c=document.createElement('canvas');c.width=c.height=s;const k=Math.max(s/img.width,s/img.height),w=img.width*k,h=img.height*k;c.getContext('2d').drawImage(img,(s-w)/2,(s-h)/2,w,h);return c.toDataURL('image/jpeg',.82)}
+async function setMain(i){const ph=draft.photos;if(!ph[i])return;ph.unshift(...ph.splice(i,1));draft.photo=await thumbOf(ph[0]);drawPhoto()}
+async function removePh(i){draft.photos.splice(i,1);draft.photo=draft.photos.length?await thumbOf(draft.photos[0]):'';drawPhoto()}
+/* lightbox */
+let LB={list:[],i:0,name:'',edit:false};
+function openLB(list,i,name,edit){LB={list:list.filter(okImg),i,name,edit};if(!LB.list.length)return;drawLB();const d=$('#lb');if(!d.open)d.showModal()}
+function drawLB(){const n=LB.list.length;LB.i=(LB.i+n)%n;$('#lbImg').src=LB.list[LB.i];$('#lbName').textContent=LB.name;
+  $('#lbCount').textContent=n>1?(LB.i+1)+' / '+n:'';$$('#lb .nav').forEach(b=>b.hidden=n<2);
+  $('#lbMain').hidden=!LB.edit||LB.i===0;$('#lbDel').hidden=!LB.edit;$('#lbDel').textContent='Устгах';$('#lbDel').dataset.arm=''}
+function drawEv(){draft.ev.sort((a,b)=>yr(a.y)-yr(b.y));$('#evList').innerHTML=draft.ev.map((e,i)=>`<div class="srci"><span><b>${esc(e.y||'он ?')}</b> · ${esc(e.k)}${e.t?' — '+esc(e.t):''}</span><button type="button" data-erm="${i}" aria-label="Устгах">×</button></div>`).join('')}
+function relHint(){const r=$('#fRel').value;$('#relHint').textContent=r?'Журмын 2.9: өргөмөл, хойт эцэгтэй хүүхэд төрүүлсэн эцэг буюу эхийнхээ овгоор овоглоно. «Ургийн овог»-ыг шалгана уу.':''}
+function drawSrc(){$('#srcList').innerHTML=draft.src.map((s,i)=>`<div class="srci"><span><b>${esc(s.k)}</b>${s.t?' — '+esc(s.t):''}</span><button type="button" data-srm="${i}" aria-label="Устгах">×</button></div>`).join('')}
+async function saveDraft(){
+  if(sample){toast('Жишээг засахгүй — дээрх товчоор өөрийн ургийг эхлүүлнэ үү');return null}
+  if(readOnly){toast('Танд зөвхөн үзэх эрх байна');return null}
+  const p=readForm();if(!p.given){$('#fGiven').focus();toast('Нэрээ бичнэ үү');return null}
+  const old=P[p.id],puts=[structuredClone(p)];
+  const before=new Set(old?old.spouses||[]:[]),after=new Set(p.spouses);
+  for(const s of after)if(P[s]&&!(P[s].spouses||[]).includes(p.id)){const o=structuredClone(P[s]);o.spouses=[...(o.spouses||[]),p.id];puts.push(o)}
+  for(const s of before)if(!after.has(s)&&P[s]){const o=structuredClone(P[s]);o.spouses=(o.spouses||[]).filter(x=>x!==p.id);puts.push(o)}
+  if(old&&same(clean(old),clean({...p,upd:old.upd}))&&puts.length===1)return P[p.id];
+  commit({puts});return P[p.id];
+}
+async function quick(kind){
+  if(kind==='tree'){const id=draft.id;$('#dlg').close();location.hash='tree';setTimeout(()=>focusCard(id),120);return}
+  const p=await saveDraft();if(!p)return;
+  const sp=(p.spouses||[]).map(x=>P[x]).find(Boolean);
+  if(kind==='child'){const dad=p.sex==='f'?sp:p,mom=p.sex==='f'?p:sp;
+    openEdit(null,{father:dad?dad.id:'',mother:mom?mom.id:'',pat:dad?genitive(dad.given):genitive(p.given),clan:(dad||p).clan||meta.clan||''})}
+  else if(kind==='spouse')openEdit(null,{sex:p.sex==='f'?'m':'f',spouses:[p.id],clan:''});
+  else{openEdit(null,{sex:kind==='father'?'m':'f',clan:kind==='father'?p.clan:''});draft.__child=p.id;draft.__as=kind}
+}
+$('#pform').addEventListener('submit',async e=>{e.preventDefault();
+  const ch=draft.__child,as=draft.__as;delete draft.__child;delete draft.__as;
+  const was=editing,p=await saveDraft();if(!p)return;
+  if(ch&&P[ch]){const c=structuredClone(P[ch]);c[as]=p.id;if(as==='father'&&!c.pat)c.pat=genitive(p.given);const other=as==='father'?P[c.mother]:P[c.father];const puts=[c];
+    if(other&&!(p.spouses||[]).includes(other.id)){const pp=structuredClone(P[p.id]);pp.spouses=[...(pp.spouses||[]),other.id];const oo=structuredClone(other);oo.spouses=[...(oo.spouses||[]),p.id];puts.push(pp,oo)}
+    commit({puts})}
+  $('#dlg').close();toast((was?'Хадгаллаа: ':'Нэмлээ: ')+full(p),['Буцаах',doUndo]);
+});
+$('#dClose').onclick=$('#dCancel').onclick=()=>$('#dlg').close();
+$('#quick').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(b)quick(b.dataset.q)});
+$('#logWarn').addEventListener('click',e=>{const b=e.target.closest('[data-fix]');if(b){const [i,k,a]=b.dataset.fix.split('|');$('#dlg').close();autoFix(i,k,a)}});
+$('#dupWarn').addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b)openEdit(b.dataset.open)});
+$('#fSpouses').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(b){draft.spouses=draft.spouses.filter(x=>x!==b.dataset.rm);drawSpouses()}});
+$('#fSpAdd').onchange=e=>{if(e.target.value){draft.spouses=[...draft.spouses,e.target.value];drawSpouses()}};
+$('#fGiven').oninput=()=>{drawPhoto();dupCheck()};$('#fSex').onchange=drawPhoto;
+$('#fBirth').oninput=$('#fDeath').oninput=()=>{hints();dupCheck()};
+$('#fFather').onchange=()=>{const f=P[$('#fFather').value],cur=$('#fPat').value.trim();
+  if(f&&(!cur||cur===autoPat)){autoPat=genitive(f.given);$('#fPat').value=autoPat}
+  if(f&&!$('#fClan').value.trim())$('#fClan').value=f.clan||'';
+  if(f&&!$('#fMother').value){const m=(f.spouses||[]).find(s=>P[s]&&P[s].sex==='f');if(m)$('#fMother').value=m}
+  kinCheck();dupCheck()};
+$('#fMother').onchange=()=>{kinCheck()};
+$('#fPhoto').onchange=async e=>{const fs=[...e.target.files];e.target.value='';if(!fs.length)return;
+  const room=MAXPH-draft.photos.length;if(room<=0){toast('Нэг хүнд 5 хүртэл зураг оруулна. Эхлээд нэгийг устгана уу.');return}
+  if(fs.length>room)toast('Зөвхөн эхний '+room+' зургийг нэмлээ (дээд тал нь 5)');
+  for(const f of fs.slice(0,room)){try{let d=await shrink(f);
+      if(JSON.stringify(draft).length+d.length>900000)d=await shrink(f,560,.7);
+      if(JSON.stringify(draft).length+d.length>900000){toast('Зургийн нийт хэмжээ хэтэрлээ — цөөн зураг оруулна уу');break}
+      draft.photos.push(d)}catch(x){toast('Зургийг уншиж чадсангүй: '+f.name)}}
+  if(!okImg(draft.photo)&&draft.photos[0])draft.photo=await thumbOf(draft.photos[0]);
+  drawPhoto()};
+$('#fAv').onclick=()=>{if(draft.photos.length)openLB(draft.photos,0,full(readForm()),true);else $('#fPhoto').click()};
+$('#fThumbs').addEventListener('click',e=>{const b=e.target.closest('[data-ph]');if(b)openLB(draft.photos,+b.dataset.ph,full(readForm()),true)});
+$('#lbClose').onclick=()=>$('#lb').close();
+$('#lb .prev').onclick=()=>{LB.i--;drawLB()};$('#lb .next').onclick=()=>{LB.i++;drawLB()};
+$('#lb').addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){LB.i--;drawLB()}if(e.key==='ArrowRight'){LB.i++;drawLB()}});
+let lbx=null;$('#lb .lbi').addEventListener('pointerdown',e=>lbx=e.clientX);$('#lb .lbi').addEventListener('pointerup',e=>{if(lbx!=null&&Math.abs(e.clientX-lbx)>50){LB.i+=e.clientX<lbx?1:-1;drawLB()}lbx=null});
+$('#lbMain').onclick=async()=>{await setMain(LB.i);LB.list=draft.photos;LB.i=0;drawLB();toast('Үндсэн зураг солигдлоо — «Хадгалах»-ыг дарна уу')};
+$('#lbDel').onclick=async()=>{const b=$('#lbDel');if(!b.dataset.arm){b.dataset.arm='1';b.textContent='Дахин дарж баталгаажуул';return}
+  await removePh(LB.i);if(!draft.photos.length){$('#lb').close();return}LB.list=draft.photos;LB.i=Math.min(LB.i,draft.photos.length-1);drawLB()};
+$('#evAdd').onclick=()=>{const y=$('#evY').value.trim(),t=$('#evT').value.trim();if(!y&&!t){$('#evY').focus();return}draft.ev.push({y,k:$('#evK').value,t});$('#evY').value='';$('#evT').value='';drawEv()};
+$('#evT').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('#evAdd').click()}};
+$('#evList').addEventListener('click',e=>{const b=e.target.closest('[data-erm]');if(b){draft.ev.splice(+b.dataset.erm,1);drawEv()}});
+$('#fRel').onchange=relHint;
+['fNatA','fNatS','fClan'].forEach(i=>$('#'+i).addEventListener('change',()=>kinCheck()));
+$('#srcAdd').onclick=()=>{const t=$('#srcT').value.trim();draft.src.push({k:$('#srcK').value,t});$('#srcT').value='';drawSrc()};
+$('#srcT').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('#srcAdd').click()}};
+$('#srcList').addEventListener('click',e=>{const b=e.target.closest('[data-srm]');if(b){draft.src.splice(+b.dataset.srm,1);drawSrc()}});
+$('#dDel').onclick=async()=>{const b=$('#dDel');if(!b.dataset.arm){b.dataset.arm='1';b.textContent='Дахин дарж баталгаажуул';return}
+  const id=draft.id,name=full(P[id]);if(await delPerson(id)){$('#dlg').close();toast('Хогийн сав руу шилжүүллээ: '+name,['Буцаах',doUndo])}};
+$('#dMe').onclick=()=>{me=draft.id;ls.set('urag.me',me);render();openEdit(me);toast('Таныг тэмдэглэлээ. Карт бүр дээр танд хэн болох нь гарна.')};
+/* year finder */
+$('#yfE').innerHTML=EL.map((e,i)=>`<option value="${i}">${cap(e)}</option>`).join('');
+$('#yfA').innerHTML=AN.map((a,i)=>`<option value="${i}">${cap(a)}</option>`).join('');
+$$('[data-yf]').forEach(b=>b.onclick=()=>{yfTarget=b.dataset.yf;const y=yr($('#'+yfTarget).value);
+  if(y<9999){const [a,e]=zIdx(y);$('#yfA').value=a;$('#yfE').value=e;$('#yfN').value=y}else if(!$('#yfN').value)$('#yfN').value=yfTarget==='fDeath'?1950:1900;
+  $('#yf').hidden=!$('#yf').hidden||false;drawYf()});
+function drawYf(){const a=+$('#yfA').value,e=+$('#yfE').value,n=+$('#yfN').value||1900;const out=[];
+  for(let y=1600;y<=NOW+1;y++){const [x,z]=zIdx(y);if(x===a&&z===e)out.push(y)}
+  out.sort((p,q)=>Math.abs(p-n)-Math.abs(q-n));
+  $('#yfR').innerHTML=out.slice(0,5).sort((p,q)=>p-q).map(y=>`<button type="button" class="btn sm${Math.abs(y-n)<=30?' tl':''}" data-y="${y}">${y}</button>`).join('')}
+$('#yfA').onchange=$('#yfE').onchange=$('#yfN').oninput=drawYf;
+$('#yfR').addEventListener('click',e=>{const b=e.target.closest('[data-y]');if(b){$('#'+yfTarget).value=b.dataset.y;$('#yf').hidden=true;hints();dupCheck()}});
+
+/* wizard */
+function openWiz(){if(sample)endSample();$('#wClan').value=meta.clan||'';['wMe','wMeB','wF','wFB','wM','wMB','wGF','wGM'].forEach(i=>$('#'+i).value='');$('#wiz').showModal();setTimeout(()=>$('#wMe').focus(),30)}
+$$('#wiz [data-close]').forEach(b=>b.onclick=()=>$('#wiz').close());
+$('#wform').addEventListener('submit',async e=>{e.preventDefault();
+  const v=i=>$('#'+i).value.trim(),clan=v('wClan');if(!v('wMe')){$('#wMe').focus();toast('Нэрээ бичнэ үү');return}
+  const mk=(given,sex,o={})=>({id:uid(),given,pat:'',clan,mong:'',sex,birth:'',death:'',place:'',job:'',father:'',mother:'',rel:'',spouses:[],note:'',src:[],photo:'',ts:Date.now(),...o});
+  const gf=v('wGF')&&mk(v('wGF'),'m'),gm=v('wGM')&&mk(v('wGM'),'f',{clan:''});
+  if(gf&&gm){gf.spouses=[gm.id];gm.spouses=[gf.id]}
+  const f=v('wF')&&mk(v('wF'),'m',{birth:v('wFB'),father:gf?gf.id:'',mother:gm?gm.id:'',pat:gf?genitive(gf.given):''});
+  const m=v('wM')&&mk(v('wM'),'f',{birth:v('wMB'),clan:''});
+  if(f&&m){f.spouses=[m.id];m.spouses=[f.id]}
+  const y=mk(v('wMe'),$('#wSex').value,{birth:v('wMeB'),father:f?f.id:'',mother:m?m.id:'',pat:f?genitive(f.given):''});
+  if(clan&&!meta.clan){meta.clan=clan;$('#clanIn').value=clan;writeMeta()}
+  me=y.id;ls.set('urag.me',me);
+  await commit({puts:[gf,gm,f,m,y].filter(Boolean)});$('#wiz').close();
+  view={mode:'down',focus:''};location.hash='tree';setTimeout(()=>{fit();focusCard(y.id)},120);
+  toast('Таны ураг үүслээ! Карт дээр дарж бусдыг нэмнэ үү.');
+});
+
+/* ---------- events ---------- */
+const openFrom=e=>{if(dragMoved)return;const av=e.target.closest('.card .av img');if(av){const c=av.closest('[data-id]'),p=P[c.dataset.id];const L=((p.photos||[]).length?p.photos:[p.photo]).filter(okImg);if(L.length){openLB(L,0,full(p),false);return}}const up=e.target.closest('[data-upto]');if(up){view={mode:'up',focus:up.dataset.upto};renderPick();renderTree();setTimeout(fit,20);toast('Буцахдаа «Үр удам ↓» товчийг дарна уу');return}const t=e.target.closest('[data-col]');if(t){const k=t.dataset.col;collapsed.has(k)?collapsed.delete(k):collapsed.add(k);ls.set('urag.col',[...collapsed]);renderTree();return}
+  const c=e.target.closest('[data-id]');if(c)openEdit(c.dataset.id);else if(e.target.closest('[data-act=new]'))openEdit(null);else if(e.target.closest('[data-act=wiz]'))openWiz()};
+$('#treeInner').addEventListener('click',openFrom);$('#rows').addEventListener('click',openFrom);
+document.addEventListener('keydown',e=>{
+  if((e.key==='Enter'||e.key===' ')&&e.target.matches('.card,tr[data-id]')){e.preventDefault();openEdit(e.target.dataset.id)}
+  if((e.ctrlKey||e.metaKey)&&e.key==='z'&&!e.target.matches('input,textarea')&&!$('#dlg').open){e.preventDefault();doUndo()}
+  if(e.key==='/'&&!e.target.matches('input,textarea,select')){e.preventDefault();location.hash='tree';$('#find').focus()}});
+$('#addTop').onclick=$('#addTop2').onclick=()=>openEdit(null);
+$$('.seg.sty [data-sty]').forEach(b=>b.onclick=()=>{const st=b.dataset.sty,keep=ROOTISH.includes(st)===ROOTISH.includes(view.mode)?view.focus:'';view={mode:st,focus:keep};ls.set('urag.sty',st);renderPick();renderTree();setTimeout(fit,20)});
+$('#wallBtn').onclick=()=>makePoster(view.mode,$('#wallPaper').value);
+$('#focusSel').onchange=e=>{view.focus=e.target.value;if(ROOTISH.includes(view.mode)){meta.root=view.focus;writeMeta();renderBook()}renderTree();setTimeout(fit,20)};
+$('#find').addEventListener('change',e=>{const v=e.target.value.trim().toLowerCase();if(!v)return;
+  const p=Object.values(P).find(p=>(full(p)+(years(p)?' ('+years(p)+')':'')).toLowerCase()===v)||Object.values(P).find(p=>full(p).toLowerCase().includes(v)||(p.given||'').toLowerCase().includes(v));
+  if(p){focusCard(p.id);e.target.value=''}else toast('Олдсонгүй')});
+$('#zIn').onclick=()=>setZoom(zoom*1.2);$('#zOut').onclick=()=>setZoom(zoom/1.2);$('#zFit').onclick=fit;
+$('#q').oninput=$('#sortSel').onchange=renderList;
+$('#bookStyle').onchange=$('#hideLiv').onchange=$('#ancSel').onchange=renderBook;
+let ct;$('#clanIn').oninput=e=>{meta.clan=e.target.value.trim();clearTimeout(ct);ct=setTimeout(()=>{writeMeta();renderBook()},600)};
+let cm;$('#clanMong').oninput=e=>{meta.clanMong=e.target.value.trim();clearTimeout(cm);cm=setTimeout(()=>{writeMeta();renderBook()},600)};
+$('#undoBtn').onclick=$('#undoBtn2').onclick=doUndo;
+$('#kA').onchange=$('#kB').onchange=calcKin;
+$('#meSel').onchange=e=>{me=e.target.value;ls.set('urag.me',me);render()};
+$('#v-tools').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.open){openEdit(b.dataset.open);return}
+  if(b.dataset.fix){const [i,k,a]=b.dataset.fix.split('|');autoFix(i,k,a);return}
+  if(b.dataset.merge){const [x,y]=b.dataset.merge.split('|');const keep=(P[x].upd||0)>=(P[y].upd||0)&&Object.values(P[x]).filter(Boolean).length>=Object.values(P[y]).filter(Boolean).length?x:y;mergeP(keep,keep===x?y:x)}
+  if(b.dataset.ign){ignored.add(b.dataset.ign);ls.set('urag.ign',[...ignored]);renderTools();renderStats()}
+  if(b.dataset.restore)restore(b.dataset.restore);
+  if(b.dataset.purge){if(!b.dataset.arm){b.dataset.arm='1';b.textContent='Дахин дар';return}commit({tDel:[b.dataset.purge]})}});
+
+/* pan & pinch */
+const cv=$('#canvas'),pts=new Map();let pinch0=0,z0=1,dragMoved=false,startXY=null;
+cv.addEventListener('pointerdown',e=>{pts.set(e.pointerId,{x:e.clientX,y:e.clientY});dragMoved=false;startXY={x:e.clientX,y:e.clientY};
+  if(pts.size===2){const [a,b]=[...pts.values()];pinch0=Math.hypot(a.x-b.x,a.y-b.y);z0=zoom}});
+cv.addEventListener('pointermove',e=>{const p=pts.get(e.pointerId);if(!p)return;
+  if(!dragMoved&&Math.hypot(e.clientX-startXY.x,e.clientY-startXY.y)>6){dragMoved=true;cv.classList.add('grab');try{cv.setPointerCapture(e.pointerId)}catch(_){}}
+  if(dragMoved&&pts.size===1){cv.scrollLeft-=e.clientX-p.x;cv.scrollTop-=e.clientY-p.y}
+  p.x=e.clientX;p.y=e.clientY;
+  if(pts.size===2&&pinch0){const [a,b]=[...pts.values()];setZoom(z0*Math.hypot(a.x-b.x,a.y-b.y)/pinch0)}});
+const pend=e=>{pts.delete(e.pointerId);if(pts.size<2)pinch0=0;if(!pts.size){cv.classList.remove('grab');setTimeout(()=>dragMoved=false,0)}};
+cv.addEventListener('pointerup',pend);cv.addEventListener('pointercancel',pend);
+cv.addEventListener('wheel',e=>{if(e.ctrlKey||e.metaKey){e.preventDefault();setZoom(zoom*(e.deltaY<0?1.1:.9))}},{passive:false});
+
+/* routing */
+const VIEWS=['tree','list','book','tools'];
+function route(){let v=location.hash.slice(1);if(v==='data')v='tools';if(!VIEWS.includes(v))v='tree';
+  VIEWS.forEach(x=>$('#v-'+x).classList.toggle('on',x===v));
+  $$('nav.tabs a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  if(v==='tree')setTimeout(fit,20);if(v==='book')fixMg($('#sheet'))}
+addEventListener('hashchange',route);
+
+/* ---------- exports ---------- */
+function bookText(){const {C,order}=codes(),hide=$('#hideLiv').checked;const L=[(meta.clan?meta.clan+' овгийн ':'')+'ургийн бичиг'];let last=-1;
+  order.forEach(([id,d])=>{if(d!==last){L.push('',ordM(d+1)+' үе');last=d}const p=P[id],liv=hide&&living(p);
+    const sp=(p.spouses||[]).map(x=>P[x]).filter(Boolean).map(full).join(', ');
+    L.push(C[id]+'. '+full(p)+(!liv&&years(p)?' ('+years(p)+')':'')+(!liv&&p.place?', '+p.place:'')+(!liv&&p.job?', '+p.job:'')+(sp?' — '+(p.sex==='f'?'нөхөр: ':'эхнэр: ')+sp:'')+(p.motto?'\n   Захиас: «'+p.motto+'»':''))});
+  return L.join('\n')}
+async function copyText(){const t=bookText();try{await navigator.clipboard.writeText(t);toast('Хууллаа — мессеж, имэйлд буулгана уу')}
+  catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();try{document.execCommand('copy');toast('Хууллаа')}catch(_){toast('Хуулж чадсангүй')}a.remove()}}
+$('#copyTxt').onclick=$('#copyTxt2').onclick=copyText;
+async function saveFile(name,data){
+  let d=null;try{d=window.claude&&window.claude.use?await window.claude.use('downloads'):null}catch(e){}
+  if(!d){
+    if(!inClaude){try{const u=URL.createObjectURL(data instanceof Blob?data:new Blob([data],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);toast('Татлаа: '+name);return true}catch(e){}}
+    toast('Энэ харагдацад файл татах боломжгүй. claude.ai дээр нээж үзнэ үү.');return false}
+  try{await d.save({filename:name,data});toast('Файл бэлэн: '+name);return true}
+  catch(e){const c=e&&e.code;toast(c==='declined'?'Татахаас татгалзлаа':c==='host_unavailable'?'Энэ апп файл хадгалж чадахгүй — хөтөч эсвэл компьютер дээр нээнэ үү':c==='rate_limited'?'Түр хүлээгээд дахин оролдоно уу':'Файл татаж чадсангүй');return false}}
+const fname=(ext,k='urgiin_bichig')=>(meta.clan||'Manai').replace(/[^\wА-Яа-яӨөҮүЁё-]/g,'')+'_'+k+'_'+NOW+'.'+ext;
+$('#expJson').onclick=()=>saveFile(fname('json','noots'),JSON.stringify({app:'urgiin-bichig',v:2,meta,people:Object.values(P).map(clean)},null,1));
+$('#expCsv').onclick=()=>{const H=['Код','Үе','Нэр','Эцгийн нэр','Овог','Хүйс','Төрсөн','Жил','Нас барсан','Нутаг','Мэргэжил','Эцэг','Эх','Эхнэр/нөхөр','Эх сурвалж','Тэмдэглэл','Захиас','Өөр нэр','Тухайн үеийн нутаг','Уугуул аймаг','Уугуул сум','Уугуул баг','Баталгаа','Үйл явдал'];
+  const {C}=codes(),q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+  const R=Object.values(P).sort((a,b)=>GEN[a.id]-GEN[b.id]||byBirth(a,b)).map(p=>[C[p.id]||'',GEN[p.id],p.given,p.pat,p.clan,p.sex==='f'?'эм':'эр',p.birth,zodiac(yr(p.birth)),p.death,p.place,p.job,full(P[p.father]),full(P[p.mother]),(p.spouses||[]).map(x=>full(P[x])).join('; '),(p.src||[]).map(s=>s.k+(s.t?': '+s.t:'')).join('; '),p.note,p.motto,p.alt,p.oldPlace,p.natA,p.natS,p.natB,CERT[p.cert]||'',(p.ev||[]).map(e=>(e.y||'?')+' '+e.k+(e.t?': '+e.t:'')).join('; ')].map(q).join(','));
+  saveFile(fname('csv'),'﻿'+[H.map(q).join(','),...R].join('\r\n'))};
+$('#impFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+  let txt='';try{txt=await f.text()}catch(_){toast('Файлыг уншиж чадсангүй');return}
+  if(/^\ufeff?\s*0\s+HEAD/.test(txt)){try{const g=parseGedcom(txt);if(!g.people.length)throw 0;await importPeople(g.people,{clan:g.clan},'GEDCOM')}catch(_){toast('GEDCOM файлыг уншиж чадсангүй')}return}
+  try{const j=JSON.parse(txt);const arr=Array.isArray(j)?j:j.people;if(!Array.isArray(arr))throw 0;await importPeople(arr,j.meta||{},'')}
+  catch(_){toast('Энэ файлыг уншиж чадсангүй — нөөц файл (.json) эсвэл GEDCOM (.ged) сонгоно уу')}};
+async function importPeople(arr,jm,kind){
+  {
+    if(sample)endSample();
+    const str=(v,n)=>String(v??'').slice(0,n);
+    let items=arr.filter(x=>x&&x.id&&x.given).map(x=>clean({...x,id:String(x.id),spouses:Array.isArray(x.spouses)?x.spouses.map(String):[],
+      src:Array.isArray(x.src)?x.src.filter(s=>s&&s.k).map(s=>({k:str(s.k,40),t:str(s.t,200)})):[],
+      ev:Array.isArray(x.ev)?x.ev.filter(e=>e&&(e.k||e.t)).slice(0,60).map(e=>({y:str(e.y,10),k:str(e.k,40),t:str(e.t,200)})):[],
+      photos:Array.isArray(x.photos)?x.photos.filter(okImg).slice(0,5):[],photo:okImg(x.photo)?x.photo:''}));
+    if(!items.length)throw 0;
+    IMP=Object.fromEntries(items.map(x=>[x.id,x]));
+    const remap={};let skipped=0;
+    items=items.filter(x=>{if(P[x.id])return true;const d=Object.values(P).find(o=>similar(x,o));if(d){remap[x.id]=d.id;skipped++;return false}return true});
+    IMP={};const R=id=>remap[id]||id;
+    const puts=items.map(x=>{const base=P[x.id]?{...P[x.id]}:{};const o={...base,...Object.fromEntries(Object.entries(x).filter(([k,v])=>v!==''&&!(Array.isArray(v)&&!v.length)))};
+      o.father=R(o.father);o.mother=R(o.mother);o.spouses=[...new Set([...(base.spouses||[]),...(x.spouses||[])].map(R))];return o});
+    for(const [from,to] of Object.entries(remap)){const x=arr.find(a=>a.id===from);const t=structuredClone(P[to]);let ch=false;
+      for(const s of (x.spouses||[]).map(String).map(R))if(s!==to&&!(t.spouses||[]).includes(s)&&(P[s]||puts.some(p=>p.id===s))){t.spouses=[...(t.spouses||[]),s];ch=true}if(ch)puts.push(t)}
+    if(jm&&jm.clan&&!meta.clan){meta.clan=String(jm.clan).slice(0,60);$('#clanIn').value=meta.clan;writeMeta()}
+    await commit({puts});toast((kind?kind+': ':'')+items.length+' хүн нэмэгдэж/шинэчлэгдлээ'+(skipped?', '+skipped+' давхардал алгаслаа':''),['Буцаах',doUndo]);location.hash='tree'}
+}
+
+/* ---------- GEDCOM 5.5.1 ---------- */
+const MON=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+function gedDate(s){s=String(s||'').trim();if(!s)return'';const m=s.match(/(\d{4})[.\-/](\d{1,2})[.\-/](\d{1,2})/);
+  if(m&&+m[2]>=1&&+m[2]<=12)return +m[3]+' '+MON[+m[2]-1]+' '+m[1];const y=yr(s);if(y===9999)return'';return (/[~≈?]|орчим|ойролцоо/.test(s)?'ABT ':'')+y}
+function fromGedDate(s){s=String(s||'').trim().toUpperCase();const y=(s.match(/\d{3,4}/g)||[]).pop();if(!y)return'';
+  const m=s.match(/^(\d{1,2})\s+([A-Z]{3})\s+(\d{3,4})$/);if(m&&MON.includes(m[2]))return m[3]+'.'+String(MON.indexOf(m[2])+1).padStart(2,'0')+'.'+m[1].padStart(2,'0');
+  return (/^(ABT|EST|CAL|BEF|AFT|BET|FROM)/.test(s)?'~':'')+y}
+function gedcom(){
+  const L=[],I={},F={},fams=[];let ni=0;
+  const put=(lv,tag,val)=>{val=val==null?'':String(val).replace(/\r/g,'');const parts=val.split('\n');
+    const one=(l,t,v)=>{L.push(l+' '+t+(v?' '+v.slice(0,200):''));v=v.slice(200);while(v.length){L.push((t==='CONT'||t==='CONC'?l:l+1)+' CONC '+v.slice(0,200));v=v.slice(200)}};
+    one(lv,tag,parts.shift());parts.forEach(p=>one(lv+1,'CONT',p))};
+  for(const p of Object.values(P))I[p.id]='@I'+(++ni)+'@';
+  const fam=(h,w)=>{const k=(h||'')+'|'+(w||'');if(!F[k]){F[k]={id:'@F'+(fams.length+1)+'@',h,w,c:[]};fams.push(F[k])}return F[k]};
+  for(const p of Object.values(P))for(const s of p.spouses||[]){if(!P[s])continue;const [h,w]=p.sex==='f'?[s,p.id]:[p.id,s];if(P[h].sex!=='f'||P[w].sex==='f')fam(h,w)}
+  for(const p of Object.values(P).sort(byBirth)){const f=P[p.father]?p.father:'',m=P[p.mother]?p.mother:'';if(f||m)fam(f,m).c.push(p.id)}
+  const d=new Date(),q={doc:3,oral:1,guess:0};
+  put(0,'HEAD');put(1,'SOUR','URGIIN_BICHIG');put(2,'NAME','Ургийн бичиг');put(1,'GEDC');put(2,'VERS','5.5.1');put(2,'FORM','LINEAGE-LINKED');
+  put(1,'CHAR','UTF-8');put(1,'DATE',d.getDate()+' '+MON[d.getMonth()]+' '+d.getFullYear());put(1,'SUBM','@U1@');put(1,'LANG','Mongolian');
+  if(meta.clan)put(1,'NOTE',meta.clan+' овгийн ургийн бичиг');
+  put(0,'@U1@ SUBM');put(1,'NAME',FB&&FB.email||'Ургийн бичиг');
+  for(const p of Object.values(P).sort((a,b)=>GEN[a.id]-GEN[b.id]||byBirth(a,b))){
+    put(0,I[p.id]+' INDI');put(1,'NAME',(p.given||'')+' /'+(p.clan||'')+'/');put(2,'GIVN',p.given);if(p.clan)put(2,'SURN',p.clan);if(p.pat)put(2,'_PATR',p.pat);
+    for(const a of String(p.alt||'').split(',').map(x=>x.trim()).filter(Boolean)){put(1,'NAME',a+' /'+(p.clan||'')+'/');put(2,'TYPE','aka')}
+    put(1,'SEX',p.sex==='f'?'F':'M');
+    if(p.birth||p.place||p.oldPlace){put(1,'BIRT');if(gedDate(p.birth))put(2,'DATE',gedDate(p.birth));if(p.place)put(2,'PLAC',p.place);if(p.oldPlace)put(2,'NOTE','Тухайн үеийн нутаг: '+p.oldPlace)}
+    if(p.death){put(1,'DEAT',gedDate(p.death)?'':'Y');if(gedDate(p.death))put(2,'DATE',gedDate(p.death))}
+    if(p.job)put(1,'OCCU',p.job);
+    const nat=[p.natA,p.natS,p.natB];if(nat.some(Boolean)){put(1,'EVEN');put(2,'TYPE','Уугуул нутаг');put(2,'PLAC',nat.join(', '))}
+    for(const e of p.ev||[]){put(1,'EVEN',e.t||'');put(2,'TYPE',e.k||'Бусад');if(gedDate(e.y))put(2,'DATE',gedDate(e.y))}
+    if(p.note)put(1,'NOTE',p.note);if(p.motto)put(1,'NOTE','Захиас: '+p.motto);if(p.mong)put(1,'_MONG',p.mong);if(p.cert)put(1,'_CERT',p.cert);
+    for(const s of p.src||[]){put(1,'SOUR',s.k+(s.t?' — '+s.t:''));if(p.cert in q)put(2,'QUAY',q[p.cert])}
+    const fc=F[(P[p.father]?p.father:'')+'|'+(P[p.mother]?p.mother:'')];
+    if(fc&&fc.c.includes(p.id)){put(1,'FAMC',fc.id);if(p.rel==='adopt')put(2,'PEDI','adopted');else if(p.rel==='step')put(2,'PEDI','foster')}
+    for(const f of fams)if(f.h===p.id||f.w===p.id)put(1,'FAMS',f.id);
+  }
+  for(const f of fams){put(0,f.id+' FAM');if(f.h)put(1,'HUSB',I[f.h]);if(f.w)put(1,'WIFE',I[f.w]);f.c.forEach(c=>put(1,'CHIL',I[c]))}
+  put(0,'TRLR');return '\ufeff'+L.join('\r\n')+'\r\n';
+}
+function parseGedcom(text){
+  const recs=[],stack=[];
+  for(const raw of text.replace(/^\ufeff/,'').split(/\r\n|\r|\n/)){const m=raw.match(/^\s*(\d+)\s+(@[^@]+@\s+)?(\S+)(?: (.*))?$/);if(!m)continue;
+    const lv=+m[1],node={tag:m[3].toUpperCase(),xref:(m[2]||'').trim(),val:m[4]||'',ch:[]};
+    if(node.tag==='CONC'||node.tag==='CONT'){const par=stack[lv-1];if(par)par.val+=(node.tag==='CONT'?'\n':'')+node.val;continue}
+    if(lv===0){recs.push(node);stack.length=0;stack[0]=node}else{const par=stack[lv-1];if(!par)continue;par.ch.push(node);stack[lv]=node;stack.length=lv+1}}
+  const one=(n,t)=>n.ch.find(c=>c.tag===t),all=(n,t)=>n.ch.filter(c=>c.tag===t),idx={};
+  recs.forEach(r=>{if(r.xref)idx[r.xref]=r});
+  const txt=v=>{v=v||'';return /^@[^@]+@$/.test(v)&&idx[v]?(idx[v].val||(one(idx[v],'TITL')||{}).val||''):v};
+  const ids={},people=[],byX={};let clan='';
+  const head=recs.find(r=>r.tag==='HEAD');if(head){const n=one(head,'NOTE');if(n){const m=n.val.match(/^(.+?) овгийн/);if(m)clan=m[1]}}
+  for(const r of recs.filter(r=>r.tag==='INDI')){const id=uid();ids[r.xref]=id;
+    const names=all(r,'NAME'),n0=names[0]||{val:'',ch:[]};
+    const p={id,given:((one(n0,'GIVN')||{}).val||n0.val.replace(/\/[^/]*\//,'')).trim().slice(0,60),clan:((one(n0,'SURN')||{}).val||(n0.val.match(/\/([^/]*)\//)||[])[1]||'').trim().slice(0,60),
+      pat:((one(n0,'_PATR')||{}).val||'').slice(0,60),alt:names.slice(1).map(n=>n.val.replace(/\/[^/]*\//,'').trim()).filter(Boolean).join(', ').slice(0,120),
+      sex:(one(r,'SEX')||{}).val==='F'?'f':'m',birth:'',death:'',place:'',oldPlace:'',job:'',note:'',motto:'',mong:'',cert:'',natA:'',natS:'',natB:'',father:'',mother:'',rel:'',spouses:[],src:[],ev:[],photos:[],photo:'',ts:Date.now()+people.length};
+    const b=one(r,'BIRT');if(b){p.birth=fromGedDate((one(b,'DATE')||{}).val);p.place=((one(b,'PLAC')||{}).val||'').slice(0,80);const bn=one(b,'NOTE');if(bn)p.oldPlace=txt(bn.val).replace(/^Тухайн үеийн нутаг:\s*/,'').slice(0,100)}
+    const dd=one(r,'DEAT');if(dd)p.death=fromGedDate((one(dd,'DATE')||{}).val)||'?';
+    p.job=all(r,'OCCU').map(o=>o.val).join(', ').slice(0,80);
+    for(const n of all(r,'NOTE')){const t=txt(n.val);if(/^Захиас:/.test(t))p.motto=t.replace(/^Захиас:\s*/,'').slice(0,1500);else p.note=(p.note?p.note+'\n':'')+t}
+    p.note=p.note.slice(0,3000);
+    const mg=one(r,'_MONG');if(mg)p.mong=mg.val.slice(0,60);const ce=one(r,'_CERT');if(ce&&CERT[ce.val])p.cert=ce.val;
+    let qmax=-1;for(const s of all(r,'SOUR')){const t=txt(s.val),i=t.indexOf(' — ');p.src.push(i>0?{k:t.slice(0,i).slice(0,40),t:t.slice(i+3).slice(0,200)}:{k:'Бусад',t:t.slice(0,200)});const qq=one(s,'QUAY');if(qq)qmax=Math.max(qmax,+qq.val)}
+    if(!p.cert&&qmax>=0)p.cert=qmax>=3?'doc':qmax>=1?'oral':'guess';
+    const EVT={EDUC:'Боловсрол',RESI:'Нүүж суурьшсан',MARR:'Гэрлэсэн',_MILT:'Цэргийн алба',MILI:'Цэргийн алба',NATU:'Бусад',EMIG:'Нүүж суурьшсан',IMMI:'Нүүж суурьшсан',GRAD:'Боловсрол',RETI:'Ажил, алба'};
+    for(const e of r.ch.filter(c=>c.tag==='EVEN'||EVT[c.tag])){const ty=(one(e,'TYPE')||{}).val||EVT[e.tag]||'Бусад',pl=(one(e,'PLAC')||{}).val||'';
+      if(ty==='Уугуул нутаг'){const [a,s2,b2]=pl.split(',').map(x=>x.trim());p.natA=a||'';p.natS=s2||'';p.natB=b2||'';continue}
+      p.ev.push({y:fromGedDate((one(e,'DATE')||{}).val),k:ty.slice(0,40),t:[e.val,pl].filter(Boolean).join(', ').slice(0,200)})}
+    const fc=one(r,'FAMC');if(fc){const pe=(one(fc,'PEDI')||{}).val||'';p.rel=/adopt/i.test(pe)?'adopt':/foster|step/i.test(pe)?'step':''}
+    people.push(p);byX[r.xref]=p}
+  for(const f of recs.filter(r=>r.tag==='FAM')){const h=byX[(one(f,'HUSB')||{}).val],w=byX[(one(f,'WIFE')||{}).val];
+    if(h&&w){h.spouses.push(w.id);w.spouses.push(h.id);const md=one(f,'MARR');if(md){const y=fromGedDate((one(md,'DATE')||{}).val);[h,w].forEach(x=>{if(!x.ev.some(e=>e.k==='Гэрлэсэн'&&e.y===y))x.ev.push({y,k:'Гэрлэсэн',t:''})})}}
+    for(const c of all(f,'CHIL')){const k=byX[c.val];if(!k)continue;if(h)k.father=h.id;if(w)k.mother=w.id}}
+  return{people:people.filter(p=>p.given),clan};
+}
+$('#expGed').onclick=async()=>{if(!Object.keys(P).length)return toast('Бүртгэл хоосон байна');const g=gedcom(),nm=fname('ged','gedcom');
+  if(!inClaude)return saveFile(nm,new Blob([g],{type:'text/plain;charset=utf-8'}));
+  try{await load('https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js');const z=new JSZip();z.file(nm,g);z.file('README.txt','\ufeffЭнэ архивт GEDCOM 5.5.1 (UTF-8) форматтай ургийн бичиг байна.\r\nZIP-ийг задлаад '+nm+' файлыг ургийн бичгийн программд (Gramps, MyHeritage, FamilySearch, Ancestry г.м.) ачаална.\r\nЗураг GEDCOM-д ордоггүй тул бүрэн нөөцөд .json файлыг хадгална уу.\r\n');
+    await saveFile(nm.replace(/\.ged$/,'.zip'),await z.generateAsync({type:'blob'}))}
+  catch(e){toast('GEDCOM файл үүсгэж чадсангүй')}};
+
+/* ---------- PDF ---------- */
+const libs={};
+function load(src){return libs[src]||(libs[src]=new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>{delete libs[src];no()};document.head.append(s)}))}
+async function needPdf(){await Promise.all([load('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js'),load('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js')]);
+  try{await document.fonts.load('16px "Noto Sans Mongolian"','ᠤ');await document.fonts.ready}catch(e){}}
+function busy(on,t){$('#busy').classList.toggle('on',on);if(t)$('#busyT').textContent=t}
+let PV=null;
+function showPv(o){PV=o;$('#pvT').textContent=o.title;$('#pvInfo').textContent=o.pages.length>1?o.pages.length+' хуудас':'';
+  $('#pvBody').innerHTML=o.pages.map((p,i)=>`<figure><img alt="${i+1}-р хуудас" src="${p.src}">${p.label?`<figcaption>${esc(p.label)}</figcaption>`:''}</figure>`).join('');
+  $('#pvDl').textContent='⬇ Татах ('+o.name.split('.').pop().toUpperCase()+')';
+  $('#pvPrintBtn').hidden=inClaude;
+  $('#pvNote').textContent=inClaude?'Хэвлэхдээ файлаа татаж аваад нээж хэвлэнэ үү.':'Хуудас бүрийг шалгаад татах эсвэл шууд хэвлэнэ үү.';
+  const d=$('#pv');if(!d.open)d.showModal();$('#pvBody').scrollTop=0}
+$('#pvClose').onclick=()=>$('#pv').close();
+$('#pvDl').onclick=()=>{if(PV)saveFile(PV.name,PV.blob)};
+$('#pvPrintBtn').onclick=()=>{if(!PV)return;const box=$('#pvPrint');box.innerHTML=PV.pages.map(p=>`<img alt="" src="${p.src}">`).join('');
+  let st=$('#pvPage');if(!st){st=document.createElement('style');st.id='pvPage';document.head.append(st)}st.textContent='@media print{@page{size:'+(PV.page||'auto')+';margin:'+(PV.margin||'0')+'}}';
+  document.body.classList.add('pvp');const done=()=>{document.body.classList.remove('pvp');box.innerHTML='';st.textContent=''};
+  addEventListener('afterprint',done,{once:true});
+  setTimeout(()=>{try{window.print()}catch(e){done();toast('Хэвлэж чадсангүй — файлаа татаад хэвлэнэ үү')}},150)};
+async function pdfBook(){
+  if(!Object.keys(P).length){toast('Бүртгэл хоосон байна');return}
+  busy(true,'Ургийн бичгийг хуудаслаж байна…');
+  try{await needPdf();
+    const B=bookBlocks(),st=$('#stage');st.innerHTML='';
+    const ms=document.createElement('div');ms.className='paper pgc';ms.innerHTML=B.map(b=>`<div class="blk">${b.h}</div>`).join('');st.append(ms);fixMg(ms);
+    const hs=[...ms.children].map(x=>x.getBoundingClientRect().height),CH=960,pages=[[]];let used=0;
+    B.forEach((b,i)=>{const h=hs[i];if(used+h>CH&&pages.at(-1).length){const pg=pages.at(-1),carry=[];if(B[pg.at(-1)].k==='h2')carry.push(pg.pop());pages.push(carry);used=carry.reduce((s,j)=>s+hs[j],0)}pages.at(-1).push(i);used+=h});
+    st.innerHTML='';
+    const {jsPDF}=window.jspdf,pdf=new jsPDF({unit:'mm',format:'a4'}),N=pages.length,clan=meta.clan||(sample?'Шарнууд':''),prev=[];
+    for(let n=0;n<N;n++){busyT.textContent=`PDF: ${n+1} / ${N} хуудас…`;
+      const pg=document.createElement('div');pg.className='paper framed pg';
+      pg.innerHTML=(n?`<div class="run">${esc(clan?clan+' овгийн ургийн бичиг':'Ургийн бичиг')}</div>`:'')+`<div class="pgc">${pages[n].map(i=>`<div class="blk">${B[i].h}</div>`).join('')}</div><div class="pno">— ${n+1} / ${N} —</div>`;
+      st.append(pg);fixMg(pg);
+      const c=await html2canvas(pg,{scale:2,backgroundColor:'#fffdfa',logging:false});
+      const u=c.toDataURL('image/jpeg',.9);prev.push({src:u,label:(n+1)+' / '+N});
+      if(n)pdf.addPage();pdf.addImage(u,'JPEG',0,0,210,297);st.innerHTML='';
+    }
+    busy(false);showPv({title:'Ургийн бичиг · A4',name:fname('pdf'),blob:pdf.output('blob'),pages:prev,page:'A4 portrait'});
+  }catch(e){busy(false);$('#stage').innerHTML='';toast('PDF үүсгэж чадсангүй. Интернэт холболтоо шалгаад дахин оролдоно уу.')}
+}
+const busyT=$('#busyT');
+async function treeCanvas(){
+  location.hash='tree';await new Promise(r=>setTimeout(r,120));await needPdf();
+  const i=$('#treeInner'),z=zoom;i.style.zoom=1;zoom=1;
+  const w=i.scrollWidth,h=i.scrollHeight,s=Math.min(2,14000/Math.max(w,h),Math.sqrt(1.2e8/(w*h)));
+  const cs=getComputedStyle($('#canvas'));
+  const c=await html2canvas(i,{scale:s,backgroundColor:cs.backgroundColor,width:w,height:h,windowWidth:Math.max(innerWidth,w+80),logging:false});
+  zoom=z;i.style.zoom=z;return{c,w,h,s};
+}
+const head=(pdf,W,t)=>{pdf.setDrawColor(181,32,43);pdf.setLineWidth(.8);pdf.rect(6,6,W-12,pdf.internal.pageSize.getHeight()-12);if(t){pdf.setFontSize(9);pdf.setTextColor(120,100,95);pdf.text(t,W/2,pdf.internal.pageSize.getHeight()-8,{align:'center'})}};
+$('#pdfBook').onclick=$('#pdfBook2').onclick=pdfBook;
+if(!inClaude){$('#printBtn').hidden=false;$('#printBtn').onclick=()=>{try{window.print()}catch(e){toast('Хэвлэж чадсангүй — PDF татаад хэвлэнэ үү')}}}
+const PAPER={A4:[297,210],A3:[420,297],A2:[594,420],A1:[841,594]},PSC={A4:1.9,A3:2.5,A2:3.1,A1:3.5};
+const CORNER=`<svg viewBox="0 0 46 46" width="46" height="46" aria-hidden="true"><path d="M4 4h38v38H4z" fill="none" stroke="#b8892d" stroke-width="1.5"/><path d="M12 12h22v22H12zM18 18h10v10H18zM4 23h8M34 23h8M23 4v8M23 34v8" fill="none" stroke="#8f1720" stroke-width="2"/></svg>`;
+function posterSub(style,f){const p=P[f];if(!p)return'';const n=full(p);
+  return style==='down'||style==='horiz'?'Эх өвөг '+n+'-ээс уламжлах үр удам':style==='list'?n+'-ээс уламжлах үр удмын жагсаалт':style==='hour'?n+' — өвөг дээдэс ба үр хойчис':n+'-ийн өвөг дээдэс'}
+async function makePoster(style,paper){
+  if(!Object.keys(P).length)return toast('Бүртгэл хоосон байна');
+  busy(true,'Хананд өлгөх хэвлэл бэлдэж байна…');
+  try{await needPdf();const f=focusFor(style);
+    PRINT=true;let html;try{html=chartHTML(style,f)}finally{PRINT=false}
+    const st=$('#stage');st.innerHTML=`<div class="poster" style="width:auto;display:inline-block"><div id="pmeas" style="display:inline-block">${html}</div></div>`;
+    await new Promise(r=>setTimeout(r,30));
+    const m=$('#pmeas'),w=Math.max(m.scrollWidth,m.offsetWidth),h=Math.max(m.scrollHeight,m.offsetHeight);
+    const land=w/h>=1,PW=land?1684:1191,PH=land?1191:1684,HT=land?250:280,FT=140,aw=PW-132,ah=PH-HT-FT,s=Math.min(1.8,aw/w,ah/h);
+    const clan=meta.clan||(sample?'Шарнууд':''),all=Object.values(P);
+    const mp=[f,...all.filter(p=>p.motto).sort(byBirth).map(p=>p.id)].map(id=>P[id]).find(p=>p&&p.motto);
+    st.innerHTML=`<div class="poster" id="pst" style="width:${PW}px;height:${PH}px">
+      <div class="fr1"></div><div class="fr2"></div><div class="band t"></div><div class="band b"></div>
+      <div class="cor" style="left:12px;top:12px">${CORNER}</div><div class="cor" style="right:12px;top:12px">${CORNER}</div><div class="cor" style="left:12px;bottom:12px">${CORNER}</div><div class="cor" style="right:12px;bottom:12px">${CORNER}</div>
+      ${mgv(MTITLE,'pside')}${meta.clanMong?mgv(meta.clanMong,'pside pr'):''}
+      <div class="phead"><small>МОНГОЛ УГИЙН БИЧИГ</small><h1>${clan?esc(clan)+' овгийн ургийн бичиг':'Манай ургийн бичиг'}</h1><div class="sub">${esc(posterSub(style,f))}</div><div class="orn2"></div></div>
+      <div class="pbody" style="top:${HT}px;bottom:${FT}px"><div style="width:${w*s}px;height:${h*s}px;position:relative"><div style="position:absolute;left:0;top:0;width:${w}px;height:${h}px;transform:scale(${s});transform-origin:0 0">${html}</div></div></div>
+      <div class="pfoot"><div class="lg"><span><i style="background:#0f5b67"></i>Эрэгтэй</span><span><i style="background:#b5202b"></i>Эмэгтэй</span><span>✝ Нас барсан</span></div>
+        <div class="mot2">${mp?`«${esc(mp.motto)}»<b>— ${esc(full(mp))}</b>`:''}</div>
+        <div style="text-align:right;white-space:nowrap">${all.length} хүн · ${new Set(all.map(p=>GEN[p.id])).size} үе<br>Хөтөлсөн: ${esc(dateStr())}</div></div></div>`;
+    const pst=$('#pst');pst.querySelectorAll('.pside').forEach(x=>{x.style.top='82px';if(x.classList.contains('pr'))x.style.right='74px';else x.style.left='74px'});fixMg(pst);
+    try{await document.fonts.ready}catch(e){}
+    busyT.textContent='Өндөр нягтралтай зураг үүсгэж байна…';
+    const cv=await html2canvas(pst,{scale:PSC[paper],backgroundColor:'#fbf7ef',logging:false});st.innerHTML='';
+    const [a,b]=PAPER[paper],pw=land?a:b,ph=land?b:a,{jsPDF}=window.jspdf,pdf=new jsPDF({unit:'mm',format:paper.toLowerCase(),orientation:land?'landscape':'portrait'});
+    const u=cv.toDataURL('image/jpeg',.93);pdf.addImage(u,'JPEG',0,0,pw,ph);
+    busy(false);
+    showPv({title:'Хананд өлгөх хэвлэл · '+STYLES[style]+' · '+paper,name:fname('pdf','hana_'+style+'_'+paper),blob:pdf.output('blob'),
+      pages:[{src:u,label:paper+' '+(land?'хэвтээ':'босоо')+' · '+Math.round(cv.width/(pw/25.4))+' dpi'+(s<.42?' · Нэрс жижиг гарч магадгүй: илүү том цаас эсвэл «Том модыг хуваан хэвлэх»-ийг сонгоно уу':'')}],page:paper+' '+(land?'landscape':'portrait'),margin:'0'});
+  }catch(e){busy(false);$('#stage').innerHTML='';toast('Хэвлэл бэлдэж чадсангүй. Интернэт холболтоо шалгаад дахин оролдоно уу.')}
+}
+$('#pdfTree').onclick=()=>makePoster($('#wallSty').value,$('#wallPaper').value);
+$('#pdfTreeOld').onclick=async()=>{if(!Object.keys(P).length)return toast('Бүртгэл хоосон байна');busy(true,'Удмын модыг PDF болгож байна…');
+  try{const {c,w,h}=await treeCanvas(),{jsPDF}=window.jspdf,land=w>=h,pdf=new jsPDF({unit:'mm',format:'a3',orientation:land?'landscape':'portrait'});
+    const W=land?420:297,H=land?297:420,m=14,r=Math.min((W-2*m)/w,(H-2*m)/h,.3),iw=w*r,ih=h*r;
+    const u=c.toDataURL('image/jpeg',.92);head(pdf,W);pdf.addImage(u,'JPEG',(W-iw)/2,(H-ih)/2,iw,ih);
+    busy(false);showPv({title:'Удмын мод · A3 нэг хуудас',name:fname('pdf','mod'),blob:pdf.output('blob'),pages:[{src:u,label:'A3 '+(land?'хэвтээ':'босоо')}],page:'A3 '+(land?'landscape':'portrait'),margin:'14mm'})}
+  catch(e){busy(false);toast('PDF үүсгэж чадсангүй')}};
+$('#pdfPoster').onclick=async()=>{if(!Object.keys(P).length)return toast('Бүртгэл хоосон байна');busy(true,'Том хэвлэл бэлдэж байна…');
+  try{const {c,w,h,s}=await treeCanvas(),{jsPDF}=window.jspdf,pdf=new jsPDF({unit:'mm',format:'a3',orientation:'landscape'});
+    const W=420,H=297,m=12,mm=.2,tw=(W-2*m)/mm,th=(H-2*m-6)/mm,cols=Math.ceil(w/tw),rows=Math.ceil(h/th);
+    const r=Math.min((W-2*m)/w,(H-2*m-6)/h);head(pdf,W,`Тойм · дараагийн ${rows*cols} хуудсыг мөр, баганаар нь нийлүүлж наана`);
+    const ov=c.toDataURL('image/jpeg',.85),prev=[{src:ov,label:'Тойм'}];pdf.addImage(ov,'JPEG',(W-w*r)/2,m,w*r,h*r);
+    for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){
+      const sx=x*tw*s,sy=y*th*s,sw=Math.min(tw*s,c.width-sx),sh=Math.min(th*s,c.height-sy);
+      const pc=document.createElement('canvas');pc.width=Math.ceil(sw);pc.height=Math.ceil(sh);pc.getContext('2d').drawImage(c,sx,sy,sw,sh,0,0,sw,sh);
+      pdf.addPage();head(pdf,W,`Мөр ${y+1} · багана ${x+1}  (нийт ${rows} × ${cols})`);
+      const u=pc.toDataURL('image/jpeg',.9);prev.push({src:u,label:`Мөр ${y+1} · багана ${x+1}`});pdf.addImage(u,'JPEG',m,m,sw/s*mm,sh/s*mm)}
+    busy(false);showPv({title:'Удмын мод · том хэвлэл (A3)',name:fname('pdf','mod_tom'),blob:pdf.output('blob'),pages:prev,page:'A3 landscape',margin:'12mm'})}
+  catch(e){busy(false);toast('PDF үүсгэж чадсангүй')}};
+$('#pngTree').onclick=async()=>{if(!Object.keys(P).length)return toast('Бүртгэл хоосон байна');busy(true,'Зураг бэлдэж байна…');
+  try{const {c}=await treeCanvas(),b=await new Promise(r=>c.toBlob(r,'image/png'));busy(false);showPv({title:'Удмын модны зураг (PNG)',name:fname('png','mod'),blob:b,pages:[{src:URL.createObjectURL(b),label:c.width+' × '+c.height+' пиксел'}],page:'A4 landscape',margin:'10mm'})}
+  catch(e){busy(false);toast('Зураг үүсгэж чадсангүй')}};
+
+route();render();boot();
+}
+</script>
+</body>
+</html>
