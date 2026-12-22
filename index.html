@@ -1007,7 +1007,9 @@ let tt;function toast(t,act){const el=$('#toast');$('#toastT').textContent=t;el.
   el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),act?6500:3400)}
 
 /* ---------- render ---------- */
-function render(){index();renderStats();renderPick();renderTree();renderList();renderBook();renderTools();$('#undoBtn').disabled=!undo.length}
+let firstFit=true;
+function render(){index();renderStats();renderPick();renderTree();renderList();renderBook();renderTools();$('#undoBtn').disabled=!undo.length;
+  if(firstFit&&Object.keys(P).length&&$('#v-tree').classList.contains('on')){firstFit=false;setTimeout(fit,40)}}
 function renderStats(){
   const a=Object.values(P),m=a.filter(p=>p.sex==='m').length,old=a.slice().sort(byBirth)[0];
   const warn=coupleChecks().reduce((n,c)=>n+c.it.filter(x=>x.lvl!=='info').length,0)+dupPairs().length+checkLogic().filter(x=>x.lvl!=='info').length;
@@ -1288,7 +1290,7 @@ function openEdit(id,preset={}){
   $('#dUpd').textContent=p.upd?'Сүүлд засварласан: '+new Date(p.upd).toLocaleString('mn-MN')+(p.updBy?' · '+p.updBy:''):'';
   $('#quick').innerHTML=editing?`<button type="button" class="btn sm tl" data-q="child">+ Хүүхэд</button><button type="button" class="btn sm tl" data-q="spouse">+ ${p.sex==='f'?'Нөхөр':'Эхнэр'}</button>${!P[p.father]?'<button type="button" class="btn sm" data-q="father">+ Эцэг</button>':''}${!P[p.mother]?'<button type="button" class="btn sm" data-q="mother">+ Эх</button>':''}<button type="button" class="btn sm" data-q="tree">Модонд харах</button>`:'';
   $('#dSave').disabled=sample||readOnly;$('#dSave').textContent=sample?'Жишээ — засах боломжгүй':readOnly?'Зөвхөн үзэх эрхтэй':'Хадгалах';$('#dDel').hidden=$('#dDel').hidden||readOnly;
-  const d=$('#dlg');if(!d.open)d.showModal();if(!editing)setTimeout(()=>$('#fGiven').focus(),30);
+  const d=$('#dlg');if(!d.open)d.showModal();if(!editing)$('#fGiven').focus();
 }
 function readForm(){Object.assign(draft,{oldPlace:$('#fOld').value.trim(),natA:$('#fNatA').value.trim(),natS:$('#fNatS').value.trim(),natB:$('#fNatB').value.trim(),cert:$('#fCert').value,alt:$('#fAlt').value.trim(),motto:$('#fMotto').value.trim(),given:$('#fGiven').value.trim(),pat:$('#fPat').value.trim(),clan:$('#fClan').value.trim(),mong:$('#fMong').value.trim(),sex:$('#fSex').value,birth:$('#fBirth').value.trim(),death:$('#fDeath').value.trim(),place:$('#fPlace').value.trim(),job:$('#fJob').value.trim(),father:$('#fFather').value,mother:$('#fMother').value,rel:$('#fRel').value,note:$('#fNote').value.trim()});return draft}
 function drawSpouses(){
