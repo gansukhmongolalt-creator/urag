@@ -609,6 +609,9 @@ details.more .in{display:grid;gap:12px}
 #gate .gc{background:var(--panel);color:var(--ink);border-radius:20px;padding:32px 28px;max-width:440px;width:100%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.3)}
 #gate h2{font-size:32px;margin:8px 0}
 #gate p{color:var(--mute);margin:8px 0 18px}
+#gate .gerr{text-align:left;background:var(--warn);border:1px solid #e3a13a;border-radius:12px;padding:12px 14px;margin:0 0 14px;font-size:14.5px;line-height:1.5}
+#gate .gerr .gt{display:block;color:#a3620a;margin-bottom:4px}
+#gate .gerr code{background:rgba(0,0,0,.06);padding:1px 5px;border-radius:4px;word-break:break-all}
 #gate .em{display:block;font-weight:700;color:var(--ink);word-break:break-all}
 body.ro .needw{display:none!important}
 </style>
@@ -616,7 +619,9 @@ body.ro .needw{display:none!important}
   <div class="hee" style="border-radius:6px"></div>
   <h2>Ургийн бичиг</h2>
   <p id="gateT">Ургийн бичгээ үзэх, засахын тулд Google бүртгэлээрээ нэвтэрнэ үү.</p>
+  <div id="gateErr" class="gerr" role="alert" hidden></div>
   <button class="btn pri" id="gateBtn" style="width:100%">Google-ээр нэвтрэх</button>
+  <div id="gateAlt" style="display:flex;gap:8px;margin-top:8px" hidden><a class="btn" id="gateOpen" href="#" target="_blank" rel="noopener" style="flex:1">Шинэ цонхонд нээх</a><button class="btn" id="gateCopy" style="flex:1">Хаягийг хуулах</button></div>
 </div></div>
 <div id="toast" role="status" aria-live="polite"><span id="toastT"></span></div>
 <div id="busy"><span id="busyT">PDF бэлдэж байна…</span></div>
@@ -909,15 +914,40 @@ async function bootFirebase(cfg){
   status('Холбогдож байна…');
   const base='https://www.gstatic.com/firebasejs/10.12.2/';
   try{await load(base+'firebase-app-compat.js');await Promise.all([load(base+'firebase-auth-compat.js'),load(base+'firebase-firestore-compat.js')])}
-  catch(e){goLocal('(Firebase-д холбогдож чадсангүй — интернэтээ шалгана уу.)');return}
+  catch(e){goLocal('(Firebase-д холбогдож чадсангүй — интернэтээ шалгана уу.)');showBanner('Firebase-д холбогдож чадсангүй тул мэдээлэл зөвхөн энэ хөтөчид хадгалагдана. Интернэтээ шалгаад хуудсыг дахин ачаална уу.',[['Дахин ачаалах','pri',()=>location.reload()]]);return}
   let auth,fs;
   try{firebase.initializeApp(cfg);auth=firebase.auth();fs=firebase.firestore()}catch(e){goLocal('(Firebase тохиргоо буруу байна.)');return}
-  const signIn=async()=>{const pr=new firebase.auth.GoogleAuthProvider();pr.setCustomParameters({prompt:'select_account'});
-    try{await auth.signInWithPopup(pr)}catch(e){if(e&&/popup/.test(e.code||''))await auth.signInWithRedirect(pr).catch(()=>{});else if(e&&e.code==='auth/unauthorized-domain')toast('Энэ хаяг Firebase-ийн Authorized domains-д нэмэгдээгүй байна');else if(e&&e.code!=='auth/popup-closed-by-user')toast('Нэвтэрч чадсангүй: '+(e.code||''))}};
-  $('#gateBtn').onclick=async()=>{if(auth.currentUser)await auth.signOut();signIn()};
+  const env=(()=>{if(location.protocol==='file:')return'file';try{if(window.top!==window.self)return'frame'}catch(e){return'frame'}
+    if(/FBAN|FBAV|FB_IAB|FBIOS|Instagram|Line\/|Viber|KAKAOTALK|MicroMessenger|Messenger|Zalo|Snapchat|TikTok|musical_ly|; wv\)/i.test(navigator.userAgent))return'inapp';return''})();
+  const gErr=(title,html,alt)=>{const g=$('#gateErr');g.hidden=!title;g.innerHTML=title?'<strong class="gt">'+esc(title)+'</strong>'+html:'';$('#gateAlt').hidden=!alt;$('#gateOpen').href=location.href};
+  const ENVMSG={file:['Файлыг компьютерээс шууд нээсэн байна','Google нэвтрэлт зөвхөн интернэт хаягаар ажиллана. Сайтаа GitHub-ийн хаягаар нь, жишээ нь <code>https://ТАНЫ-НЭР.github.io/urag/</code>, хөтчөөр нээнэ үү.',0],
+    frame:['Энэ нь урьдчилан харах цонх байна','Урьдчилан харах цонхонд Google нэвтрэх цонх нээгдэхгүй. Доорх «Шинэ цонхонд нээх» товчийг дарж, эсвэл сайтынхаа хаягийг Chrome, Safari зэрэг хөтчид шууд нээнэ үү.',1],
+    inapp:['Messenger / Facebook доторх хөтөч','Google нь апп доторх хөтчөөр нэвтрэхийг хориглодог. Баруун дээд булангийн <b>⋯</b> цэснээс <b>«Хөтчөөр нээх» (Open in browser)</b>-ийг сонгох, эсвэл хаягийг хуулаад Chrome, Safari-д нээнэ үү.',1]};
+  if(env)gErr(...ENVMSG[env]);
+  const AUTHMSG=c=>({'auth/popup-blocked':['Хөтөч нэвтрэх цонхыг хаасан байна','Хаягийн мөрийн баруун талд гарсан <b>«цонх хориглосон»</b> тэмдгийг дарж, энэ сайтад цонх нээхийг <b>зөвшөөрөөд</b> «Google-ээр нэвтрэх»-ийг дахин дарна уу.',0],
+    'auth/popup-closed-by-user':['Нэвтрэх цонх хаагдсан','Цонх нээгдээд хаагдсан байна. Дахин дарж Google бүртгэлээ сонгоно уу. Цонх шууд хаагдаж байвал хөтчийн <b>cookie</b> хориглох тохиргоо эсвэл <b>нууц (Incognito)</b> цонх шалтгаан байж болно.',0],
+    'auth/cancelled-popup-request':['Нэвтрэх цонх давхар нээгдсэн','Нэг удаа дараад хүлээнэ үү.',0],
+    'auth/unauthorized-domain':['Энэ хаяг Firebase-д бүртгэгдээгүй','Firebase → <b>Authentication → Settings → Authorized domains</b> хэсэгт <code>'+esc(location.hostname)+'</code> хаягийг нэмнэ үү.',0],
+    'auth/operation-not-allowed':['Firebase-д Google нэвтрэлт асаагүй','Firebase → <b>Authentication → Sign-in method → Google</b>-ийг <b>Enable</b> болгож хадгална уу.',0],
+    'auth/invalid-api-key':['Firebase тохиргоо буруу','index.html доторх <b>apiKey</b> утгыг Firebase-ийн Project settings-ээс дахин хуулж шалгана уу.',0],
+    'auth/api-key-not-valid.-please-pass-a-valid-api-key.':['Firebase тохиргоо буруу','index.html доторх <b>apiKey</b> утгыг Firebase-ийн Project settings-ээс дахин хуулж шалгана уу.',0],
+    'auth/network-request-failed':['Интернэт холболт тасарсан','Интернэтээ шалгаад дахин оролдоно уу.',0],
+    'auth/web-storage-unsupported':['Хөтчийн cookie хориглогдсон','Хөтчийн тохиргоонд энэ сайтын cookie-г зөвшөөрөх, эсвэл энгийн (нууц биш) цонхоор нээнэ үү.',0],
+    'auth/internal-error':['Хөтөч нэвтрэлтийг хаасан','Хөтчийн cookie, гуравдагч талын cookie хориглох тохиргоо, эсвэл зар хаагч (ad blocker) шалтгаан байж болно. Түр унтрааж, эсвэл өөр хөтчөөр оролдоно уу.',0]}[c]||['Нэвтэрч чадсангүй','Алдааны код: <code>'+esc(c||'тодорхойгүй')+'</code>. Энэ кодыг надад илгээвэл шалтгааныг хэлж өгье.',0]);
+  let waitT=null;
+  const signIn=()=>{if(env==='file'||env==='inapp'){gErr(...ENVMSG[env]);return}
+    const pr=new firebase.auth.GoogleAuthProvider();pr.setCustomParameters({prompt:'select_account'});
+    gErr('');$('#gateBtn').disabled=true;$('#gateBtn').textContent='Google цонх нээгдэж байна…';
+    clearTimeout(waitT);waitT=setTimeout(()=>{if(!auth.currentUser)gErr('Google цонх харагдахгүй байна уу?','Нэвтрэх цонх ард нь, эсвэл өөр цонхонд нээгдсэн байж магадгүй. Хаягийн мөрөнд <b>«цонх хориглосон»</b> тэмдэг гарсан бол дарж зөвшөөрнө үү.',env==='frame')},6000);
+    auth.signInWithPopup(pr).catch(e=>{clearTimeout(waitT);const c=e&&e.code||'';gErr(...(env==='frame'&&/popup|internal|storage/.test(c)?ENVMSG.frame:AUTHMSG(c)))})
+      .finally(()=>{$('#gateBtn').disabled=false;$('#gateBtn').textContent='Google-ээр нэвтрэх'})};
+  $('#gateBtn').onclick=signIn;
+  $('#gateCopy').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);toast('Хаяг хуулагдлаа — хөтчид буулгаж нээнэ үү')}catch(e){toast(location.href)}};
   $('#logout').onclick=async()=>{await auth.signOut();location.reload()};
   auth.onAuthStateChanged(async u=>{
+    clearTimeout(waitT);
     if(!u){gate(true,'Ургийн бичгээ үзэх, засахын тулд Google бүртгэлээрээ нэвтэрнэ үү.','Google-ээр нэвтрэх');status('Нэвтрээгүй');return}
+    gErr('');
     const email=(u.email||'').toLowerCase();let role='';
     try{await fs.collection('access').limit(1).get();role='owner'}catch(e){}
     if(!role){try{const s=await fs.doc('access/'+email).get();if(s.exists)role=(s.data()||{}).role||''}catch(e){}}
