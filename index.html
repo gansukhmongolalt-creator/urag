@@ -363,6 +363,11 @@ section.view{display:none}section.view.on{display:block}
       <p>Нөөц файлыг (.json) илгээвэл хамаатан тань «Файл ачаалах»-аар нээнэ. <b>GEDCOM</b> бол дэлхийн бүх ургийн бичгийн программ уншдаг стандарт формат: урт хугацааны архивт, бусад программ руу шилжүүлэхэд хэрэглэнэ. Давхардсан хүн автоматаар алгасагдана.</p>
       <div class="btns"><button class="btn tl" id="expJson">Нөөц файл татах</button><button class="btn tl" id="expGed">GEDCOM (.ged)</button><label class="btn"><input type="file" id="impFile" accept=".json,.ged,application/json" hidden>Файл ачаалах</label><button class="btn" id="expCsv">Excel (CSV)</button><button class="btn" id="copyTxt2">Текст хуулах</button></div>
     </div>
+    <div class="box">
+      <h3>Сайтаа бүтнээр нь татах</h3>
+      <p>Сайтыг ганц <b>.html</b> файл болгож татна. Файлаа давхар дарахад хөтөчид нээгдэж, <b>интернэт, үүлэн сангүйгээр</b> ажиллана. Мэдээлэл тухайн компьютерийн хөтөчид хадгалагдана.</p>
+      <div class="btns"><button class="btn tl" id="dlFull">Мэдээлэлтэй хувилбар</button><button class="btn" id="dlEmpty">Хоосон хувилбар</button></div>
+    </div>
   </div>
 
   <div class="tools2">
@@ -629,11 +634,12 @@ body.ro .needw{display:none!important}
 
 <script>
 {
+const SRC0='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-const LK='urag.v1',NOW=new Date().getFullYear(),inClaude=!!(window.claude&&window.claude.use);
+const LK=window.URAG_KEY||'urag.v1',NOW=new Date().getFullYear(),inClaude=!!(window.claude&&window.claude.use);
 const FIELDS=['id','given','pat','clan','mong','sex','birth','death','place','job','father','mother','rel','spouses','note','src','photo','photos','motto','alt','oldPlace','natA','natS','natB','cert','ev','ts','upd','updBy'];
 let P={},T={},meta={clan:'',root:'',clanMong:''},sample=false,db=null,mode='wait',undo=[],zoom=1,hadData=false;
 let me=ls.get('urag.me',''),collapsed=new Set(ls.get('urag.col',[])),ignored=new Set(ls.get('urag.ign',[]));
@@ -897,7 +903,11 @@ function endSample(){sample=false;P={};hideBanner();$('#clanIn').placeholder='у
 function loadLocalInto(){const l=readLocal();if(l&&Object.keys(l.P).length){P=l.P;T=l.T||{};meta={...meta,...l.meta};$('#clanIn').value=meta.clan||'';$('#clanMong').value=meta.clanMong||'';hadData=true;return true}return false}
 function goLocal(why){
   if(mode==='local'||mode==='cloud')return;mode='local';
-  if(!loadLocalInto()&&!Object.keys(P).length)startSample();else render();
+  if(!loadLocalInto()&&!Object.keys(P).length){
+    const E=window.URAG_EMBED;
+    if(E&&Array.isArray(E.people)&&E.people.length){P={};E.people.forEach(p=>{if(p&&p.id)P[p.id]=clean(p)});meta={...meta,...(E.meta||{})};$('#clanIn').value=meta.clan||'';$('#clanMong').value=meta.clanMong||'';hadData=true;saveLocal();render();
+      toast(Object.keys(P).length+' хүний мэдээлэл ачааллаа'+(E.at?' ('+new Date(E.at).toLocaleDateString('mn-MN')+'-ны хуулбар)':''))}
+    else startSample()}else render();
   status(inClaude?'💾 Энэ төхөөрөмжид':'💾 Энэ компьютерт');
   $('#saveInfo').textContent=(inClaude?'Мэдээлэл энэ хөтөч дээр хадгалагдаж байна.':'Мэдээлэл энэ компьютерийн хөтөчид автоматаар хадгалагдана. Файлаа үргэлж нэг газраас, нэг хөтчөөр нээгээрэй.')+' Алдахгүйн тулд «Нөөц файл татах»-аар тогтмол нөөцлөөрэй.'+(why?' '+why:'');
 }
@@ -1606,6 +1616,20 @@ function parseGedcom(text){
     for(const c of all(f,'CHIL')){const k=byX[c.val];if(!k)continue;if(h)k.father=h.id;if(w)k.mother=w.id}}
   return{people:people.filter(p=>p.given),clan};
 }
+async function siteSource(){try{const r=await fetch(location.href.split('#')[0],{cache:'no-store'});if(r.ok){const t=await r.text();if(/FIREBASE_CONFIG/.test(t)&&/function downloadSite/.test(t))return t}}catch(e){}
+  if(/FIREBASE_CONFIG/.test(SRC0))return SRC0;throw 0}
+async function downloadSite(full){
+  if(full&&!Object.keys(P).length)return toast('Бүртгэл хоосон байна');
+  let t;try{t=await siteSource()}catch(e){toast('Сайтын кодыг уншиж чадсангүй — интернэтээ шалгаад дахин оролдоно уу');return}
+  const key='urag.v1.'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+  t=t.replace(/^<script>window\.URAG_EMBED=.*;<\/script>\n/m,'');
+  t=t.replace(/window\.FIREBASE_CONFIG = \{[\s\S]*?\};(\nwindow\.URAG_KEY = "[^"]*";)?/,()=>'window.FIREBASE_CONFIG = {\n  apiKey: "",\n  authDomain: "",\n  projectId: "",\n  storageBucket: "",\n  messagingSenderId: "",\n  appId: ""\n};\nwindow.URAG_KEY = "'+key+'";');
+  if(full){const data={meta:{clan:meta.clan||'',clanMong:meta.clanMong||'',root:meta.root||''},people:Object.values(P).map(clean),at:Date.now()};
+    const js=JSON.stringify(data).replace(/</g,'\\u003c').replace(/\u2028/g,'\\u2028').replace(/\u2029/g,'\\u2029');
+    t=t.replace('<link rel="preconnect"',()=>'<script>window.URAG_EMBED='+js+';<\/script>\n<link rel="preconnect"')}
+  await saveFile(fname('html',full?'sait_medeeleltei':'sait_hooson'),new Blob([t],{type:'text/html;charset=utf-8'}));
+}
+$('#dlFull').onclick=()=>downloadSite(true);$('#dlEmpty').onclick=()=>downloadSite(false);
 $('#expGed').onclick=async()=>{if(!Object.keys(P).length)return toast('Бүртгэл хоосон байна');const g=gedcom(),nm=fname('ged','gedcom');
   if(!inClaude)return saveFile(nm,new Blob([g],{type:'text/plain;charset=utf-8'}));
   try{await load('https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js');const z=new JSZip();z.file(nm,g);z.file('README.txt','\ufeffЭнэ архивт GEDCOM 5.5.1 (UTF-8) форматтай ургийн бичиг байна.\r\nZIP-ийг задлаад '+nm+' файлыг ургийн бичгийн программд (Gramps, MyHeritage, FamilySearch, Ancestry г.м.) ачаална.\r\nЗураг GEDCOM-д ордоггүй тул бүрэн нөөцөд .json файлыг хадгална уу.\r\n');
