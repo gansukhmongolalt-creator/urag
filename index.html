@@ -945,7 +945,7 @@ function term(a,b,A){
     if(da===0)t=dd===1?(f?'Охин':'Хүү'):dd===2?((G(r.fb)?.sex==='f'?'Зээ ':'Ач ')+(f?'охин':'хүү')):dd===3?'Гуч':dd===4?'Жич':dd+'-р үеийн үр';
     else if(dd===0)t=ancWord(da,f);
     else if(dd===1&&da>=3){let X=null;for(const [k,v] of (A||anc(a)))if(v.d===da-1&&G(k)&&(G(k).father===r.c||G(k).mother===r.c)){X=G(k);break}
-      t=X?genitive(ancWord(da-1,X.sex==='f'))+' '+(older(Y,X)?(f?'эгч':'ах'):'дүү'):da+' үеийн төрөл'}
+      t=X?genitive(ancWord(da-1,X.sex==='f'))+' '+(yr(X.birth)===9999||yr(Y.birth)===9999?(f?'эгч дүү':'ах дүү'):older(Y,X)?(f?'эгч':'ах'):'дүү'):da+' үеийн төрөл'}
     else if(da===1&&dd===1)t=yr(X.birth)===9999||yr(Y.birth)===9999?(f?'Эгч дүү':'Ах дүү'):older(Y,X)?(f?'Эгч':'Ах'):(f?'Охин дүү':'Дүү');
     else if(da===2&&dd===1)t=(G(r.fa)?.sex==='f'?'Нагац':'Авга')+(f?' эгч':' ах');
     else if(da===1&&dd===2)t=(G(r.fb)?.sex==='f'?'Зээ ':'Ач ')+(f?'охин':'хүү');
@@ -1213,7 +1213,7 @@ function render(){index();renderStats();renderPick();renderTree();renderList();r
 function renderStats(){
   const a=Object.values(P),m=a.filter(p=>p.sex==='m').length,old=a.slice().sort(byBirth)[0];
   const warn=coupleChecks().reduce((n,c)=>n+c.it.filter(x=>x.lvl!=='info').length,0)+dupPairs().length+checkLogic().filter(x=>x.lvl!=='info').length;
-  const S=[[a.length,'хүн'],[new Set(a.map(p=>GEN[p.id])).size,'үе'],[m+' / '+(a.length-m),'эрэгтэй / эмэгтэй'],[a.filter(p=>!p.death).length,'амьд'],[old&&yr(old.birth)<9999?yr(old.birth):'—','хамгийн эртний он']];
+  const S=[[a.length,'хүн'],[new Set(a.map(p=>GEN[p.id])).size,'үе'],[m+' / '+(a.length-m),'эрэгтэй / эмэгтэй'],[a.filter(living).length,'амьд'],[old&&yr(old.birth)<9999?yr(old.birth):'—','хамгийн эртний он']];
   $('#stats').innerHTML=S.map(([b,s])=>`<div><b>${esc(b)}</b><span>${s}</span></div>`).join('')+(warn?`<div class="w"><b>${warn}</b><span><a href="#tools" style="color:inherit">анхааруулга шалгах →</a></span></div>`:'');
 }
 function opts(filter,val,blank){
@@ -1461,11 +1461,15 @@ async function mergeP(keepId,dropId){
   K.spouses=[...new Set([...(K.spouses||[]),...(D.spouses||[])])].filter(x=>x!==keepId&&x!==dropId);
   K.src=[...(K.src||[]),...(D.src||[]).filter(s=>!(K.src||[]).some(x=>x.k===s.k&&x.t===s.t))];
   if(D.note&&K.note&&!K.note.includes(D.note))K.note+='\n'+D.note;
+  K.photos=[...new Set([...(K.photos||[]),...(D.photos||[])])].filter(okImg).slice(0,MAXPH);if(!okImg(K.photo)&&okImg(D.photo))K.photo=D.photo;
+  K.ev=[...(K.ev||[]),...(D.ev||[]).filter(e=>!(K.ev||[]).some(x=>x.y===e.y&&x.k===e.k&&x.t===e.t))];
   const puts=[K];
   Object.values(P).forEach(o=>{if(o.id===keepId||o.id===dropId)return;let c=null;const g=()=>c=c||structuredClone(o);
     if(o.father===dropId)g().father=keepId;if(o.mother===dropId)g().mother=keepId;
     if((o.spouses||[]).includes(dropId)){g().spouses=[...new Set(o.spouses.map(x=>x===dropId?keepId:x))]}if(c)puts.push(c)});
   if(me===dropId){me=keepId;ls.set('urag.me',me)}
+  if(meta.root===dropId){meta.root=keepId;writeMeta()}
+  if(view.focus===dropId)view.focus=keepId;
   await commit({puts,dels:[dropId],tAdd:{[dropId]:{p:clean(D),links:[],at:Date.now(),merged:keepId}}});
   toast('Нэгтгэлээ: '+full(K),['Буцаах',doUndo]);
 }
@@ -1479,8 +1483,8 @@ function delPerson(id){
 }
 async function restore(id){
   const t=T[id];if(!t)return;const p=clean(t.p),puts=[p];
-  (t.links||[]).forEach(l=>{const o=P[l.id];if(!o)return;const c=puts.find(x=>x.id===l.id)||structuredClone(o);if(l.f==='sp')c.spouses=[...new Set([...(c.spouses||[]),id])];else c[l.f]=id;if(!puts.includes(c))puts.push(c)});
-  await commit({puts,tDel:[id]});toast('Сэргээлээ: '+full(p),['Модонд харах',()=>{location.hash='tree';setTimeout(()=>focusCard(id),120)}]);
+  let kept=0;(t.links||[]).forEach(l=>{const o=P[l.id];if(!o)return;if(l.f!=='sp'&&o[l.f]&&P[o[l.f]]&&o[l.f]!==id){kept++;return}const c=puts.find(x=>x.id===l.id)||structuredClone(o);if(l.f==='sp')c.spouses=[...new Set([...(c.spouses||[]),id])];else c[l.f]=id;if(!puts.includes(c))puts.push(c)});
+  await commit({puts,tDel:[id]});toast('Сэргээлээ: '+full(p)+(kept?' ('+kept+' хүүхэд аль хэдийн өөр эцэг/эхтэй болсон тул тэдний холбоосыг өөрчилсөнгүй)':''),['Модонд харах',()=>{location.hash='tree';setTimeout(()=>focusCard(id),120)}]);
 }
 
 /* ---------- editor ---------- */
@@ -1512,7 +1516,9 @@ function readForm(){Object.assign(draft,{oldPlace:$('#fOld').value.trim(),natA:$
 function drawSpouses(){
   const p=draft;
   $('#fSpouses').innerHTML=p.spouses.filter(s=>P[s]).map(s=>`<span class="chip">${esc(full(P[s]))}<button type="button" data-rm="${esc(s)}" aria-label="Холбоос арилгах">×</button></span>`).join('')||'<span style="color:var(--mute);font-size:14px">Холбоогүй</span>';
-  $('#fSpAdd').innerHTML=opts(x=>x.id!==p.id&&!p.spouses.includes(x.id)&&x.id!==p.father&&x.id!==p.mother,'','+ Бүртгэлтэй хүнтэй гэрлэлт холбох…');
+  const no=new Set([p.id]);const up=x=>{const o=P[x];if(!o||no.has(x))return;no.add(x);up(o.father);up(o.mother)};up(p.father);up(p.mother);
+  const dn=x=>kids(x).forEach(k=>{if(!no.has(k.id)){no.add(k.id);dn(k.id)}});dn(p.id);
+  $('#fSpAdd').innerHTML=opts(x=>!no.has(x.id)&&!p.spouses.includes(x.id),'','+ Бүртгэлтэй хүнтэй гэрлэлт холбох…');
   kinCheck();
 }
 function kinCheck(){
@@ -1550,6 +1556,10 @@ async function saveDraft(){
   if(readOnly){toast('Танд зөвхөн үзэх эрх байна');return null}
   const p=readForm();if(!p.given){$('#fGiven').focus();toast('Нэрээ бичнэ үү');return null}
   const old=P[p.id],puts=[structuredClone(p)];
+  if(old&&old.sex!==p.sex){const was=p.sex==='f'?'father':'mother',now=p.sex==='f'?'mother':'father',ks=Object.values(P).filter(k=>k[was]===p.id);
+    const clash=ks.filter(k=>k[now]&&P[k[now]]);
+    if(clash.length){$('#fSex').value=old.sex;draft.sex=old.sex;drawPhoto();toast('Хүйсийг өөрчилж болохгүй: '+clash.map(k=>k.given).slice(0,3).join(', ')+(clash.length>3?' гэх мэт':'')+' '+clash.length+' хүүхдэд '+(now==='mother'?'эх':'эцэг')+' нь аль хэдийн бүртгэлтэй. Хүүхдүүдийн эцэг, эхийн холбоосыг эхлээд засна уу.');return null}
+    ks.forEach(k=>{const c=structuredClone(k);c[now]=p.id;c[was]='';puts.push(c)})}
   const before=new Set(old?old.spouses||[]:[]),after=new Set(p.spouses);
   for(const s of after)if(P[s]&&!(P[s].spouses||[]).includes(p.id)){const o=structuredClone(P[s]);o.spouses=[...(o.spouses||[]),p.id];puts.push(o)}
   for(const s of before)if(!after.has(s)&&P[s]){const o=structuredClone(P[s]);o.spouses=(o.spouses||[]).filter(x=>x!==p.id);puts.push(o)}
