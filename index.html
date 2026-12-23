@@ -202,6 +202,7 @@ section.view{display:none}section.view.on{display:block}
   <div class="cvwrap" id="cvwrap">
     <div class="canvas" id="canvas"><div id="treeInner" class="tree"></div></div>
     <div class="cvbar" role="toolbar" aria-label="Модыг харах">
+      <button id="cvBack" class="cvback" hidden title="Өмнөх харагдац руу буцах (Backspace)"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg><span>Буцах</span></button>
       <span class="cvttl" id="cvTtl"></span>
       <button id="cvOut" aria-label="Жижигрүүлэх" title="Жижигрүүлэх (−)">−</button>
       <button id="cvPct" title="100% болгох" aria-label="Томруулалт">100%</button>
@@ -764,7 +765,9 @@ details.more{border-radius:12px;background:var(--panel2)}
 #gate .hee{height:4px;border-radius:4px;background:var(--brand)}
 #toast{background:#18181b;color:#f4f4f5;border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.25);font-size:14px}
 @media(max-width:640px){header .top{padding:10px 0 4px;flex-wrap:nowrap}.brand{flex:1 1 auto}#undoBtn{font-size:0;padding:0;width:38px}#undoBtn::before{content:'↶';font-size:18px}.stats{display:flex;overflow-x:auto;gap:8px;margin:0 -16px 16px;padding:2px 16px 6px;scroll-snap-type:x proximity}.stats div{flex:0 0 auto;min-width:108px;padding:10px 12px;scroll-snap-align:start}.stats b{font-size:20px}.stats span{font-size:11.5px;white-space:nowrap}.brand svg{width:36px;height:36px}.brand h1{font-size:18px}.clan input{width:9em}nav.tabs a{padding:9px 11px 11px;font-size:14px}.status{display:none}.box{padding:18px}main.wrap{padding-top:18px}}
-@media (prefers-reduced-motion:reduce){#treeInner .card:hover{transform:none}}
+#treeInner.up .card{transform:scaleY(-1)}
+#treeInner.up .card:hover{transform:scaleY(-1) translateY(2px)}
+@media (prefers-reduced-motion:reduce){#treeInner .card:hover{transform:none}#treeInner.up .card:hover{transform:scaleY(-1)}}
 
 /* ---- tree viewer: floating toolbar + fullscreen ---- */
 .cvwrap{position:relative}
@@ -775,6 +778,9 @@ details.more{border-radius:12px;background:var(--panel2)}
 .cvbar #cvPct{min-width:54px;font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
 .cvbar i{width:1px;height:20px;background:var(--line);margin:0 4px}
 .cvbar .cvbig{background:var(--brand);color:#fff;padding:0 12px}
+.cvbar .cvback{background:var(--brandbg);color:var(--brand);padding:0 12px 0 8px;gap:4px}
+.cvbar .cvback:hover{background:var(--brand);color:#fff}
+.cvbar .cvback[hidden]{display:none}
 .cvbar .cvbig:hover{background:var(--brand2)}
 .cvbar .lc,.cvbar .ico-c{display:none}
 .cvttl{display:none;font:600 15px "Golos Text",sans-serif;color:var(--ink);padding:0 10px 0 6px;max-width:40vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -793,6 +799,7 @@ body.cvfull{overflow:hidden}
 .cvwrap.full .cvhint{display:block;position:absolute;left:50%;bottom:18px;transform:translateX(-50%);background:light-dark(rgba(24,24,27,.82),rgba(244,244,245,.9));color:light-dark(#fff,#18181b);font-size:13px;padding:8px 14px;border-radius:999px;pointer-events:none;transition:opacity .6s;white-space:nowrap}
 .cvwrap.full .cvhint.off{opacity:0}
 #toast{z-index:60}
+body:has(#toast.on) .cvwrap.full .cvhint{opacity:0}
 @media(max-width:640px){
   .cvbar{top:8px;right:8px}
   .cvbar .lo{display:none}
@@ -801,6 +808,8 @@ body.cvfull{overflow:hidden}
   .cvwrap.full .cvttl{display:none}
   .cvwrap.full .lc{display:none}
   .cvwrap.full .canvas{padding:64px 0 90px}
+  body.cvfull #toast{bottom:calc(84px + env(safe-area-inset-bottom))}
+  .cvbar .cvback span{display:none}.cvbar .cvback{padding:0 10px}
   .cvwrap.full .cvhint{bottom:auto;top:14px;white-space:normal;text-align:center;width:max-content;max-width:90vw}
 }
 @media print{.cvbar,.cvhint{display:none!important}}
@@ -880,15 +889,15 @@ function index(){
   Object.keys(P).forEach(g);
   const root=defaultRoot();
   if(P[root]){const MG={};const q=[[root,1]];
-    while(q.length){const [id,d]=q.shift();if(MG[id])continue;MG[id]=d;
-      for(const s of P[id].spouses||[])if(P[s]&&!MG[s])MG[s]=d;
-      for(const k of kids(id))if(!MG[k.id])q.push([k.id,d+1])}
+    while(q.length){const [id,d]=q.shift();if(MG[id]!=null)continue;MG[id]=d;
+      for(const s of P[id].spouses||[])if(P[s]&&MG[s]==null)MG[s]=d;
+      for(const k of kids(id))if(MG[k.id]==null)q.push([k.id,d+1])}
     for(let pass=0,ch=true;ch&&pass<40;pass++){ch=false;
-      for(const p of Object.values(P)){if(MG[p.id])continue;let v=0;
-        for(const k of kids(p.id))if(MG[k.id]){v=MG[k.id]-1;break}
-        if(!v)for(const x of [p.father,p.mother])if(MG[x]){v=MG[x]+1;break}
-        if(!v)for(const x of p.spouses||[])if(MG[x]){v=MG[x];break}
-        if(v){MG[p.id]=v;ch=true}}}
+      for(const p of Object.values(P)){if(MG[p.id]!=null)continue;let v=null;
+        for(const k of kids(p.id))if(MG[k.id]!=null){v=MG[k.id]-1;break}
+        if(v==null)for(const x of [p.father,p.mother])if(MG[x]!=null){v=MG[x]+1;break}
+        if(v==null)for(const x of p.spouses||[])if(MG[x]!=null){v=MG[x];break}
+        if(v!=null){MG[p.id]=v;ch=true}}}
     const base=Math.min(...Object.values(MG));
     for(const id in GEN)GEN[id]=MG[id]!=null?MG[id]-base+1:GEN[id];}
   MAXG=Math.max(1,...Object.values(GEN));
@@ -1209,7 +1218,15 @@ function renderPick(){
   $('#focusSel').innerHTML=Object.values(P).length?opts(()=>true,f):'<option>—</option>';
   $('#names').innerHTML=Object.values(P).map(p=>`<option value="${esc(full(p)+(years(p)?' ('+years(p)+')':''))}">`).join('');
   $$('.seg.sty [data-sty]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sty===view.mode));$('#wallSty').value=view.mode;
+  cvTitle();
 }
+let vStack=[];
+function cvTitle(){const t=$('#cvTtl'),b=$('#cvBack');if(!t)return;const f=P[view.focus];
+  t.textContent=view.mode==='up'&&f?short(f)+' — өвөг дээдэс':(meta.clan?meta.clan+' овог · ':'')+(STYLES[view.mode]||'Удмын мод');
+  b.hidden=!vStack.length;if(vStack.length){const pv=vStack[vStack.length-1];b.title=(STYLES[pv.mode]||'Өмнөх')+' руу буцах (Backspace)'}}
+function viewBack(){const pv=vStack.pop();if(!pv)return;view={mode:pv.mode,focus:pv.focus};renderPick();renderTree();
+  requestAnimationFrame(()=>{const c=$('#canvas'),i=$('#treeInner');zoom=pv.z;i.style.zoom=pv.z;c.scrollLeft=pv.l;c.scrollTop=pv.t;userView=pv.u;zLbl();
+    const k=pv.from&&i.querySelector(`.card[data-id="${CSS.escape(pv.from)}"]`);if(k){k.classList.remove('hit');void k.offsetWidth;k.classList.add('hit')}})}
 let MEA=null;
 function kinOf(id){if(PRINT||!MEA||id===me)return'';const t=term(me,id,MEA);return t&&t.k!==99||t&&t.t!=='Цусан төрөл биш'?t.t:''}
 const okImg=u=>typeof u==='string'&&/^data:image\/(jpeg|png|webp);base64,/.test(u);
@@ -1318,7 +1335,7 @@ function fit(all){const c=$('#canvas'),i=$('#treeInner');userView=false;i.style.
   c.scrollLeft=Math.max(0,(i.scrollWidth*zoom-c.clientWidth)/2);c.scrollTop=view.mode==='up'?c.scrollHeight:(FULL?Math.max(0,(i.scrollHeight*zoom-c.clientHeight)/2):0);zLbl()}
 function focusCard(id){
   let el=$(`#treeInner .card[data-id="${CSS.escape(id)}"]`);
-  if(!el){view.mode='down';const top=topOf(id);view.focus=top;
+  if(!el){vStack=[];view.mode='down';const top=topOf(id);view.focus=top;
     let x=id;const s=new Set();while(P[x]&&!s.has(x)){s.add(x);const o=P[x];[o.father,o.mother,...(o.spouses||[])].forEach(y=>collapsed.delete(y));x=P[o.father]?o.father:o.mother}
     ls.set('urag.col',[...collapsed]);render();fit();el=$(`#treeInner .card[data-id="${CSS.escape(id)}"]`)}
   if(!el)return;el.scrollIntoView({block:'center',inline:'center',behavior:'smooth'});el.classList.remove('hit');void el.offsetWidth;el.classList.add('hit');
@@ -1624,7 +1641,7 @@ $('#wform').addEventListener('submit',async e=>{e.preventDefault();
 });
 
 /* ---------- events ---------- */
-const openFrom=e=>{if(dragMoved)return;const av=e.target.closest('.card .av img');if(av){const c=av.closest('[data-id]'),p=P[c.dataset.id];const L=((p.photos||[]).length?p.photos:[p.photo]).filter(okImg);if(L.length){openLB(L,0,full(p),false);return}}const up=e.target.closest('[data-upto]');if(up){view={mode:'up',focus:up.dataset.upto};renderPick();renderTree();setTimeout(fit,20);toast('Буцахдаа «Үр удам ↓» товчийг дарна уу');return}const t=e.target.closest('[data-col]');if(t){const k=t.dataset.col;collapsed.has(k)?collapsed.delete(k):collapsed.add(k);ls.set('urag.col',[...collapsed]);renderTree();return}
+const openFrom=e=>{if(dragMoved)return;const av=e.target.closest('.card .av img');if(av){const c=av.closest('[data-id]'),p=P[c.dataset.id];const L=((p.photos||[]).length?p.photos:[p.photo]).filter(okImg);if(L.length){openLB(L,0,full(p),false);return}}const up=e.target.closest('[data-upto]');if(up){const c=$('#canvas');vStack.push({mode:view.mode,focus:view.focus,l:c.scrollLeft,t:c.scrollTop,z:zoom,u:userView,from:up.dataset.upto});if(vStack.length>20)vStack.shift();view={mode:'up',focus:up.dataset.upto};renderPick();renderTree();setTimeout(fit,20);toast('Буцахдаа «‹ Буцах» товчийг дарна уу');return}const t=e.target.closest('[data-col]');if(t){const k=t.dataset.col;collapsed.has(k)?collapsed.delete(k):collapsed.add(k);ls.set('urag.col',[...collapsed]);renderTree();return}
   const c=e.target.closest('[data-id]');if(c)openEdit(c.dataset.id);else if(e.target.closest('[data-act=new]'))openEdit(null);else if(e.target.closest('[data-act=wiz]'))openWiz()};
 $('#treeInner').addEventListener('click',openFrom);$('#rows').addEventListener('click',openFrom);
 document.addEventListener('keydown',e=>{
@@ -1632,9 +1649,9 @@ document.addEventListener('keydown',e=>{
   if((e.ctrlKey||e.metaKey)&&e.key==='z'&&!e.target.matches('input,textarea')&&!$('#dlg').open){e.preventDefault();doUndo()}
   if(e.key==='/'&&!e.target.matches('input,textarea,select')){e.preventDefault();location.hash='tree';$('#find').focus()}});
 $('#addTop').onclick=$('#addTop2').onclick=()=>openEdit(null);
-$$('.seg.sty [data-sty]').forEach(b=>b.onclick=()=>{const st=b.dataset.sty,keep=ROOTISH.includes(st)===ROOTISH.includes(view.mode)?view.focus:'';view={mode:st,focus:keep};ls.set('urag.sty',st);renderPick();renderTree();setTimeout(fit,20)});
+$$('.seg.sty [data-sty]').forEach(b=>b.onclick=()=>{vStack=[];const st=b.dataset.sty,keep=ROOTISH.includes(st)===ROOTISH.includes(view.mode)?view.focus:'';view={mode:st,focus:keep};ls.set('urag.sty',st);renderPick();renderTree();setTimeout(fit,20)});
 $('#wallBtn').onclick=()=>makePoster(view.mode,$('#wallPaper').value);
-$('#focusSel').onchange=e=>{view.focus=e.target.value;if(ROOTISH.includes(view.mode)){meta.root=view.focus;writeMeta();renderBook()}renderTree();setTimeout(fit,20)};
+$('#focusSel').onchange=e=>{vStack=[];view.focus=e.target.value;if(ROOTISH.includes(view.mode)){meta.root=view.focus;writeMeta();renderBook()}renderTree();setTimeout(fit,20)};
 $('#find').addEventListener('change',e=>{const v=e.target.value.trim().toLowerCase();if(!v)return;
   const p=Object.values(P).find(p=>(full(p)+(years(p)?' ('+years(p)+')':'')).toLowerCase()===v)||Object.values(P).find(p=>full(p).toLowerCase().includes(v)||(p.given||'').toLowerCase().includes(v));
   if(p){focusCard(p.id);e.target.value=''}else toast('Олдсонгүй')});
@@ -1672,20 +1689,21 @@ let hintT=0;
 function setFull(on){const w=$('#cvwrap');if(on===w.classList.contains('full'))return;
   const c=$('#canvas'),cx=(c.scrollLeft+c.clientWidth/2)/zoom,cy=(c.scrollTop+c.clientHeight/2)/zoom;
   w.classList.toggle('full',on);document.body.classList.toggle('cvfull',on);$('#cvFull').setAttribute('aria-pressed',on);
-  if(on){const st=$('.seg.sty [aria-pressed=true]');$('#cvTtl').textContent=(meta.clan?meta.clan+' овог · ':'')+(st?st.textContent:'Удмын мод');
+  if(on){cvTitle();
     try{history.pushState({cvfull:1},'')}catch(_){}
     const h=$('#cvHint');h.classList.remove('off');clearTimeout(hintT);hintT=setTimeout(()=>h.classList.add('off'),3500);
     requestAnimationFrame(()=>{fit();$('#cvFull').focus()})}
   else{if(history.state&&history.state.cvfull)try{history.back()}catch(_){}
     requestAnimationFrame(()=>{c.scrollLeft=cx*zoom-c.clientWidth/2;c.scrollTop=cy*zoom-c.clientHeight/2})}}
-$('#cvFull').onclick=()=>setFull(!$('#cvwrap').classList.contains('full'));
+$('#cvFull').onclick=()=>setFull(!$('#cvwrap').classList.contains('full'));$('#cvBack').onclick=viewBack;
 $('#cvIn').onclick=()=>setZoom(zoom*1.25);$('#cvOut').onclick=()=>setZoom(zoom/1.25);$('#cvFit').onclick=()=>fit(true);$('#cvPct').onclick=()=>setZoom(1);
 window.addEventListener('popstate',()=>{if($('#cvwrap').classList.contains('full')&&!(history.state&&history.state.cvfull)){const w=$('#cvwrap');w.classList.remove('full');document.body.classList.remove('cvfull');$('#cvFull').setAttribute('aria-pressed',false)}});
 window.addEventListener('resize',()=>{if($('#cvwrap').classList.contains('full'))zLbl()});
 cv.addEventListener('dblclick',e=>{if(e.target.closest('.card,[data-col],button,.gn'))return;setZoom(zoom*1.5)});
 document.addEventListener('keydown',e=>{if(e.target.matches('input,textarea,select')||document.querySelector('dialog[open]')||e.ctrlKey||e.metaKey||e.altKey)return;
   const full=$('#cvwrap').classList.contains('full'),onTree=$('#v-tree').classList.contains('on');if(!onTree)return;
-  if(e.key==='Escape'&&full){e.preventDefault();setFull(false)}
+  if(e.key==='Backspace'&&vStack.length){e.preventDefault();viewBack()}
+  else if(e.key==='Escape'&&full){e.preventDefault();setFull(false)}
   else if(e.key==='f'||e.key==='F'||e.key==='ф'||e.key==='Ф'){e.preventDefault();setFull(!full)}
   else if(full&&(e.key==='+'||e.key==='=')){e.preventDefault();setZoom(zoom*1.25)}
   else if(full&&(e.key==='-'||e.key==='_')){e.preventDefault();setZoom(zoom/1.25)}
