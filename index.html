@@ -127,8 +127,7 @@ section.view{display:none}section.view.on{display:block}
     <select id="focusSel" aria-label="Модны төв хүн"></select>
     <input id="find" list="names" placeholder="🔍 Хүн хайх" aria-label="Модноос хүн хайх" style="width:12em">
     <datalist id="names"></datalist>
-    <span class="grp"><button class="btn sm" id="zOut" aria-label="Жижигрүүлэх">−</button><button class="btn sm" id="zFit">Багтаах</button><button class="btn sm" id="zIn" aria-label="Томруулах">+</button></span>
-    <button class="btn pri needw" id="addTop">+ Хүн нэмэх</button>
+        <button class="btn pri needw" id="addTop">+ Хүн нэмэх</button>
   </div>
   <style>
   .canvas{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:auto;height:min(70vh,760px);min-height:420px;position:relative;touch-action:none;cursor:grab;
@@ -200,8 +199,20 @@ section.view{display:none}section.view.on{display:block}
   .legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin-top:10px}
   .legend i{display:inline-block;width:18px;height:5px;border-radius:3px;margin-right:6px;vertical-align:middle}
   </style>
-  <div class="canvas" id="canvas"><div id="treeInner" class="tree"></div></div>
-  <div class="legend"><span><i style="background:var(--teal)"></i>Эрэгтэй</span><span><i style="background:var(--red)"></i>Эмэгтэй</span><span><i style="border-top:2px dashed var(--red2);height:0"></i>Гэрлэлт</span><span>Тасархай хүрээ — бэр, хүргэн</span><span>✝ нас барсан</span><span>Чирж гүйлгэнэ · Ctrl+дугуй, 2 хуруугаар томруулна · −/+ товчоор мөчир эвхэнэ</span></div>
+  <div class="cvwrap" id="cvwrap">
+    <div class="canvas" id="canvas"><div id="treeInner" class="tree"></div></div>
+    <div class="cvbar" role="toolbar" aria-label="Модыг харах">
+      <span class="cvttl" id="cvTtl"></span>
+      <button id="cvOut" aria-label="Жижигрүүлэх" title="Жижигрүүлэх (−)">−</button>
+      <button id="cvPct" title="100% болгох" aria-label="Томруулалт">100%</button>
+      <button id="cvIn" aria-label="Томруулах" title="Томруулах (+)">+</button>
+      <i></i>
+      <button id="cvFit" title="Бүх модыг багтаах (0)" aria-label="Багтаах"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+      <button id="cvFull" class="cvbig" title="Дэлгэц дүүрэн томоор харах (F)" aria-label="Томоор харах" aria-pressed="false"><svg class="ico-o" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg><svg class="ico-c" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M10 14l-7 7"/></svg><span class="lo">Томоор харах</span><span class="lc">Хаах</span></button>
+    </div>
+    <div class="cvhint" id="cvHint"><span class="hp">Чирж гүйлгэнэ · дугуйгаар томруулна · <b>Esc</b> — хаах</span><span class="ht">Хуруугаар чирж гүйлгэнэ · 2 хуруугаар томруулна</span></div>
+  </div>
+  <div class="legend"><span><i style="background:var(--teal)"></i>Эрэгтэй</span><span><i style="background:var(--red)"></i>Эмэгтэй</span><span><i style="border-top:2px dashed var(--red2);height:0"></i>Гэрлэлт</span><span>Тасархай хүрээ — бэр, хүргэн</span><span>✝ нас барсан</span><span>Чирж гүйлгэнэ · Ctrl+дугуй, 2 хуруугаар томруулна · <b>F</b> — дэлгэц дүүрэн · −/+ товчоор мөчир эвхэнэ</span></div>
 </section>
 
 <section class="view" id="v-list">
@@ -754,6 +765,45 @@ details.more{border-radius:12px;background:var(--panel2)}
 #toast{background:#18181b;color:#f4f4f5;border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.25);font-size:14px}
 @media(max-width:640px){header .top{padding:10px 0 4px;flex-wrap:nowrap}.brand{flex:1 1 auto}#undoBtn{font-size:0;padding:0;width:38px}#undoBtn::before{content:'↶';font-size:18px}.stats{display:flex;overflow-x:auto;gap:8px;margin:0 -16px 16px;padding:2px 16px 6px;scroll-snap-type:x proximity}.stats div{flex:0 0 auto;min-width:108px;padding:10px 12px;scroll-snap-align:start}.stats b{font-size:20px}.stats span{font-size:11.5px;white-space:nowrap}.brand svg{width:36px;height:36px}.brand h1{font-size:18px}.clan input{width:9em}nav.tabs a{padding:9px 11px 11px;font-size:14px}.status{display:none}.box{padding:18px}main.wrap{padding-top:18px}}
 @media (prefers-reduced-motion:reduce){#treeInner .card:hover{transform:none}}
+
+/* ---- tree viewer: floating toolbar + fullscreen ---- */
+.cvwrap{position:relative}
+.cvwrap .canvas{padding-top:44px}
+.cvbar{position:absolute;top:12px;right:12px;z-index:5;display:flex;align-items:center;gap:2px;padding:4px;background:light-dark(rgba(255,255,255,.88),rgba(28,28,32,.88));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:12px;box-shadow:0 4px 16px rgba(0,0,0,.08)}
+.cvbar button{border:0;background:transparent;color:var(--ink);min-width:34px;height:34px;padding:0 8px;border-radius:8px;font:600 15px "Golos Text",sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer}
+.cvbar button:hover{background:light-dark(#f0efec,#2a2a30)}
+.cvbar #cvPct{min-width:54px;font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.cvbar i{width:1px;height:20px;background:var(--line);margin:0 4px}
+.cvbar .cvbig{background:var(--brand);color:#fff;padding:0 12px}
+.cvbar .cvbig:hover{background:var(--brand2)}
+.cvbar .lc,.cvbar .ico-c{display:none}
+.cvttl{display:none;font:600 15px "Golos Text",sans-serif;color:var(--ink);padding:0 10px 0 6px;max-width:40vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cvhint{display:none}
+.cvhint .ht{display:none}
+@media(pointer:coarse){.cvhint .hp{display:none}.cvhint .ht{display:inline}}
+body.cvfull{overflow:hidden}
+.cvwrap.full{position:fixed;inset:0;z-index:40;background:var(--bg);animation:cvIn .18s ease-out}
+@keyframes cvIn{from{opacity:0;transform:scale(.985)}to{opacity:1;transform:none}}
+.cvwrap.full .canvas{height:100%!important;min-height:0;border:0;border-radius:0;box-shadow:none;padding:76px 0 70px}
+.cvwrap.full .cvbar{top:14px;right:50%;transform:translateX(50%);padding:5px}
+.cvwrap.full .cvttl{display:block}
+.cvwrap.full .lo,.cvwrap.full .ico-o{display:none}
+.cvwrap.full .lc,.cvwrap.full .ico-c{display:inline}
+.cvwrap.full .cvbig{background:var(--ink);color:var(--bg)}
+.cvwrap.full .cvhint{display:block;position:absolute;left:50%;bottom:18px;transform:translateX(-50%);background:light-dark(rgba(24,24,27,.82),rgba(244,244,245,.9));color:light-dark(#fff,#18181b);font-size:13px;padding:8px 14px;border-radius:999px;pointer-events:none;transition:opacity .6s;white-space:nowrap}
+.cvwrap.full .cvhint.off{opacity:0}
+#toast{z-index:60}
+@media(max-width:640px){
+  .cvbar{top:8px;right:8px}
+  .cvbar .lo{display:none}
+  .cvbar #cvPct{min-width:46px}
+  .cvwrap.full .cvbar{top:auto;bottom:calc(14px + env(safe-area-inset-bottom));right:50%}
+  .cvwrap.full .cvttl{display:none}
+  .cvwrap.full .lc{display:none}
+  .cvwrap.full .canvas{padding:64px 0 90px}
+  .cvwrap.full .cvhint{bottom:auto;top:14px;white-space:normal;text-align:center;width:max-content;max-width:90vw}
+}
+@media print{.cvbar,.cvhint{display:none!important}}
 </style>
 <script>
 {
@@ -1252,12 +1302,17 @@ function chartHTML(style,f){f=f||focusFor(style);if(!P[f])return'';
   if(style==='down')return `<div class="tree"><ul>${treeDown(f)}</ul></div>`;
   if(style==='up')return `<div class="tree up"><ul>${treeUp(f)}</ul></div>`;
   return style==='fan'?chartFan(f):style==='hour'?chartHour(f):style==='horiz'?chartHoriz(f):chartList(f)}
-function setZoom(z){const c=$('#canvas'),i=$('#treeInner');z=Math.max(.3,Math.min(2,z));
+function zLbl(){const b=$('#cvPct');if(b)b.textContent=Math.round(zoom*100)+'%'}
+function setZoom(z){const c=$('#canvas'),i=$('#treeInner');z=Math.max(.2,Math.min(3,z));
   const cx=(c.scrollLeft+c.clientWidth/2)/zoom,cy=(c.scrollTop+c.clientHeight/2)/zoom;zoom=z;i.style.zoom=z;
-  c.scrollLeft=cx*z-c.clientWidth/2;c.scrollTop=cy*z-c.clientHeight/2}
+  c.scrollLeft=cx*z-c.clientWidth/2;c.scrollTop=cy*z-c.clientHeight/2;zLbl()}
 function fit(){const c=$('#canvas'),i=$('#treeInner');i.style.zoom=1;zoom=1;const w=i.scrollWidth;
-  zoom=Math.max(.35,Math.min(1,(c.clientWidth-8)/w));i.style.zoom=zoom;
-  c.scrollLeft=Math.max(0,(i.scrollWidth*zoom-c.clientWidth)/2);c.scrollTop=view.mode==='up'?c.scrollHeight:0}
+  const FULL=$('#cvwrap').classList.contains('full');
+  if(FULL){const h=i.scrollHeight,cs=getComputedStyle(c),ph=c.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
+    zoom=Math.max(.2,Math.min(1.4,(c.clientWidth-48)/w,ph/h));
+    /* narrow screens: keep names readable, let the user pan */ if(zoom<.5&&c.clientWidth<700)zoom=Math.min(.5,(c.clientWidth-24)/w>.5?1:.5)}
+  else zoom=Math.max(.35,Math.min(1,(c.clientWidth-8)/w));i.style.zoom=zoom;
+  c.scrollLeft=Math.max(0,(i.scrollWidth*zoom-c.clientWidth)/2);c.scrollTop=view.mode==='up'?c.scrollHeight:(FULL?Math.max(0,(i.scrollHeight*zoom-c.clientHeight)/2):0);zLbl()}
 function focusCard(id){
   let el=$(`#treeInner .card[data-id="${CSS.escape(id)}"]`);
   if(!el){view.mode='down';const top=topOf(id);view.focus=top;
@@ -1580,7 +1635,7 @@ $('#focusSel').onchange=e=>{view.focus=e.target.value;if(ROOTISH.includes(view.m
 $('#find').addEventListener('change',e=>{const v=e.target.value.trim().toLowerCase();if(!v)return;
   const p=Object.values(P).find(p=>(full(p)+(years(p)?' ('+years(p)+')':'')).toLowerCase()===v)||Object.values(P).find(p=>full(p).toLowerCase().includes(v)||(p.given||'').toLowerCase().includes(v));
   if(p){focusCard(p.id);e.target.value=''}else toast('Олдсонгүй')});
-$('#zIn').onclick=()=>setZoom(zoom*1.2);$('#zOut').onclick=()=>setZoom(zoom/1.2);$('#zFit').onclick=fit;
+
 $('#q').oninput=$('#sortSel').onchange=renderList;
 $('#bookStyle').onchange=$('#hideLiv').onchange=$('#ancSel').onchange=renderBook;
 let ct;$('#clanIn').oninput=e=>{meta.clan=e.target.value.trim();clearTimeout(ct);ct=setTimeout(()=>{writeMeta();renderBook()},600)};
@@ -1609,9 +1664,37 @@ const pend=e=>{pts.delete(e.pointerId);if(pts.size<2)pinch0=0;if(!pts.size){cv.c
 cv.addEventListener('pointerup',pend);cv.addEventListener('pointercancel',pend);
 cv.addEventListener('wheel',e=>{if(e.ctrlKey||e.metaKey){e.preventDefault();setZoom(zoom*(e.deltaY<0?1.1:.9))}},{passive:false});
 
+/* fullscreen tree viewer */
+let hintT=0;
+function setFull(on){const w=$('#cvwrap');if(on===w.classList.contains('full'))return;
+  const c=$('#canvas'),cx=(c.scrollLeft+c.clientWidth/2)/zoom,cy=(c.scrollTop+c.clientHeight/2)/zoom;
+  w.classList.toggle('full',on);document.body.classList.toggle('cvfull',on);$('#cvFull').setAttribute('aria-pressed',on);
+  if(on){const st=$('.seg.sty [aria-pressed=true]');$('#cvTtl').textContent=(meta.clan?meta.clan+' овог · ':'')+(st?st.textContent:'Удмын мод');
+    try{history.pushState({cvfull:1},'')}catch(_){}
+    const h=$('#cvHint');h.classList.remove('off');clearTimeout(hintT);hintT=setTimeout(()=>h.classList.add('off'),3500);
+    requestAnimationFrame(()=>{fit();$('#cvFull').focus()})}
+  else{if(history.state&&history.state.cvfull)try{history.back()}catch(_){}
+    requestAnimationFrame(()=>{c.scrollLeft=cx*zoom-c.clientWidth/2;c.scrollTop=cy*zoom-c.clientHeight/2})}}
+$('#cvFull').onclick=()=>setFull(!$('#cvwrap').classList.contains('full'));
+$('#cvIn').onclick=()=>setZoom(zoom*1.25);$('#cvOut').onclick=()=>setZoom(zoom/1.25);$('#cvFit').onclick=fit;$('#cvPct').onclick=()=>setZoom(1);
+window.addEventListener('popstate',()=>{if($('#cvwrap').classList.contains('full')&&!(history.state&&history.state.cvfull)){const w=$('#cvwrap');w.classList.remove('full');document.body.classList.remove('cvfull');$('#cvFull').setAttribute('aria-pressed',false)}});
+window.addEventListener('resize',()=>{if($('#cvwrap').classList.contains('full'))zLbl()});
+cv.addEventListener('dblclick',e=>{if(e.target.closest('.card,[data-col],button,.gn'))return;setZoom(zoom*1.5)});
+document.addEventListener('keydown',e=>{if(e.target.matches('input,textarea,select')||document.querySelector('dialog[open]')||e.ctrlKey||e.metaKey||e.altKey)return;
+  const full=$('#cvwrap').classList.contains('full'),onTree=$('#v-tree').classList.contains('on');if(!onTree)return;
+  if(e.key==='Escape'&&full){e.preventDefault();setFull(false)}
+  else if(e.key==='f'||e.key==='F'||e.key==='ф'||e.key==='Ф'){e.preventDefault();setFull(!full)}
+  else if(full&&(e.key==='+'||e.key==='=')){e.preventDefault();setZoom(zoom*1.25)}
+  else if(full&&(e.key==='-'||e.key==='_')){e.preventDefault();setZoom(zoom/1.25)}
+  else if(full&&e.key==='0'){e.preventDefault();fit()}});
+/* full mode: plain wheel zooms toward cursor */
+cv.addEventListener('wheel',e=>{if(!$('#cvwrap').classList.contains('full')||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();
+  const r=cv.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top,px=(cv.scrollLeft+mx)/zoom,py=(cv.scrollTop+my)/zoom;
+  const z=Math.max(.2,Math.min(3,zoom*(e.deltaY<0?1.12:1/1.12)));zoom=z;$('#treeInner').style.zoom=z;cv.scrollLeft=px*z-mx;cv.scrollTop=py*z-my;zLbl()},{passive:false});
+
 /* routing */
 const VIEWS=['tree','list','book','tools'];
-function route(){let v=location.hash.slice(1);if(v==='data')v='tools';if(!VIEWS.includes(v))v='tree';
+function route(){let v=location.hash.slice(1);if(v==='data')v='tools';if(!VIEWS.includes(v))v='tree';if(v!=='tree'&&$('#cvwrap').classList.contains('full'))setFull(false);
   VIEWS.forEach(x=>$('#v-'+x).classList.toggle('on',x===v));
   $$('nav.tabs a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   if(v==='tree')setTimeout(fit,20);if(v==='book')fixMg($('#sheet'))}
