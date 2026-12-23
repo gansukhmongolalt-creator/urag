@@ -783,7 +783,7 @@ details.more{border-radius:12px;background:var(--panel2)}
 @media(pointer:coarse){.cvhint .hp{display:none}.cvhint .ht{display:inline}}
 body.cvfull{overflow:hidden}
 .cvwrap.full{position:fixed;inset:0;z-index:40;background:var(--bg);animation:cvIn .18s ease-out}
-@keyframes cvIn{from{opacity:0;transform:scale(.985)}to{opacity:1;transform:none}}
+@keyframes cvIn{from{opacity:0}to{opacity:1}}
 .cvwrap.full .canvas{height:100%!important;min-height:0;border:0;border-radius:0;box-shadow:none;padding:76px 0 70px}
 .cvwrap.full .cvbar{top:14px;right:50%;transform:translateX(50%);padding:5px}
 .cvwrap.full .cvttl{display:block}
@@ -1302,11 +1302,12 @@ function chartHTML(style,f){f=f||focusFor(style);if(!P[f])return'';
   if(style==='down')return `<div class="tree"><ul>${treeDown(f)}</ul></div>`;
   if(style==='up')return `<div class="tree up"><ul>${treeUp(f)}</ul></div>`;
   return style==='fan'?chartFan(f):style==='hour'?chartHour(f):style==='horiz'?chartHoriz(f):chartList(f)}
+let userView=false,savedView=null,curView='';
 function zLbl(){const b=$('#cvPct');if(b)b.textContent=Math.round(zoom*100)+'%'}
 function setZoom(z){const c=$('#canvas'),i=$('#treeInner');z=Math.max(.1,Math.min(3,z));
   const cx=(c.scrollLeft+c.clientWidth/2)/zoom,cy=(c.scrollTop+c.clientHeight/2)/zoom;zoom=z;i.style.zoom=z;
-  c.scrollLeft=cx*z-c.clientWidth/2;c.scrollTop=cy*z-c.clientHeight/2;zLbl()}
-function fit(all){const c=$('#canvas'),i=$('#treeInner');i.style.zoom=1;zoom=1;const w=i.scrollWidth;
+  c.scrollLeft=cx*z-c.clientWidth/2;c.scrollTop=cy*z-c.clientHeight/2;userView=true;zLbl()}
+function fit(all){const c=$('#canvas'),i=$('#treeInner');userView=false;i.style.zoom=1;zoom=1;const w=i.scrollWidth;
   const FULL=$('#cvwrap').classList.contains('full');
   if(FULL){const h=i.scrollHeight,cs=getComputedStyle(c),ph=c.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
     zoom=Math.max(.1,Math.min(1.4,(c.clientWidth-48)/w,ph/h));
@@ -1659,7 +1660,7 @@ cv.addEventListener('pointerdown',e=>{pts.set(e.pointerId,{x:e.clientX,y:e.clien
   if(pts.size===2){const [a,b]=[...pts.values()];pinch0=Math.hypot(a.x-b.x,a.y-b.y);z0=zoom}});
 cv.addEventListener('pointermove',e=>{const p=pts.get(e.pointerId);if(!p)return;
   if(!dragMoved&&Math.hypot(e.clientX-startXY.x,e.clientY-startXY.y)>6){dragMoved=true;cv.classList.add('grab');try{cv.setPointerCapture(e.pointerId)}catch(_){}}
-  if(dragMoved&&pts.size===1){cv.scrollLeft-=e.clientX-p.x;cv.scrollTop-=e.clientY-p.y}
+  if(dragMoved&&pts.size===1){cv.scrollLeft-=e.clientX-p.x;cv.scrollTop-=e.clientY-p.y;userView=true}
   p.x=e.clientX;p.y=e.clientY;
   if(pts.size===2&&pinch0){const [a,b]=[...pts.values()];setZoom(z0*Math.hypot(a.x-b.x,a.y-b.y)/pinch0)}});
 const pend=e=>{pts.delete(e.pointerId);if(pts.size<2)pinch0=0;if(!pts.size){cv.classList.remove('grab');setTimeout(()=>dragMoved=false,0)}};
@@ -1692,14 +1693,15 @@ document.addEventListener('keydown',e=>{if(e.target.matches('input,textarea,sele
 /* full mode: plain wheel zooms toward cursor */
 cv.addEventListener('wheel',e=>{if(!$('#cvwrap').classList.contains('full')||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();
   const r=cv.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top,px=(cv.scrollLeft+mx)/zoom,py=(cv.scrollTop+my)/zoom;
-  const z=Math.max(.1,Math.min(3,zoom*(e.deltaY<0?1.12:1/1.12)));zoom=z;$('#treeInner').style.zoom=z;cv.scrollLeft=px*z-mx;cv.scrollTop=py*z-my;zLbl()},{passive:false});
+  const z=Math.max(.1,Math.min(3,zoom*(e.deltaY<0?1.12:1/1.12)));zoom=z;$('#treeInner').style.zoom=z;cv.scrollLeft=px*z-mx;cv.scrollTop=py*z-my;userView=true;zLbl()},{passive:false});
 
 /* routing */
 const VIEWS=['tree','list','book','tools'];
-function route(){let v=location.hash.slice(1);if(v==='data')v='tools';if(!VIEWS.includes(v))v='tree';if(v!=='tree'&&$('#cvwrap').classList.contains('full'))setFull(false);
+function route(){let v=location.hash.slice(1);if(v==='data')v='tools';if(!VIEWS.includes(v))v='tree';if(curView==='tree'&&v!=='tree'){const c=$('#canvas');savedView={l:c.scrollLeft,t:c.scrollTop,user:userView}}if(v!=='tree'&&$('#cvwrap').classList.contains('full'))setFull(false);
   VIEWS.forEach(x=>$('#v-'+x).classList.toggle('on',x===v));
   $$('nav.tabs a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
-  if(v==='tree')setTimeout(fit,20);if(v==='book')fixMg($('#sheet'))}
+  if(v==='tree'){if(savedView&&savedView.user){const sv=savedView;setTimeout(()=>{const c=$('#canvas');c.scrollLeft=sv.l;c.scrollTop=sv.t;userView=true;zLbl()},20)}else setTimeout(fit,20);savedView=null}
+  if(v==='book')fixMg($('#sheet'));curView=v}
 addEventListener('hashchange',route);
 
 /* ---------- exports ---------- */
