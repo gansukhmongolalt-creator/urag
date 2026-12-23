@@ -373,9 +373,10 @@ section.view{display:none}section.view.on{display:block}
     <div class="box">
       <h3>Ах дүүстээ илгээх, нөөцлөх</h3>
       <p>Нөөц файлыг (.json) илгээвэл хамаатан тань «Файл ачаалах»-аар нээнэ. <b>GEDCOM</b> бол дэлхийн бүх ургийн бичгийн программ уншдаг стандарт формат: урт хугацааны архивт, бусад программ руу шилжүүлэхэд хэрэглэнэ. Давхардсан хүн автоматаар алгасагдана.</p>
-      <div class="btns"><button class="btn tl" id="expJson">Нөөц файл татах</button><button class="btn tl" id="expGed">GEDCOM (.ged)</button><label class="btn"><input type="file" id="impFile" accept=".json,.ged,application/json" hidden>Файл ачаалах</label><button class="btn" id="expCsv">Excel (CSV)</button><button class="btn" id="copyTxt2">Текст хуулах</button></div>
+      <p class="ownnote">🔒 Бүх мэдээллийг файл болгож татах эрх зөвхөн ургийн бичгийн <b>эзэмшигчид</b> байна.</p>
+      <div class="btns"><button class="btn tl ownonly" id="expJson">Нөөц файл татах</button><button class="btn tl ownonly" id="expGed">GEDCOM (.ged)</button><label class="btn needw"><input type="file" id="impFile" accept=".json,.ged,application/json" hidden>Файл ачаалах</label><button class="btn ownonly" id="expCsv">Excel (CSV)</button><button class="btn" id="copyTxt2">Текст хуулах</button></div>
     </div>
-    <div class="box">
+    <div class="box ownonly" id="siteBox">
       <h3>Сайтаа бүтнээр нь татах</h3>
       <p>Сайтыг ганц <b>.html</b> файл болгож татна. Файлаа давхар дарахад хөтөчид нээгдэж, <b>интернэт, үүлэн сангүйгээр</b> ажиллана. Мэдээлэл тухайн компьютерийн хөтөчид хадгалагдана.</p>
       <div class="btns"><button class="btn tl" id="dlFull">Мэдээлэлтэй хувилбар</button><button class="btn" id="dlEmpty">Хоосон хувилбар</button></div>
@@ -631,6 +632,9 @@ details.more .in{display:grid;gap:12px}
 #gate .gerr code{background:rgba(0,0,0,.06);padding:1px 5px;border-radius:4px;word-break:break-all}
 #gate .em{display:block;font-weight:700;color:var(--ink);word-break:break-all}
 body.ro .needw{display:none!important}
+body:not(.owner) .ownonly{display:none!important}
+.ownnote{display:none;font-size:14px;color:var(--mute);background:var(--panel2,#f4f4f2);border:1px dashed var(--line);border-radius:10px;padding:8px 12px}
+body:not(.owner) .ownnote{display:block}
 </style>
 <div id="gate" hidden><div class="gc">
   <div class="hee" style="border-radius:6px"></div>
@@ -825,7 +829,9 @@ const LK=window.URAG_KEY||'urag.v1',NOW=new Date().getFullYear(),inClaude=!!(win
 const FIELDS=['id','given','pat','clan','mong','sex','birth','death','place','job','father','mother','rel','spouses','note','src','photo','photos','motto','alt','oldPlace','natA','natS','natB','cert','ev','ts','upd','updBy'];
 let P={},T={},meta={clan:'',root:'',clanMong:''},sample=false,db=null,mode='wait',undo=[],zoom=1,hadData=false;
 let me=ls.get('urag.me',''),collapsed=new Set(ls.get('urag.col',[])),ignored=new Set(ls.get('urag.ign',[]));
-let readOnly=false,FB=null,emptySeen=false;
+let readOnly=false,FB=null,emptySeen=false,isOwner=false;
+function setOwner(v){isOwner=!!v;document.body.classList.toggle('owner',isOwner)}
+const ownGuard=f=>(...a)=>isOwner?f(...a):toast('Энэ үйлдэл зөвхөн эзэмшигчид зориулагдсан');
 let view={mode:['down','up','fan','hour','horiz','list'].includes(ls.get('urag.sty','down'))?ls.get('urag.sty','down'):'down',focus:''},draft=null,editing=false,autoPat='',OV=null,yfTarget='';
 
 /* ---------- Mongolian helpers ---------- */
@@ -1084,7 +1090,7 @@ function startSample(){sample=true;P=sampleData();T={};$('#clanIn').placeholder=
 function endSample(){sample=false;P={};hideBanner();$('#clanIn').placeholder='ургийн овгоо бичнэ үү';render()}
 function loadLocalInto(){const l=readLocal();if(l&&Object.keys(l.P).length){P=l.P;T=l.T||{};meta={...meta,...l.meta};$('#clanIn').value=meta.clan||'';$('#clanMong').value=meta.clanMong||'';hadData=true;return true}return false}
 function goLocal(why){
-  if(mode==='local'||mode==='cloud')return;mode='local';
+  if(mode==='local'||mode==='cloud')return;mode='local';setOwner(true);
   if(!loadLocalInto()&&!Object.keys(P).length){
     const E=window.URAG_EMBED;
     if(E&&Array.isArray(E.people)&&E.people.length){P={};E.people.forEach(p=>{if(p&&p.id)P[p.id]=clean(p)});meta={...meta,...(E.meta||{})};$('#clanIn').value=meta.clan||'';$('#clanMong').value=meta.clanMong||'';hadData=true;saveLocal();render();
@@ -1144,7 +1150,7 @@ async function bootFirebase(cfg){
     try{await fs.collection('access').limit(1).get();role='owner'}catch(e){}
     if(!role){try{const s=await fs.doc('access/'+email).get();if(s.exists)role=(s.data()||{}).role||''}catch(e){}}
     if(!role){gate(true,'<span class="em">'+esc(email)+'</span>Энэ бүртгэлд ургийн бичиг үзэх эрх алга. Энэ хаягаа ургийн бичгийн эзэмшигчид илгээж эрх хүсээрэй.','Өөр бүртгэлээр нэвтрэх');status('Эрхгүй');return}
-    gate(false);FB={auth,fs,email,role};readOnly=role==='viewer';document.body.classList.toggle('ro',readOnly);
+    gate(false);FB={auth,fs,email,role};setOwner(role==='owner');readOnly=role==='viewer';document.body.classList.toggle('ro',readOnly);
     $('#whoT').textContent=email+(role==='owner'?' (эзэмшигч)':role==='viewer'?' (үзэгч)':'');$('#who').hidden=false;
     if(role==='owner')attachAccess();
     db=fs;attachDb(readOnly?'Танд зөвхөн үзэх эрх байна. Засварлах эрхийг ургийн бичгийн эзэмшигчээс хүснэ үү.':'Мэдээлэл таны Firebase мэдээллийн санд хадгалагдаж, эрхтэй ах дүүс тань шууд харна. Нэмэлтээр сар бүр нөөц файл татаарай.');
@@ -1164,6 +1170,8 @@ function attachAccess(){
     try{await fs.doc('access/'+b.dataset.acdel).delete();toast('Эрх хаслаа')}catch(x){toast('Хасаж чадсангүй')}});
 }
 function attachDb(info){
+  if(FB)setOwner(FB.role==='owner');
+  else{setOwner(false);try{db.doc('ownerprobe/me').get().then(x=>setOwner(!!(x&&x.exists)),()=>setOwner(false))}catch(e){}}
   const t=setTimeout(()=>{if(mode==='wait')goLocal()},12000);const fb=t;
   try{
     db.doc('meta/info').onSnapshot(s=>{if(s.exists){meta={...meta,...s.data()};if(document.activeElement!==$('#clanIn'))$('#clanIn').value=meta.clan||'';if(document.activeElement!==$('#clanMong'))$('#clanMong').value=meta.clanMong||'';render()}},()=>{});
@@ -1739,11 +1747,11 @@ async function saveFile(name,data){
   try{await d.save({filename:name,data});toast('Файл бэлэн: '+name);return true}
   catch(e){const c=e&&e.code;toast(c==='declined'?'Татахаас татгалзлаа':c==='host_unavailable'?'Энэ апп файл хадгалж чадахгүй — хөтөч эсвэл компьютер дээр нээнэ үү':c==='rate_limited'?'Түр хүлээгээд дахин оролдоно уу':'Файл татаж чадсангүй');return false}}
 const fname=(ext,k='urgiin_bichig')=>(meta.clan||'Manai').replace(/[^\wА-Яа-яӨөҮүЁё-]/g,'')+'_'+k+'_'+NOW+'.'+ext;
-$('#expJson').onclick=()=>saveFile(fname('json','noots'),JSON.stringify({app:'urgiin-bichig',v:2,meta,people:Object.values(P).map(clean)},null,1));
-$('#expCsv').onclick=()=>{const H=['Код','Үе','Нэр','Эцгийн нэр','Овог','Хүйс','Төрсөн','Жил','Нас барсан','Нутаг','Мэргэжил','Эцэг','Эх','Эхнэр/нөхөр','Эх сурвалж','Тэмдэглэл','Захиас','Өөр нэр','Тухайн үеийн нутаг','Уугуул аймаг','Уугуул сум','Уугуул баг','Баталгаа','Үйл явдал'];
+$('#expJson').onclick=ownGuard(()=>saveFile(fname('json','noots'),JSON.stringify({app:'urgiin-bichig',v:2,meta,people:Object.values(P).map(clean)},null,1)));
+$('#expCsv').onclick=ownGuard(()=>{const H=['Код','Үе','Нэр','Эцгийн нэр','Овог','Хүйс','Төрсөн','Жил','Нас барсан','Нутаг','Мэргэжил','Эцэг','Эх','Эхнэр/нөхөр','Эх сурвалж','Тэмдэглэл','Захиас','Өөр нэр','Тухайн үеийн нутаг','Уугуул аймаг','Уугуул сум','Уугуул баг','Баталгаа','Үйл явдал'];
   const {C}=codes(),q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
   const R=Object.values(P).sort((a,b)=>GEN[a.id]-GEN[b.id]||byBirth(a,b)).map(p=>[C[p.id]||'',GEN[p.id],p.given,p.pat,p.clan,p.sex==='f'?'эм':'эр',p.birth,zodiac(yr(p.birth)),p.death,p.place,p.job,full(P[p.father]),full(P[p.mother]),(p.spouses||[]).map(x=>full(P[x])).join('; '),(p.src||[]).map(s=>s.k+(s.t?': '+s.t:'')).join('; '),p.note,p.motto,p.alt,p.oldPlace,p.natA,p.natS,p.natB,CERT[p.cert]||'',(p.ev||[]).map(e=>(e.y||'?')+' '+e.k+(e.t?': '+e.t:'')).join('; ')].map(q).join(','));
-  saveFile(fname('csv'),'﻿'+[H.map(q).join(','),...R].join('\r\n'))};
+  saveFile(fname('csv'),'﻿'+[H.map(q).join(','),...R].join('\r\n'))});
 $('#impFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
   let txt='';try{txt=await f.text()}catch(_){toast('Файлыг уншиж чадсангүй');return}
   if(/^\ufeff?\s*0\s+HEAD/.test(txt)){try{const g=parseGedcom(txt);if(!g.people.length)throw 0;await importPeople(g.people,{clan:g.clan},'GEDCOM')}catch(_){toast('GEDCOM файлыг уншиж чадсангүй')}return}
@@ -1857,12 +1865,12 @@ async function downloadSite(full){
     t=t.replace('<link rel="preconnect"',()=>'<script>window.URAG_EMBED='+js+';<\/script>\n<link rel="preconnect"')}
   await saveFile(fname('html',full?'sait_medeeleltei':'sait_hooson'),new Blob([t],{type:'text/html;charset=utf-8'}));
 }
-$('#dlFull').onclick=()=>downloadSite(true);$('#dlEmpty').onclick=()=>downloadSite(false);
-$('#expGed').onclick=async()=>{if(!Object.keys(P).length)return toast('Бүртгэл хоосон байна');const g=gedcom(),nm=fname('ged','gedcom');
+$('#dlFull').onclick=ownGuard(()=>downloadSite(true));$('#dlEmpty').onclick=ownGuard(()=>downloadSite(false));
+$('#expGed').onclick=ownGuard(async()=>{if(!Object.keys(P).length)return toast('Бүртгэл хоосон байна');const g=gedcom(),nm=fname('ged','gedcom');
   if(!inClaude)return saveFile(nm,new Blob([g],{type:'text/plain;charset=utf-8'}));
   try{await load('https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js');const z=new JSZip();z.file(nm,g);z.file('README.txt','\ufeffЭнэ архивт GEDCOM 5.5.1 (UTF-8) форматтай ургийн бичиг байна.\r\nZIP-ийг задлаад '+nm+' файлыг ургийн бичгийн программд (Gramps, MyHeritage, FamilySearch, Ancestry г.м.) ачаална.\r\nЗураг GEDCOM-д ордоггүй тул бүрэн нөөцөд .json файлыг хадгална уу.\r\n');
     await saveFile(nm.replace(/\.ged$/,'.zip'),await z.generateAsync({type:'blob'}))}
-  catch(e){toast('GEDCOM файл үүсгэж чадсангүй')}};
+  catch(e){toast('GEDCOM файл үүсгэж чадсангүй')}});
 
 /* ---------- PDF ---------- */
 const libs={};
