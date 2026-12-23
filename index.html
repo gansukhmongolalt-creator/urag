@@ -1303,14 +1303,16 @@ function chartHTML(style,f){f=f||focusFor(style);if(!P[f])return'';
   if(style==='up')return `<div class="tree up"><ul>${treeUp(f)}</ul></div>`;
   return style==='fan'?chartFan(f):style==='hour'?chartHour(f):style==='horiz'?chartHoriz(f):chartList(f)}
 function zLbl(){const b=$('#cvPct');if(b)b.textContent=Math.round(zoom*100)+'%'}
-function setZoom(z){const c=$('#canvas'),i=$('#treeInner');z=Math.max(.2,Math.min(3,z));
+function setZoom(z){const c=$('#canvas'),i=$('#treeInner');z=Math.max(.1,Math.min(3,z));
   const cx=(c.scrollLeft+c.clientWidth/2)/zoom,cy=(c.scrollTop+c.clientHeight/2)/zoom;zoom=z;i.style.zoom=z;
   c.scrollLeft=cx*z-c.clientWidth/2;c.scrollTop=cy*z-c.clientHeight/2;zLbl()}
-function fit(){const c=$('#canvas'),i=$('#treeInner');i.style.zoom=1;zoom=1;const w=i.scrollWidth;
+function fit(all){const c=$('#canvas'),i=$('#treeInner');i.style.zoom=1;zoom=1;const w=i.scrollWidth;
   const FULL=$('#cvwrap').classList.contains('full');
   if(FULL){const h=i.scrollHeight,cs=getComputedStyle(c),ph=c.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
-    zoom=Math.max(.2,Math.min(1.4,(c.clientWidth-48)/w,ph/h));
-    /* narrow screens: keep names readable, let the user pan */ if(zoom<.5&&c.clientWidth<700)zoom=Math.min(.5,(c.clientWidth-24)/w>.5?1:.5)}
+    zoom=Math.max(.1,Math.min(1.4,(c.clientWidth-48)/w,ph/h));
+    /* big tree: open at a readable size around 'me' (or the root); «Багтаах» shows everything */
+    if(all!==true&&zoom<.45){zoom=c.clientWidth<700?.55:.7;i.style.zoom=zoom;const k=i.querySelector('.card.me')||i.querySelector('.card');
+      if(k){const r=k.getBoundingClientRect(),cr=c.getBoundingClientRect();c.scrollLeft+=r.left+r.width/2-cr.left-c.clientWidth/2;c.scrollTop+=r.top+r.height/2-cr.top-c.clientHeight/2}zLbl();return}}
   else zoom=Math.max(.35,Math.min(1,(c.clientWidth-8)/w));i.style.zoom=zoom;
   c.scrollLeft=Math.max(0,(i.scrollWidth*zoom-c.clientWidth)/2);c.scrollTop=view.mode==='up'?c.scrollHeight:(FULL?Math.max(0,(i.scrollHeight*zoom-c.clientHeight)/2):0);zLbl()}
 function focusCard(id){
@@ -1676,7 +1678,7 @@ function setFull(on){const w=$('#cvwrap');if(on===w.classList.contains('full'))r
   else{if(history.state&&history.state.cvfull)try{history.back()}catch(_){}
     requestAnimationFrame(()=>{c.scrollLeft=cx*zoom-c.clientWidth/2;c.scrollTop=cy*zoom-c.clientHeight/2})}}
 $('#cvFull').onclick=()=>setFull(!$('#cvwrap').classList.contains('full'));
-$('#cvIn').onclick=()=>setZoom(zoom*1.25);$('#cvOut').onclick=()=>setZoom(zoom/1.25);$('#cvFit').onclick=fit;$('#cvPct').onclick=()=>setZoom(1);
+$('#cvIn').onclick=()=>setZoom(zoom*1.25);$('#cvOut').onclick=()=>setZoom(zoom/1.25);$('#cvFit').onclick=()=>fit(true);$('#cvPct').onclick=()=>setZoom(1);
 window.addEventListener('popstate',()=>{if($('#cvwrap').classList.contains('full')&&!(history.state&&history.state.cvfull)){const w=$('#cvwrap');w.classList.remove('full');document.body.classList.remove('cvfull');$('#cvFull').setAttribute('aria-pressed',false)}});
 window.addEventListener('resize',()=>{if($('#cvwrap').classList.contains('full'))zLbl()});
 cv.addEventListener('dblclick',e=>{if(e.target.closest('.card,[data-col],button,.gn'))return;setZoom(zoom*1.5)});
@@ -1690,7 +1692,7 @@ document.addEventListener('keydown',e=>{if(e.target.matches('input,textarea,sele
 /* full mode: plain wheel zooms toward cursor */
 cv.addEventListener('wheel',e=>{if(!$('#cvwrap').classList.contains('full')||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();
   const r=cv.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top,px=(cv.scrollLeft+mx)/zoom,py=(cv.scrollTop+my)/zoom;
-  const z=Math.max(.2,Math.min(3,zoom*(e.deltaY<0?1.12:1/1.12)));zoom=z;$('#treeInner').style.zoom=z;cv.scrollLeft=px*z-mx;cv.scrollTop=py*z-my;zLbl()},{passive:false});
+  const z=Math.max(.1,Math.min(3,zoom*(e.deltaY<0?1.12:1/1.12)));zoom=z;$('#treeInner').style.zoom=z;cv.scrollLeft=px*z-mx;cv.scrollTop=py*z-my;zLbl()},{passive:false});
 
 /* routing */
 const VIEWS=['tree','list','book','tools'];
