@@ -632,6 +632,129 @@ body.ro .needw{display:none!important}
 <div id="busy"><span id="busyT">PDF бэлдэж байна…</span></div>
 <div id="stage" aria-hidden="true"></div>
 
+<style id="v2">
+/* ===== 2026 орчин үеийн загвар ===== */
+:root{--bg:light-dark(#f6f6f4,#0e0e10);--panel:light-dark(#ffffff,#17171a);--panel2:light-dark(#fafaf9,#1d1d21);--ink:light-dark(#18181b,#f4f4f5);--mute:light-dark(#6b6b74,#a1a1aa);--line:light-dark(#e7e6e3,#2a2a2f);--line2:light-dark(#d9d8d4,#36363c);
+  --brand:#a51d2d;--brand2:light-dark(#8d1826,#e0505e);--brandbg:light-dark(#fbefef,#2a1316);--red:#b4233a;--red2:light-dark(#a11d2b,#ef6b77);--teal:light-dark(#0e6e74,#4fc1c8);--tealbg:light-dark(#e8f4f4,#12282a);--pink:light-dark(#fbf0f1,#2a171a);--warn:light-dark(#fff7e6,#2b2210);
+  --male:light-dark(#0e6e74,#4fc1c8);--female:light-dark(#b4233a,#ef6b77);--r:14px;--sh:0 1px 2px rgba(16,16,20,.04),0 6px 20px rgba(16,16,20,.05);--sh2:0 2px 6px rgba(16,16,20,.06),0 14px 36px rgba(16,16,20,.10)}
+body{font-family:"Golos Text",system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:-.005em;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Golos Text",system-ui,sans-serif;font-weight:700;letter-spacing:-.02em}
+.paper h1,.paper h2,.paper h3,.poster h1,.bk-head h1{font-family:"PT Serif",Georgia,serif;letter-spacing:0}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+/* header */
+header{background:color-mix(in srgb,var(--panel) 88%,transparent);color:var(--ink);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30;backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px)}
+header .hee{height:3px;background:var(--brand)}
+header .top{padding:12px 0 6px;gap:10px 14px}
+.brand{gap:12px;flex:1 1 280px}
+.brand svg{width:42px;height:42px;padding:5px;background:var(--brand);border-radius:12px;box-shadow:0 4px 12px rgba(165,29,45,.25)}
+.brand svg circle[r="25"]{display:none}
+.brand h1{font-size:20px;line-height:1.1;color:var(--ink)}
+.clan{margin-top:2px;font-size:13px;color:var(--mute)}
+.clan input{color:var(--ink);font-size:14px;font-weight:600;border-bottom:1px dashed var(--line2);width:12em}
+.clan input::placeholder{color:var(--mute)}
+.hbtn{background:var(--panel);border:1px solid var(--line);color:var(--ink);min-height:36px;border-radius:10px;font-weight:600;font-size:14px}
+.hbtn:hover:not(:disabled){border-color:var(--line2);background:var(--panel2)}
+.status{background:var(--panel2);border:1px solid var(--line);color:var(--mute);font-size:12.5px;font-weight:500;padding:6px 11px}
+#who button{color:var(--brand2)!important}
+nav.tabs{gap:2px;margin-bottom:-1px}
+nav.tabs a{color:var(--mute);padding:10px 14px 12px;border-radius:0;font-size:14.5px;border-bottom:2px solid transparent;transition:color .15s,border-color .15s}
+nav.tabs a:hover{color:var(--ink)}
+nav.tabs a[aria-current=page]{background:none;color:var(--ink);border-bottom-color:var(--brand)}
+/* banner, buttons, inputs */
+.banner{background:var(--tealbg);border-bottom:1px solid var(--line)}
+.btn{min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--panel);font-size:14px;font-weight:600;padding:0 14px;box-shadow:0 1px 1px rgba(16,16,20,.03);transition:background .15s,border-color .15s,box-shadow .15s,transform .05s}
+.btn:hover{border-color:var(--line2);background:var(--panel2)}
+.btn:active{transform:translateY(1px)}
+.btn.pri{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 1px 2px rgba(165,29,45,.25),inset 0 1px 0 rgba(255,255,255,.12)}
+.btn.pri:hover{background:#8d1826;border-color:#8d1826}
+.btn.tl{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.btn.tl:hover{opacity:.9;background:var(--ink)}
+.btn.sm{min-height:34px;font-size:13.5px;border-radius:9px}
+.btn.danger{color:var(--red2);border-color:color-mix(in srgb,var(--red2) 40%,var(--line))}
+.bar select,.bar input[type=search],.bar input[list],.box select,.box input[type=text],.db input,.db select,.db textarea{min-height:40px;border:1px solid var(--line);border-radius:10px;background:var(--panel);font-size:15px;transition:border-color .15s,box-shadow .15s}
+.bar select:focus,.bar input:focus,.box select:focus,.box input:focus,.db input:focus,.db select:focus,.db textarea:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 18%,transparent)}
+.seg{border:1px solid var(--line);border-radius:12px;padding:3px;background:var(--panel2);gap:2px}
+.seg button{min-height:34px;border-radius:9px;font-size:13.5px;color:var(--mute);padding:0 12px}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-pressed=true]{background:var(--panel);color:var(--ink);box-shadow:0 1px 2px rgba(16,16,20,.08),0 0 0 1px var(--line)}
+/* layout, cards */
+main.wrap{padding-top:28px;padding-bottom:72px}
+.bar{margin-bottom:16px}
+.bar h2{font-size:clamp(22px,2.4vw,28px)}
+.stats{background:none;border:0;gap:12px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));border-radius:0;overflow:visible;margin-bottom:20px}
+.stats div{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;box-shadow:var(--sh)}
+.stats b{font:700 26px/1.1 "Golos Text",sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stats span{font-size:12.5px;color:var(--mute)}
+.stats div:first-child b{color:var(--brand2)}
+.box{border-radius:18px;border:1px solid var(--line);box-shadow:var(--sh);padding:22px}
+.box h3{font-size:17px;margin-bottom:6px}
+.box p{font-size:14px;line-height:1.55}
+.box.red{background:var(--brandbg);color:var(--ink);border-color:color-mix(in srgb,var(--brand) 25%,var(--line))}
+.box.red h3{color:var(--brand2)}.box.red p{color:var(--mute)}
+.box.red .btn{color:var(--ink)}
+.grid3,.tools2{gap:16px}
+.res{background:var(--panel2);border:1px solid var(--line)}
+.li{border-color:var(--line)}
+/* tree canvas + person cards */
+.canvas{background-color:var(--panel);background-image:radial-gradient(light-dark(#d6d5d1,#303036) 1px,transparent 1.2px);background-size:24px 24px;border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh)}
+#treeInner .card{width:156px;border:1px solid var(--line);border-top-width:1px;border-radius:14px;padding:12px 10px 11px;background:var(--panel);box-shadow:var(--sh);transition:box-shadow .15s,transform .15s,border-color .15s}
+#treeInner .card.m{border-top:3px solid var(--male)}
+#treeInner .card.f{border-top:3px solid var(--female)}
+#treeInner .card:hover{transform:translateY(-2px);border-color:var(--line2);box-shadow:var(--sh2)}
+#treeInner .card.in{border-style:dashed;border-left-color:var(--line2);border-right-color:var(--line2);border-bottom-color:var(--line2)}
+#treeInner .card.me{outline:2px solid #c8962f;outline-offset:2px}
+#treeInner .card .av{width:48px;height:48px;font:700 18px "Golos Text",sans-serif;background:light-dark(#e3f0f0,#15302f);color:var(--male);box-shadow:0 0 0 2px var(--panel),0 0 0 3.5px light-dark(#86b9bb,#2f7f84)}
+#treeInner .card.f .av{background:light-dark(#fbecee,#35191d);color:var(--female);box-shadow:0 0 0 2px var(--panel),0 0 0 3.5px light-dark(#dc96a2,#8e3a46)}
+#treeInner .card .n{font-weight:650;font-size:13.5px;letter-spacing:-.01em;margin-top:6px}
+#treeInner .card .y{font-size:12px;font-variant-numeric:tabular-nums}
+#treeInner .card .k{color:light-dark(#8a6a1c,#d8b25a);font-size:11.5px}
+.kin{color:light-dark(#8a6a1c,#d8b25a)!important}
+#treeInner .card .g{top:7px;left:9px;font-size:10.5px;font-weight:600;background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:0 5px;line-height:16px}
+#treeInner .card .bi{background:#c8962f;color:#fff}
+#treeInner .tg{border:1px solid var(--line2);background:var(--panel);color:var(--mute);height:24px;font-size:12px;box-shadow:var(--sh)}
+#treeInner .tg:hover{color:var(--ink);border-color:var(--mute)}
+#treeInner .gn{border:1px solid var(--line);border-top:3px solid var(--male);border-radius:12px;box-shadow:var(--sh)}
+#treeInner .gn.f{border-top-color:var(--female)}
+#treeInner .gn.ctr,#treeInner .gn.me{outline:2px solid #c8962f;outline-offset:2px}
+#treeInner .gn b{font-weight:650}
+.legend{gap:6px 18px;font-size:12.5px;margin-top:12px}
+#treeInner li::before,#treeInner li::after,#treeInner ul ul::before{border-color:var(--line2)}
+#treeInner .gl path{stroke:var(--line2)}
+.paper,.poster{letter-spacing:0}
+/* list table */
+table{border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh);border-collapse:separate;border-spacing:0}
+th{background:var(--panel2);font-size:12px;letter-spacing:.01em;color:var(--mute);border-bottom:1px solid var(--line)}
+td{border-bottom:1px solid var(--line)}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:var(--panel2)}
+.tag{background:color-mix(in srgb,var(--male) 12%,transparent);color:var(--male);font-weight:600;border-radius:6px}
+.tag.f{background:color-mix(in srgb,var(--female) 12%,transparent);color:var(--female)}
+.ilist .ir{border-color:var(--line)}
+/* book area */
+.paperwrap{background:var(--panel2);border:1px solid var(--line);border-radius:20px}
+#sheet{box-shadow:0 2px 8px rgba(16,16,20,.06),0 24px 60px rgba(16,16,20,.10);border:0}
+/* dialogs */
+dialog{border-radius:20px;box-shadow:0 24px 80px rgba(0,0,0,.28);border:1px solid var(--line)}
+dialog::backdrop{background:rgba(10,10,14,.45);backdrop-filter:blur(3px)}
+.dh{background:var(--panel);color:var(--ink);border-bottom:1px solid var(--line);padding:14px 12px 14px 22px}
+.dh h3{font-size:19px}
+.dh .kin{color:var(--brand2);font-size:13px;font-weight:600}
+.dh button{color:var(--mute);border-radius:10px}.dh button:hover{background:var(--panel2);color:var(--ink)}
+.db{padding:18px 22px;gap:14px 16px}
+.db label{font-size:12.5px;font-weight:600;color:var(--mute)}
+.db .sec{font:700 13px "Golos Text",sans-serif;color:var(--ink);text-transform:none;border-bottom:1px solid var(--line);padding-bottom:6px;margin-top:8px}
+.df{background:var(--panel2);border-top:1px solid var(--line);padding:12px 22px 14px}
+details.more{border-radius:12px;background:var(--panel2)}
+.chip{background:var(--panel2);border:1px solid var(--line)}
+.warn{border-radius:12px}
+#gate{background:var(--bg)}
+#gate .gc{border:1px solid var(--line);border-radius:24px;box-shadow:var(--sh2)}
+#gate h2{font-size:28px}
+#gate .hee{height:4px;border-radius:4px;background:var(--brand)}
+#toast{background:#18181b;color:#f4f4f5;border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.25);font-size:14px}
+@media(max-width:640px){header .top{padding:10px 0 4px;flex-wrap:nowrap}.brand{flex:1 1 auto}#undoBtn{font-size:0;padding:0;width:38px}#undoBtn::before{content:'↶';font-size:18px}.stats{display:flex;overflow-x:auto;gap:8px;margin:0 -16px 16px;padding:2px 16px 6px;scroll-snap-type:x proximity}.stats div{flex:0 0 auto;min-width:108px;padding:10px 12px;scroll-snap-align:start}.stats b{font-size:20px}.stats span{font-size:11.5px;white-space:nowrap}.brand svg{width:36px;height:36px}.brand h1{font-size:18px}.clan input{width:9em}nav.tabs a{padding:9px 11px 11px;font-size:14px}.status{display:none}.box{padding:18px}main.wrap{padding-top:18px}}
+@media (prefers-reduced-motion:reduce){#treeInner .card:hover{transform:none}}
+</style>
 <script>
 {
 const SRC0='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
